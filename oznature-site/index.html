@@ -296,8 +296,25 @@
 
   /* ---------- HACCP ---------- */
   .trust { padding: clamp(110px, 14vw, 180px) 0; }
-  .trust .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: center; }
-  .trust .photo { aspect-ratio: 4 / 3; border-radius: 4px; }
+  .trust-top { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 100px); align-items: center; }
+  .cert-img {
+    margin: 0; justify-self: center; width: 100%; max-width: 430px;
+    background: #fff; padding: 14px;
+    box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0,0,0,.35);
+    transform: rotate(-1.5deg);
+  }
+  .cert-img img { width: 100%; height: auto; }
+  .ccp-title { margin: clamp(80px, 9vw, 120px) 0 28px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+  .ccp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .ccp { background: #fff; padding: 30px 28px 32px; }
+  .ccp b { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--red); }
+  .ccp h4 { margin: 10px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .ccp p { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); }
+  .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+  .scene { margin: 0; }
+  .scene .photo { aspect-ratio: 16 / 10; border-radius: 4px; }
+  .scene figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
+  .scene figcaption b { display: block; margin-bottom: 2px; font-size: 17px; font-weight: 800; color: var(--ink); }
   .cert { margin-top: 40px; border-top: 2px solid var(--ink); }
   .cert div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .cert dt { font-weight: 700; margin: 0; }
@@ -430,7 +447,9 @@
     .chapter, .chapter.reverse { grid-template-columns: 1fr; gap: 34px; }
     .chapter.reverse .photo { order: 0; }
     .chapter .photo { aspect-ratio: 4 / 3; }
-    .trust .wrap { grid-template-columns: 1fr; }
+    .trust-top { grid-template-columns: 1fr; }
+    .cert-img { max-width: 360px; }
+    .ccp-grid, .scenes { grid-template-columns: 1fr; }
     .visit-box { grid-template-columns: 1fr; }
     .visit-box .photo { min-height: 260px; }
   }
@@ -725,20 +744,40 @@
 <!-- ===================== TRUST / HACCP ===================== -->
 <section class="trust" id="trust">
   <div class="wrap">
-    <figure class="photo reveal">
-      <img src="img/haccp.jpg" alt="HACCP 인증 작업장 내부">
-      <figcaption>사진 자리 · img/haccp.jpg<br>작업장 내부 또는 인증서</figcaption>
-    </figure>
-    <div class="reveal d1">
-      <span class="eyebrow">Safety First</span>
-      <h2 class="h-section">눈에 보이지 않는 곳까지<br>기준대로 지킵니다.</h2>
-      <p class="lead">오즈네이쳐의 고기는 식품의약품안전처 HACCP 인증을 받은 식육포장처리 작업장에서 손질·포장됩니다.</p>
-      <dl class="cert">
-        <div><dt>인증</dt><dd>HACCP 식육포장처리업 (포장육)</dd></div>
-        <div><dt>인증번호</dt><dd>제2023-6-0044호</dd></div>
-        <div><dt>유효기간</dt><dd>2026. 02. 06 ~ 2029. 02. 05</dd></div>
-        <div><dt>포장</dt><dd>진공포장 · 아이스팩 · 아이스박스</dd></div>
-      </dl>
+    <div class="trust-top">
+      <figure class="cert-img reveal">
+        <img src="img/haccp-cert.png" alt="오즈네이쳐 안전관리인증(HACCP) 인증서 제2023-6-0044호" width="595" height="731">
+      </figure>
+      <div class="reveal d1">
+        <span class="eyebrow">Safety First</span>
+        <h2 class="h-section">눈에 보이지 않는 곳까지<br>기준대로 지킵니다.</h2>
+        <p class="lead">오즈네이쳐 작업장은 한국식품안전관리인증원의 안전관리인증(HACCP)을 받은 식육포장처리 작업장입니다. 2023년 처음 인증을 받았고, 2026년 유효기간을 연장했습니다.</p>
+        <dl class="cert">
+          <div><dt>인증번호</dt><dd>제2023-6-0044호</dd></div>
+          <div><dt>적용 업종</dt><dd>식육포장처리업 (포장육)</dd></div>
+          <div><dt>최초 인증</dt><dd>2023. 02. 06</dd></div>
+          <div><dt>유효기간</dt><dd>2026. 02. 06 ~ 2029. 02. 05</dd></div>
+          <div><dt>인증기관</dt><dd>한국식품안전관리인증원</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="ccp-title reveal">세 단계 중요관리점(CCP)을 지킵니다</h3>
+    <div class="ccp-grid">
+      <div class="ccp reveal"><b>CCP-1B</b><h4>원료육 냉장보관</h4><p>들어온 원료육은 정해진 온도에서 냉장 보관합니다.</p></div>
+      <div class="ccp reveal d1"><b>CCP-2P</b><h4>금속검출</h4><p>손질한 고기를 금속검출기에 통과시켜 이물을 확인합니다.</p></div>
+      <div class="ccp reveal d2"><b>CCP-3B</b><h4>완제품 냉장보관</h4><p>포장을 마친 제품도 출고 전까지 냉장 보관합니다.</p></div>
+    </div>
+
+    <div class="scenes">
+      <figure class="scene reveal">
+        <div class="photo"><img src="img/haccp-metal.webp" alt="고기 상자가 금속검출기를 지나가는 모습"></div>
+        <figcaption><b>금속검출기 통과</b>손질한 고기가 금속검출기를 지나가는 모습입니다.</figcaption>
+      </figure>
+      <figure class="scene reveal d1">
+        <div class="photo"><img src="img/haccp-clean.webp" alt="작업장 바닥과 운반 상자를 물로 세척하는 모습"></div>
+        <figcaption><b>작업장 세척</b>작업장 바닥과 운반 상자를 물로 깨끗이 씻어 냅니다.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
