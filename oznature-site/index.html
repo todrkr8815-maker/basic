@@ -167,7 +167,7 @@
   .hero .photo.is-empty figcaption::before { display: none; }
   .hero::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.6) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.5) 45%, rgba(0,0,0,.72) 100%);
     pointer-events: none;
   }
   @keyframes heroZoom { to { transform: scale(1); } }
@@ -208,13 +208,20 @@
   .statement .lines span:not(.is-lit) em { color: #e9b5b6; }
 
   /* ---------- 숫자 띠 ---------- */
-  .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .fact { padding: 54px 20px; text-align: center; border-left: 1px solid var(--line); }
-  .fact:first-child { border-left: 0; }
-  .fact strong { display: block; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
-  .fact strong small { font-size: .5em; font-weight: 700; margin-left: 2px; }
-  .fact span { display: block; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+  .numbers { background: var(--dark); color: #fff; padding: clamp(110px, 14vw, 180px) 0; text-align: center; }
+  .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(60px, 7vw, 100px); }
+  .stat { padding: 10px 24px; border-left: 1px solid rgba(255,255,255,.14); }
+  .stat:first-child { border-left: 0; }
+  .stat strong {
+    display: block;
+    font-size: clamp(60px, 8.4vw, 128px);
+    font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stat strong small { font-size: .26em; font-weight: 800; color: var(--red); margin-left: 6px; letter-spacing: -0.02em; vertical-align: .9em; }
+  .stat .stat-t { margin: 26px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .stat .stat-d { margin: 8px 0 0; font-size: 15px; color: rgba(255,255,255,.6); }
 
   /* ---------- 스토리 (01 고르다 / 02 다듬다 / 03 전하다) ---------- */
   .story-head { padding: clamp(110px, 14vw, 180px) 0 clamp(50px, 6vw, 80px); text-align: center; }
@@ -243,8 +250,9 @@
   .chapter p { color: var(--ink-2); margin: 22px 0 0; max-width: 30em; }
 
   /* ---------- 풀블리드 인용 ---------- */
-  .bleed { position: relative; height: 78vh; min-height: 480px; margin-top: clamp(80px, 10vw, 140px); color: #fff; overflow: hidden; }
+  .bleed { background: var(--dark); position: relative; height: 78vh; min-height: 480px; margin-top: clamp(80px, 10vw, 140px); color: #fff; overflow: hidden; }
   .bleed .photo { position: absolute; inset: 0; }
+  .bleed .photo img { object-position: 70% center; }
   .bleed::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.42); }
   .bleed .wrap { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   .bleed .photo.is-empty figcaption { align-items: flex-end; justify-content: flex-end; padding: 0 var(--gutter) 30px; font-size: 12px; }
@@ -274,6 +282,8 @@
   .card .go::after { content: "→"; transition: transform .3s var(--ease); }
   .card:hover .go::after { transform: translateX(5px); }
   .card[hidden] { display: none; }
+  .card .photo.is-empty .ph-word { font-size: 46px; font-weight: 900; letter-spacing: .14em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.3); }
+  .card .photo.is-empty .ph-word::before { display: none; }
   .products-more { text-align: center; margin-top: 60px; }
 
   /* ---------- 버튼 ---------- */
@@ -428,10 +438,9 @@
     .bottom-bar .b-tel { background: var(--ink); color: #fff; }
     .bottom-bar .b-kakao { background: #fee500; color: #191919; }
     body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
-    .facts .wrap { grid-template-columns: repeat(2, 1fr); padding: 0; }
-    .fact { padding: 38px 14px; }
-    .fact:nth-child(3) { border-left: 0; }
-    .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .num-grid { grid-template-columns: 1fr; gap: 0; }
+    .stat { border-left: 0; border-top: 1px solid rgba(255,255,255,.14); padding: 44px 0; }
+    .stat:first-child { border-top: 0; }
     .chapter, .chapter.reverse { grid-template-columns: 1fr; gap: 34px; }
     .chapter.reverse .photo { order: 0; }
     .chapter .photo { aspect-ratio: 4 / 3; }
@@ -498,7 +507,7 @@
     <img src="img/hero.jpg" alt="도마 위에 놓인 신선한 고기">
     <figcaption>사진 자리 · img/hero.jpg (대표 고기 사진, 가로 2400px 이상)</figcaption>
   </figure>
-  <div class="hero-inner wrap">
+  <div class="hero-inner wrap" id="heroInner">
     <span class="eyebrow reveal">Oznature · Cheongju, Korea</span>
     <h1 class="h-display reveal d1">좋은 고기를 고르고,<br>바르게 손질해,<br>직접 전합니다.</h1>
     <p class="hero-sub reveal d2">청주의 육류 전문 기업, 오즈네이쳐</p>
@@ -521,12 +530,27 @@
 </section>
 
 <!-- ===================== FACTS ===================== -->
-<section class="facts" aria-label="오즈네이쳐 한눈에 보기">
+<section class="numbers" id="numbers" aria-label="숫자로 보는 오즈네이쳐">
   <div class="wrap">
-    <div class="fact reveal"><strong>HACCP</strong><span>인증 작업장에서 직접 손질</span></div>
-    <div class="fact reveal d1"><strong>3<small>개 도시</small></strong><span>청주·세종·대전 직접 배송</span></div>
-    <div class="fact reveal d2"><strong>11:30</strong><span>평일 이전 주문 당일 발송</span></div>
-    <div class="fact reveal d3"><strong>샘플</strong><span>사업자 샘플 구매 가능</span></div>
+    <span class="eyebrow reveal">In Numbers</span>
+    <h2 class="h-section reveal d1">숫자로 보는 오즈네이쳐</h2>
+    <div class="num-grid">
+      <div class="stat reveal">
+        <strong><span class="count" data-to="11:30">11:30</span></strong>
+        <p class="stat-t">당일 발송 마감</p>
+        <p class="stat-d">평일 오전 11시 30분 전 주문은<br>그날 바로 보냅니다.</p>
+      </div>
+      <div class="stat reveal d1">
+        <strong><span class="count" data-to="3">3</span><small>개 도시</small></strong>
+        <p class="stat-t">직접 배송</p>
+        <p class="stat-d">청주·세종·대전은<br>저희 차로 직접 가져다드립니다.</p>
+      </div>
+      <div class="stat reveal d2">
+        <strong><span class="count" data-to="50,000">50,000</span><small>원</small></strong>
+        <p class="stat-t">이상 무료배송</p>
+        <p class="stat-d">진공포장·아이스팩·아이스박스까지<br>챙겨 보내 드립니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -578,7 +602,7 @@
     </article>
   </div>
 
-  <div class="bleed">
+  <div class="bleed" id="bleed">
     <figure class="photo">
       <img src="img/wide.jpg" alt="잘 구워진 고기가 놓인 식탁">
       <figcaption>사진 자리 · img/wide.jpg (식탁·조리 장면)</figcaption>
@@ -607,39 +631,39 @@
 
     <div class="grid" id="grid">
       <a class="card reveal" data-cat="pork" href="https://mkt.shopping.naver.com/link/698d1f79c002434027ada18e" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-moksal.jpg" alt="한돈 한방 목살"><figcaption>img/p-moksal.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-moksal.jpg" alt="한돈 한방 목살"><figcaption class="ph-word">PORK</figcaption></figure>
         <div class="card-body"><span class="tag">한돈 · 2kg</span><h4>한돈 한방 목살</h4><p>구이용과 수육용, 두 가지로 손질해 드립니다.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal d1" data-cat="pork" href="https://mkt.shopping.naver.com/link/698d1f791705d6275b0045d2" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-galbi.jpg" alt="돼지갈비"><figcaption>img/p-galbi.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-galbi.jpg" alt="돼지갈비"><figcaption class="ph-word">PORK</figcaption></figure>
         <div class="card-body"><span class="tag">돼지고기 · 1kg</span><h4>돼지갈비 (찜용 · 포갈비)</h4><p>찜에는 찜용, 구이에는 포갈비. 요리에 맞춰 고르세요.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal d2" data-cat="pork" href="https://mkt.shopping.naver.com/link/698d1f79c002434027ada18d" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-yangnyeom-galbi.jpg" alt="양념돼지갈비"><figcaption>img/p-yangnyeom-galbi.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-yangnyeom-galbi.jpg" alt="양념돼지갈비"><figcaption class="ph-word">PORK</figcaption></figure>
         <div class="card-body"><span class="tag">돼지고기 · 5kg</span><h4>양념돼지갈비</h4><p>양념까지 끝내 보내 드려요. 굽기만 하면 됩니다.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal" data-cat="pork" href="https://mkt.shopping.naver.com/link/6ad725ad77dc1937d99440e9" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-samgyeop.jpg" alt="3mm 냉동삼겹살"><figcaption>img/p-samgyeop.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-samgyeop.jpg" alt="3mm 냉동삼겹살"><figcaption class="ph-word">PORK</figcaption></figure>
         <div class="card-body"><span class="tag">오스트리아산 · 1kg</span><h4>3mm 신선 냉동삼겹</h4><p>얇게 3mm. 팬에 올리면 금방 바삭하게 익습니다.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal d1" data-cat="pork" href="https://mkt.shopping.naver.com/link/69c37da4ce543671888dd5b5" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-jeyuk.jpg" alt="제육볶음용 돈목전지"><figcaption>img/p-jeyuk.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-jeyuk.jpg" alt="제육볶음용 돈목전지"><figcaption class="ph-word">PORK</figcaption></figure>
         <div class="card-body"><span class="tag">돼지고기 · 1kg</span><h4>제육볶음용 돈목전지</h4><p>볶음에 딱 맞게 썰어 두었어요. 양념만 하면 끝.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal d2" data-cat="beef" href="https://mkt.shopping.naver.com/link/698d1f793eb2e502c5e3b809" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-la-galbi.jpg" alt="LA 꽃갈비"><figcaption>img/p-la-galbi.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-la-galbi.jpg" alt="LA 꽃갈비"><figcaption class="ph-word">BEEF</figcaption></figure>
         <div class="card-body"><span class="tag">초이스 등급 · 2kg</span><h4>LA 꽃갈비</h4><p>초이스 등급 LA갈비를 지방까지 정리해서 보냅니다.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal" data-cat="beef" href="https://mkt.shopping.naver.com/link/698d1f793eb2e502c5e3b808" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-yangnyeom-la.jpg" alt="양념 LA갈비"><figcaption>img/p-yangnyeom-la.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-yangnyeom-la.jpg" alt="양념 LA갈비"><figcaption class="ph-word">BEEF</figcaption></figure>
         <div class="card-body"><span class="tag">소고기 · 5kg</span><h4>양념 LA갈비</h4><p>간장 양념, 너무 달지 않게. 온 가족이 좋아하는 맛.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal d1" data-cat="beef" href="https://mkt.shopping.naver.com/link/6a0e59be100adc7373855325" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-bulgogi.jpg" alt="소불고기용 우목심"><figcaption>img/p-bulgogi.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-bulgogi.jpg" alt="소불고기용 우목심"><figcaption class="ph-word">BEEF</figcaption></figure>
         <div class="card-body"><span class="tag">소고기 · 1kg</span><h4>소불고기용 우목심</h4><p>불고기 두께로 썰어 두었어요. 저녁 한 끼가 쉬워집니다.</p><span class="go">스토어에서 보기</span></div>
       </a>
       <a class="card reveal d2" data-cat="beef" href="https://mkt.shopping.naver.com/link/6b03e7d5f072e06bc99b53ff" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-gukgeori.jpg" alt="우목심 국거리"><figcaption>img/p-gukgeori.jpg</figcaption></figure>
+        <figure class="photo"><img src="img/p-gukgeori.jpg" alt="우목심 국거리"><figcaption class="ph-word">BEEF</figcaption></figure>
         <div class="card-body"><span class="tag">소고기 · 500g</span><h4>우목심 국거리</h4><p>미역국, 무국에 바로 넣는 크기로 손질했습니다.</p><span class="go">스토어에서 보기</span></div>
       </a>
     </div>
@@ -798,6 +822,58 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
     document.querySelectorAll('#lines span').forEach(function (s) { s.classList.add('is-lit'); });
+  }
+
+  // 숫자: 화면에 닿으면 무작위로 돌다가 목표 숫자에서 멈춤
+  function runCount(el) {
+    var target = el.dataset.to, chars = target.split(''), locked = chars.map(function (c) { return !/\d/.test(c); });
+    var order = 0, start = performance.now();
+    var lockAt = chars.map(function (c) { return /\d/.test(c) ? 700 + (order++) * 230 : 0; });
+    (function tick(now) {
+      var t = now - start, done = true;
+      el.textContent = chars.map(function (c, i) {
+        if (locked[i] || t >= lockAt[i]) { locked[i] = true; return c; }
+        done = false;
+        return String(Math.floor(Math.random() * 10));
+      }).join('');
+      if (!done) setTimeout(function () { requestAnimationFrame(tick); }, 45);
+    })(start);
+  }
+  var counts = document.querySelectorAll('.count');
+  if ('IntersectionObserver' in window && !reduce) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counts.forEach(function (el) { cio.observe(el); });
+  }
+
+  // 주제가 바뀌는 두 곳의 페이드: 히어로가 사라지고, 큰 사진이 나타났다 사라짐
+  if (!reduce) {
+    var heroInner = document.getElementById('heroInner');
+    var heroPhoto = document.querySelector('.hero .photo');
+    var bleed = document.getElementById('bleed');
+    var bleedPhoto = bleed.querySelector('.photo');
+    var bleedText = bleed.querySelector('.wrap');
+    var ticking = false;
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function fades() {
+      ticking = false;
+      var vh = window.innerHeight;
+      var p = clamp(window.scrollY / (vh * 0.7));
+      heroInner.style.opacity = 1 - p;
+      heroInner.style.transform = 'translateY(' + (-70 * p) + 'px)';
+      heroPhoto.style.opacity = 1 - p * 0.7;
+      var r = bleed.getBoundingClientRect();
+      var o = Math.min(clamp((vh - r.top) / (vh * 0.75)), clamp(r.bottom / (vh * 0.75)));
+      bleedPhoto.style.opacity = o;
+      bleedText.style.opacity = o;
+    }
+    fades();
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(fades); }
+    }, { passive: true });
   }
 
   // 제품 분류 탭
