@@ -118,8 +118,8 @@
   }
   .header .bar { display: flex; align-items: center; gap: 44px; height: 76px; }
   .logo { display: flex; align-items: baseline; gap: 10px; flex: none; }
-  .logo b { font-size: 21px; font-weight: 900; letter-spacing: 0.16em; }
-  .logo span { font-size: 13px; font-weight: 600; opacity: .7; letter-spacing: 0; }
+  .logo img { height: 40px; width: auto; }
+  .footer .logo img { height: 46px; }
   .nav { display: flex; align-items: center; gap: 32px; min-width: 0; }
   .nav a {
     position: relative; padding: 26px 0;
@@ -146,13 +146,14 @@
 
   /* ---------- 첫 화면: 회사 요약 ---------- */
   .hero { padding: clamp(32px, 4vw, 60px) 0 clamp(56px, 6vw, 90px); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 84px); align-items: center; }
-  .hero-title { margin: 0; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.2; font-weight: 800; letter-spacing: -0.045em; }
+  .hero-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(28px, 3.5vw, 48px); }
+  .hero-title { margin: 0; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.2; font-weight: 800; letter-spacing: -0.045em; }
   .hero-title em { font-style: normal; color: var(--red); }
-  .hero-lead { margin: 26px 0 0; max-width: 32em; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.75; color: var(--ink-2); }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .hero-lead { margin: 0; max-width: 32em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.75; color: var(--ink-2); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .hero-cta .btn { padding: 15px 26px; font-size: 15px; }
-  .hero-photo { aspect-ratio: 5 / 4; border-radius: 4px; }
+  .hero-photo { aspect-ratio: 2.8 / 1; border-radius: 4px; }
+  .hero-photo img { object-position: 30% 50%; }
   .summary {
     list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0;
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -178,6 +179,15 @@
   .statement .lines span.is-lit { color: var(--ink); }
   .statement .lines em { font-style: normal; color: var(--red); }
   .statement .lines span:not(.is-lit) em { color: #e9b5b6; }
+
+  /* ---------- 대표 인사말 ---------- */
+  .ceo { background: var(--gray); padding: clamp(100px, 12vw, 160px) 0; }
+  .ceo .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 100px); align-items: center; }
+  .ceo .photo { aspect-ratio: 4 / 5; border-radius: 4px; max-width: 440px; width: 100%; }
+  .ceo blockquote { margin: 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; line-height: 1.4; letter-spacing: -0.04em; }
+  .ceo p { margin: 24px 0 0; max-width: 34em; color: var(--ink-2); }
+  .ceo .sign { margin-top: 36px; display: flex; align-items: baseline; gap: 12px; color: var(--muted); font-size: 15px; }
+  .ceo .sign strong { color: var(--ink); font-size: 24px; font-weight: 800; letter-spacing: .02em; }
 
   /* ---------- 숫자 띠 ---------- */
   .numbers { background: var(--dark); color: #fff; padding: clamp(110px, 14vw, 180px) 0; text-align: center; }
@@ -378,6 +388,7 @@
     [id] { scroll-margin-top: 118px; }
     .header .bar { flex-wrap: wrap; height: auto; gap: 0; }
     .logo { height: 56px; align-items: center; }
+    .logo img { height: 32px; }
     .nav {
       order: 3; flex: 0 0 calc(100% + 2 * var(--gutter));
       margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
@@ -389,8 +400,11 @@
     .nav a::after { bottom: 0; }
     .nav .only-m { display: block; }
     .h-store { display: none; }
-    .hero-grid { grid-template-columns: 1fr; }
+    .hero-head { grid-template-columns: 1fr; align-items: start; gap: 22px; }
     .hero-photo { aspect-ratio: 16 / 10; }
+    .ceo .wrap { grid-template-columns: 1fr; }
+    .ceo .photo { max-width: none; aspect-ratio: 1 / 1; }
+    .ceo .photo img { object-position: 50% 20%; }
     .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .summary li a, .summary li + li a { padding: 20px 14px 18px 0; border-left: 0; }
     .summary li:nth-child(even) a { padding-left: 16px; border-left: 1px solid var(--line); }
@@ -425,7 +439,6 @@
     .b2b-grid { grid-template-columns: 1fr; }
     .products-top { margin-bottom: 36px; }
     .cert div { grid-template-columns: 92px 1fr; gap: 12px; }
-    .logo span { display: none; }
     .prod-banner { aspect-ratio: 16 / 9; }
     .footer address span { display: block; }
     .footer address span + span::before { display: none; }
@@ -437,7 +450,7 @@
 <!-- ===================== HEADER ===================== -->
 <header class="header" id="header">
   <div class="wrap bar">
-    <a href="#top" class="logo" aria-label="오즈네이쳐 처음으로"><b>OZNATURE</b><span>오즈네이쳐</span></a>
+    <a href="#top" class="logo" aria-label="오즈네이쳐 처음으로"><img src="img/logo.png" alt="OZ nature 주식회사 오즈네이쳐" width="467" height="120"></a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="#about">회사 소개</a>
       <a href="#story">브랜드 스토리</a>
@@ -479,21 +492,23 @@
 <!-- ===================== HERO: 회사 요약 ===================== -->
 <section class="hero">
   <div class="wrap" id="heroInner">
-    <div class="hero-grid">
+    <div class="hero-head">
       <div>
         <span class="eyebrow reveal">Oznature · Cheongju, Korea</span>
         <h1 class="hero-title reveal d1">한돈과 수입육을<br>직접 손질해 공급하는<br><em>청주의 육류 전문 기업</em></h1>
-        <p class="hero-lead reveal d2">오즈네이쳐는 HACCP 인증 작업장에서 고기를 손질해 식당·정육점·단체급식 사업장에 납품하고, 스마트스토어로 가정의 식탁에도 보냅니다.</p>
-        <div class="hero-cta reveal d3">
+      </div>
+      <div class="reveal d2">
+        <p class="hero-lead">오즈네이쳐는 HACCP 인증 작업장에서 고기를 손질해 식당·정육점·단체급식 사업장에 납품하고, 스마트스토어로 가정의 식탁에도 보냅니다.</p>
+        <div class="hero-cta">
           <a class="btn red" href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>납품 상담 043-235-2345</a>
           <a class="btn kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
         </div>
       </div>
-      <figure class="photo hero-photo reveal d1">
-        <img src="img/company.jpg" alt="오즈네이쳐 작업장에서 고기를 손질하는 모습">
-        <figcaption>사진 자리 · img/company.jpg<br>작업장에서 직원이 고기를 손질하는 모습<br>또는 간판이 보이는 매장·건물 외관</figcaption>
-      </figure>
     </div>
+    <figure class="photo hero-photo reveal d1">
+      <img src="img/company.jpg" alt="오즈네이쳐 본사 건물과 냉장 배송 차량">
+      <figcaption>사진 자리 · img/company.jpg</figcaption>
+    </figure>
     <ul class="summary">
       <li class="reveal"><a href="#products"><b>무엇을</b><strong>한돈 · 수입육</strong><span>국내산 한돈과 수입 소·돼지고기</span></a></li>
       <li class="reveal d1"><a href="#trust"><b>어디서</b><strong>HACCP 작업장</strong><span>인증받은 작업장에서 손질·포장</span></a></li>
@@ -513,6 +528,23 @@
       <span>필요한 곳까지</span>
       <span><em>직접 전합니다.</em></span>
     </p>
+  </div>
+</section>
+
+<!-- ===================== CEO ===================== -->
+<section class="ceo" id="ceo">
+  <div class="wrap">
+    <figure class="photo reveal">
+      <img src="img/ceo.jpg" alt="오즈네이쳐 김대식 대표">
+      <figcaption>img/ceo.jpg</figcaption>
+    </figure>
+    <div class="reveal d1">
+      <span class="eyebrow">CEO Message</span>
+      <blockquote>고기는 정직해야 합니다.<br>고르는 눈도, 다루는 손도.</blockquote>
+      <p>오즈네이쳐는 사장님의 주방에 들어가는 고기도, 가정의 식탁에 오르는 고기도 같은 기준으로 다룹니다. HACCP 작업장에서 바르게 손질하고, 저희 차로 직접 싣고 가는 이유입니다.</p>
+      <p>한 번 거래를 시작한 분이 오래 함께하실 수 있도록, 매일의 기본을 지키겠습니다.</p>
+      <div class="sign">오즈네이쳐 대표 <strong>김대식</strong></div>
+    </div>
   </div>
 </section>
 
@@ -577,7 +609,7 @@
 
     <article class="chapter">
       <figure class="photo reveal">
-        <img src="img/story-3.jpg" alt="아이스박스에 포장해 배송을 준비하는 모습">
+        <img src="img/story-3.jpg" alt="오즈네이쳐 냉장 배송 차량">
         <figcaption>사진 자리 · img/story-3.jpg<br>포장·배송 장면</figcaption>
       </figure>
       <div class="reveal d1">
@@ -744,7 +776,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <a href="#top" class="logo"><b>OZNATURE</b><span>오즈네이쳐</span></a>
+      <a href="#top" class="logo" aria-label="오즈네이쳐 처음으로"><img src="img/logo.png" alt="OZ nature 주식회사 오즈네이쳐" width="467" height="120"></a>
       <nav aria-label="하단 메뉴">
         <a href="#story">브랜드 스토리</a>
         <a href="#products">제품</a>
