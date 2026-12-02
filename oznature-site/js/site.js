@@ -9,6 +9,9 @@
     img.addEventListener('error', empty);
   });
 
+  // 움직임 줄이기 설정이면 첫 화면 영상 멈춤
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
   // 휴대폰: 지금 페이지 메뉴가 보이도록 가로 위치 맞춤
   var nav = document.getElementById('nav');
   var active = nav && nav.querySelector('.is-active');

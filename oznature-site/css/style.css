@@ -114,13 +114,30 @@ a { color: inherit; text-decoration: none; }
 .bleed p { margin: 0; font-size: clamp(34px, 5.6vw, 80px); line-height: 1.2; font-weight: 900; letter-spacing: -0.05em; }
 
 /* ---------- 납품 과정 ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
-.steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.step { background: #fff; padding: 34px 28px 36px; border-radius: 6px; }
-.sec.gray .step { box-shadow: 0 1px 0 var(--line); }
-.step b { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
-.step strong { display: block; margin-top: 22px; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; font-weight: 900; letter-spacing: -0.04em; }
-.step span { display: block; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+/* 한 줄에 한 단계씩 */
+.steps-photo { aspect-ratio: 3 / 1; border-radius: 6px; margin-bottom: clamp(40px, 5vw, 64px); }
+.steps { border-top: 2px solid var(--ink); }
+.step { display: grid; grid-template-columns: 110px minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: center; padding: clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid #d9d9d9; }
+.step b { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+.step strong { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.3; font-weight: 900; letter-spacing: -0.04em; }
+.step span { font-size: 15px; color: var(--ink-2); }
+
+/* 단체급식 대표 품목 */
+.items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.item .photo { aspect-ratio: 1 / 1; border-radius: 6px; }
+.item b { display: block; margin-top: 18px; font-size: 13px; font-weight: 800; color: var(--red); }
+.item h3 { margin: 4px 0 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.25; font-weight: 900; letter-spacing: -0.04em; }
+.item p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+
+/* 첫 화면 작업 영상 */
+.hero-video { position: relative; height: calc(100svh - 76px); min-height: 560px; overflow: hidden; background: var(--dark); color: #fff; }
+.hv-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hv-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%); }
+.hv-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.hero-video .eyebrow { color: #fff; opacity: .9; }
+.hero-video .h-hero em { color: #ff4046; }
+.hero-video .sub { color: rgba(255,255,255,.86); }
+.hero-video .btn.line { color: #fff; }
 .supply { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .supply div { background: #fff; padding: 28px; border-radius: 6px; }
 .supply h3 { margin: 0 0 14px; font-size: 15px; font-weight: 800; color: var(--red); }
@@ -223,7 +240,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 1240px) {
   .header .bar { gap: 30px; }
   .nav { gap: 22px; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1080px) {
   body { padding-top: 106px; font-size: 16px; }
@@ -253,13 +270,19 @@ a { color: inherit; text-decoration: none; }
   .visit-box .photo { min-height: 240px; }
   .channel { min-height: 320px; }
   .match { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steps.three { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 90px minmax(0, 1fr); }
+  .step span { grid-column: 2; }
+  .hero-video { height: calc(100svh - 166px); min-height: 520px; }
+  .steps-photo { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 600px) {
   .h-hero { font-size: 34px; }
   .h-big { font-size: 31px; }
   .m-br { display: inline; }
-  .steps, .supply, .match { grid-template-columns: 1fr; }
+  .supply, .match { grid-template-columns: 1fr; }
+  .items { gap: 14px; }
+  .step { grid-template-columns: 1fr; gap: 8px; }
+  .step span { grid-column: auto; }
   .btn { padding: 16px 26px; font-size: 16px; }
   .cert div { grid-template-columns: 88px 1fr; gap: 12px; }
   .footer address span { display: block; }
