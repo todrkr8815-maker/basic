@@ -3,832 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오즈네이쳐 | 청주의 육류 전문 기업</title>
-<meta name="description" content="오즈네이쳐는 한돈과 수입육을 직접 고르고, HACCP 인증 작업장에서 손질해, 청주·세종·대전의 사업장과 가정의 식탁까지 전하는 육류 전문 회사입니다.">
-<meta property="og:title" content="오즈네이쳐 | 청주의 육류 전문 기업">
-<meta property="og:description" content="좋은 고기를 고르고, 바르게 손질해, 직접 전합니다.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="img/hero.jpg">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<title>오즈네이쳐 | 집단급식 육류 납품</title>
+<meta name="description" content="학교·기업·병원 급식실에 필요한 고기를 HACCP 인증 작업장에서 손질해, 전날 주문하면 다음 날 냉장차로 직접 납품합니다. 청주·세종·대전·천안.">
+<meta property="og:title" content="오즈네이쳐 | 집단급식 육류 납품">
+<meta property="og:description" content="매일 수백 명이 먹는 고기, 오즈네이쳐가 책임집니다.">
+<meta property="og:image" content="img/company.jpg">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #111111;
-    --ink-2: #444444;
-    --muted: #8a8a8a;
-    --line: #e6e6e6;
-    --paper: #ffffff;
-    --gray: #f4f4f4;
-    --dark: #0f0f0f;
-    --dark-2: #1a1a1a;
-    --red: #d81b20;
-    --gutter: clamp(20px, 5vw, 64px);
-    --max: 1280px;
-    --ease: cubic-bezier(.2, .7, .2, 1);
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Pretendard", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.7;
-    letter-spacing: -0.01em;
-    -webkit-font-smoothing: antialiased;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-  }
-  img { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-
-  /* ---------- 공통 타이포 ---------- */
-  .eyebrow {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 22px;
-  }
-  .h-display {
-    font-size: clamp(40px, 7.2vw, 96px);
-    line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    margin: 0;
-  }
-  .h-section {
-    font-size: clamp(30px, 4.4vw, 56px);
-    line-height: 1.25;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    margin: 0;
-  }
-  .lead {
-    font-size: clamp(17px, 1.6vw, 20px);
-    color: var(--ink-2);
-    line-height: 1.8;
-    margin: 28px 0 0;
-  }
-
-  /* ---------- 사진 자리 (img/ 폴더에 파일을 넣으면 자동으로 보임) ---------- */
-  .photo {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    background: linear-gradient(140deg, #2b2b2b, #141414);
-  }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .photo figcaption {
-    display: none;
-    position: absolute; inset: 0;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 24px;
-    color: rgba(255,255,255,.55);
-    font-size: 14px;
-    letter-spacing: 0.02em;
-  }
-  .photo figcaption::before {
-    content: "";
-    display: block;
-    width: 34px; height: 34px;
-    margin: 0 auto 12px;
-    border: 1.5px solid rgba(255,255,255,.35);
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, rgba(255,255,255,.35) 0 5px, transparent 6px);
-  }
-  .photo.is-empty img { display: none; }
-  .photo.is-empty figcaption { display: flex; flex-direction: column; }
-
-  /* ---------- 헤더 (카테고리 항상 노출) ---------- */
-  body { padding-top: 76px; }
-  [id] { scroll-margin-top: 92px; }
-  .header {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(255,255,255,.97);
-    box-shadow: 0 1px 0 var(--line);
-    backdrop-filter: saturate(1.4) blur(10px);
-  }
-  .header .bar { display: flex; align-items: center; gap: 44px; height: 76px; }
-  .logo { display: flex; align-items: baseline; gap: 10px; flex: none; }
-  .logo img { height: 40px; width: auto; }
-  .footer .logo img { height: 46px; }
-  .nav { display: flex; align-items: center; gap: 32px; min-width: 0; }
-  .nav a {
-    position: relative; padding: 26px 0;
-    font-size: 16px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
-    transition: color .2s;
-  }
-  .nav a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 17px; height: 2px;
-    background: var(--red); transform: scaleX(0); transform-origin: left;
-    transition: transform .35s var(--ease);
-  }
-  .nav a:hover, .nav a.is-active { color: var(--ink); }
-  .nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
-  .nav .only-m { display: none; }
-  .h-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
-  .h-tel { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; white-space: nowrap; }
-  .h-kakao, .h-store {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 16px; border-radius: 999px;
-    font-size: 14px; font-weight: 800; white-space: nowrap;
-  }
-  .h-kakao { background: #fee500; color: #191919; }
-  .h-store { background: var(--ink); color: #fff; }
-
-  /* ---------- 첫 화면: 회사 요약 ---------- */
-  .hero { padding: clamp(32px, 4vw, 60px) 0 clamp(56px, 6vw, 90px); }
-  .hero-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(28px, 3.5vw, 48px); }
-  .hero-title { margin: 0; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.2; font-weight: 800; letter-spacing: -0.045em; }
-  .hero-title em { font-style: normal; color: var(--red); }
-  .hero-lead { margin: 0; max-width: 32em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.75; color: var(--ink-2); }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .hero-cta .btn { padding: 15px 26px; font-size: 15px; }
-  .hero-photo { aspect-ratio: 2.8 / 1; border-radius: 4px; }
-  .hero-photo img { object-position: 30% 50%; }
-  .summary {
-    list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 2px solid var(--ink);
-  }
-  .summary a { display: block; height: 100%; padding: 26px 22px 6px 0; }
-  .summary li + li a { padding-left: 22px; border-left: 1px solid var(--line); }
-  .summary b { font-size: 13px; font-weight: 800; color: var(--red); }
-  .summary strong { display: block; margin-top: 8px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em; transition: color .2s; }
-  .summary span { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-2); }
-  .summary a:hover strong { color: var(--red); }
-
-  /* ---------- 브랜드 선언 ---------- */
-  .statement { padding: clamp(110px, 16vw, 200px) 0; text-align: center; }
-  .statement .lines {
-    font-size: clamp(24px, 3.6vw, 46px);
-    line-height: 1.55;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    margin: 0;
-  }
-  .statement .lines span { display: block; color: #d2d2d2; transition: color .8s var(--ease); }
-  .statement .lines span.is-lit { color: var(--ink); }
-  .statement .lines em { font-style: normal; color: var(--red); }
-  .statement .lines span:not(.is-lit) em { color: #e9b5b6; }
-
-  /* ---------- 대표 인사말 ---------- */
-  .ceo { background: var(--gray); padding: clamp(100px, 12vw, 160px) 0; }
-  .ceo .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 100px); align-items: center; }
-  .ceo .photo { aspect-ratio: 4 / 5; border-radius: 4px; max-width: 440px; width: 100%; }
-  .ceo blockquote { margin: 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; line-height: 1.4; letter-spacing: -0.04em; }
-  .ceo p { margin: 24px 0 0; max-width: 34em; color: var(--ink-2); }
-  .ceo .sign { margin-top: 36px; display: flex; align-items: baseline; gap: 12px; color: var(--muted); font-size: 15px; }
-  .ceo .sign strong { color: var(--ink); font-size: 24px; font-weight: 800; letter-spacing: .02em; }
-
-  /* ---------- 숫자 띠 ---------- */
-  .numbers { background: var(--dark); color: #fff; padding: clamp(110px, 14vw, 180px) 0; text-align: center; }
-  .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(60px, 7vw, 100px); }
-  .stat { padding: 10px 24px; border-left: 1px solid rgba(255,255,255,.14); }
-  .stat:first-child { border-left: 0; }
-  .stat strong {
-    display: block;
-    font-size: clamp(60px, 8.4vw, 128px);
-    font-weight: 900; line-height: 1; letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .stat strong small { font-size: .26em; font-weight: 800; color: var(--red); margin-left: 6px; letter-spacing: -0.02em; vertical-align: .9em; }
-  .stat .stat-t { margin: 26px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-  .stat .stat-d { margin: 8px 0 0; font-size: 15px; color: rgba(255,255,255,.6); }
-
-  /* ---------- 스토리 (01 고르다 / 02 다듬다 / 03 전하다) ---------- */
-  .story-head { padding: clamp(110px, 14vw, 180px) 0 clamp(50px, 6vw, 80px); text-align: center; }
-  .chapter {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    align-items: center;
-    gap: clamp(40px, 6vw, 110px);
-    padding: clamp(40px, 6vw, 80px) 0;
-  }
-  .chapter.reverse { grid-template-columns: 1fr 1.15fr; }
-  .chapter.reverse .photo { order: 2; }
-  .chapter .photo { aspect-ratio: 4 / 5; border-radius: 4px; }
-  .chapter .num {
-    display: block;
-    font-size: clamp(64px, 8vw, 120px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--ink);
-    margin-bottom: 26px;
-  }
-  .chapter .verb { font-size: 15px; font-weight: 700; color: var(--red); letter-spacing: .02em; margin-bottom: 14px; display: block; }
-  .chapter h3 { font-size: clamp(26px, 3vw, 40px); line-height: 1.35; font-weight: 800; letter-spacing: -0.035em; margin: 0; }
-  .chapter p { color: var(--ink-2); margin: 22px 0 0; max-width: 30em; }
-
-  /* ---------- 풀블리드 인용 ---------- */
-  .bleed { background: var(--dark); position: relative; height: 78vh; min-height: 480px; margin-top: clamp(80px, 10vw, 140px); color: #fff; overflow: hidden; }
-  .bleed .photo { position: absolute; inset: 0; }
-  .bleed .photo img { object-position: 70% center; }
-  .bleed::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.42); }
-  .bleed .wrap { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-  .bleed .photo.is-empty figcaption { align-items: flex-end; justify-content: flex-end; padding: 0 var(--gutter) 30px; font-size: 12px; }
-  .bleed .photo.is-empty figcaption::before { display: none; }
-  .bleed blockquote { margin: 0; font-size: clamp(28px, 4.4vw, 58px); font-weight: 800; line-height: 1.3; letter-spacing: -0.04em; }
-  .bleed cite { display: block; margin-top: 26px; font-style: normal; font-size: 15px; opacity: .8; letter-spacing: .04em; }
-
-  /* ---------- 제품 ---------- */
-  .products { padding: clamp(110px, 14vw, 180px) 0; background: var(--gray); }
-  .products-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 56px; }
-  .tabs { display: flex; gap: 8px; }
-  .tab {
-    border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
-    padding: 10px 22px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
-    transition: background .2s, color .2s;
-  }
-  .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .card { background: #fff; display: flex; flex-direction: column; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(0,0,0,.25); }
-  .card .photo { aspect-ratio: 1 / 1; }
-  .card-body { padding: 26px 26px 30px; display: flex; flex-direction: column; flex: 1; }
-  .card .tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--red); }
-  .card h4 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 0; line-height: 1.35; }
-  .card p { font-size: 15px; color: var(--ink-2); margin: 10px 0 0; flex: 1; }
-  .card .go { margin-top: 22px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
-  .card .go::after { content: "→"; transition: transform .3s var(--ease); }
-  .card:hover .go::after { transform: translateX(5px); }
-  .card[hidden] { display: none; }
-  .prod-banner { aspect-ratio: 21 / 8; border-radius: 4px; margin-bottom: 40px; }
-  .card .photo.is-empty .ph-word { font-size: 46px; font-weight: 900; letter-spacing: .14em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.3); }
-  .card .photo.is-empty .ph-word::before { display: none; }
-  .products-more { text-align: center; margin-top: 60px; }
-
-  /* ---------- 버튼 ---------- */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 17px 34px;
-    border-radius: 999px;
-    font-size: 16px; font-weight: 700;
-    background: var(--ink); color: #fff;
-    transition: transform .25s var(--ease), background .25s;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.red { background: var(--red); }
-  .btn.line { background: transparent; color: inherit; border: 1.5px solid currentColor; }
-
-  /* ---------- 사업자 납품 ---------- */
-  .b2b { background: var(--dark); color: #fff; padding: clamp(110px, 14vw, 180px) 0; }
-  .b2b .lead { color: rgba(255,255,255,.72); }
-  .b2b-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,.12); margin-top: 70px; border: 1px solid rgba(255,255,255,.12); }
-  .b2b-item { background: var(--dark); padding: 42px 30px 46px; }
-  .b2b-item b { display: block; font-size: 13px; letter-spacing: .2em; color: var(--red); font-weight: 800; }
-  .b2b-item h4 { font-size: 22px; font-weight: 800; margin: 16px 0 0; letter-spacing: -0.03em; line-height: 1.4; }
-  .b2b-item p { font-size: 15px; color: rgba(255,255,255,.65); margin: 12px 0 0; }
-  .b2b-cta { margin-top: 70px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px; }
-  .b2b-cta .tel { font-size: clamp(32px, 4vw, 52px); font-weight: 800; letter-spacing: -0.02em; }
-  .b2b-cta .tel small { display: block; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.6); letter-spacing: .02em; }
-
-  /* ---------- HACCP ---------- */
-  .trust { padding: clamp(110px, 14vw, 180px) 0; }
-  .trust-top { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 100px); align-items: center; }
-  .cert-img {
-    margin: 0; justify-self: center; width: 100%; max-width: 430px;
-    background: #fff; padding: 14px;
-    box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0,0,0,.35);
-    transform: rotate(-1.5deg);
-  }
-  .cert-img img { width: 100%; height: auto; }
-  .ccp-title { margin: clamp(80px, 9vw, 120px) 0 28px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
-  .ccp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .ccp { background: #fff; padding: 30px 28px 32px; }
-  .ccp b { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--red); }
-  .ccp h4 { margin: 10px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
-  .ccp p { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); }
-  .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
-  .scene { margin: 0; }
-  .scene .photo { aspect-ratio: 16 / 10; border-radius: 4px; }
-  .scene figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
-  .scene figcaption b { display: block; margin-bottom: 2px; font-size: 17px; font-weight: 800; color: var(--ink); }
-  .cert { margin-top: 40px; border-top: 2px solid var(--ink); }
-  .cert div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .cert dt { font-weight: 700; margin: 0; }
-  .cert dd { margin: 0; color: var(--ink-2); }
-
-  /* ---------- 오시는 길 / 문의 ---------- */
-  .visit { padding: 0 0 clamp(110px, 14vw, 180px); }
-  .visit-box { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--gray); }
-  .visit-box .photo { min-height: 420px; }
-  .visit-info { padding: clamp(40px, 5vw, 70px); }
-  .visit-info dl { margin: 34px 0 0; }
-  .visit-info dl div { padding: 18px 0; border-top: 1px solid #dcdcdc; }
-  .visit-info dt { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
-  .visit-info dd { margin: 6px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-  .visit-info .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-  .visit-info .btn { padding: 14px 24px; font-size: 15px; }
-
-  /* ---------- 푸터 ---------- */
-  .footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 70px 0 60px; font-size: 14px; }
-  .footer .top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.12); }
-  .footer .logo { color: #fff; }
-  .footer nav { display: flex; gap: 28px; flex-wrap: wrap; }
-  .footer nav a { color: rgba(255,255,255,.8); font-weight: 600; }
-  .footer address { font-style: normal; margin-top: 30px; line-height: 2; }
-  .footer address span + span::before { content: "|"; margin: 0 12px; opacity: .35; }
-  .footer .copy { margin-top: 20px; font-size: 13px; opacity: .7; }
-
-  /* ---------- 전화 · 카카오톡 바로가기 ---------- */
-  .ico { width: 18px; height: 18px; flex: none; fill: currentColor; }
-  .btn.kakao { background: #fee500; color: #191919; }
-
-  .quick {
-    position: fixed; right: 22px; top: 50%; z-index: 40;
-    transform: translateY(-50%);
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .quick a, .quick button {
-    width: 64px; height: 64px; border-radius: 50%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    border: 0; cursor: pointer; font: inherit;
-    font-size: 11px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
-    box-shadow: 0 10px 24px -8px rgba(0,0,0,.35);
-    transition: transform .25s var(--ease);
-  }
-  .quick a:hover, .quick button:hover { transform: scale(1.07); }
-  .quick .ico { width: 20px; height: 20px; }
-  .quick .q-kakao { background: #fee500; color: #191919; }
-  .quick .q-tel { background: var(--red); color: #fff; }
-  .quick .q-top { background: #fff; color: var(--ink); font-size: 12px; letter-spacing: .08em; }
-
-  .bottom-bar { display: none; }
-
-  .f-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .f-contact a {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 20px; border-radius: 999px;
-    font-size: 15px; font-weight: 700;
-    border: 1px solid rgba(255,255,255,.25); color: #fff;
-  }
-  .f-contact a.kakao { background: #fee500; border-color: #fee500; color: #191919; }
-
-  @media (max-width: 1520px) {
-    .h-tel span { display: none; }
-  }
-  @media (max-width: 1240px) {
-    .header .bar { gap: 32px; }
-    .nav { gap: 24px; }
-  }
-
-  /* ---------- 스크롤 등장 ---------- */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-  .reveal.is-in { opacity: 1; transform: none; }
-  .reveal.d1 { transition-delay: .12s; } .reveal.d2 { transition-delay: .24s; } .reveal.d3 { transition-delay: .36s; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .statement .lines span { color: var(--ink); }
-  }
-
-  /* ---------- 반응형 ---------- */
-  @media (max-width: 1024px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .b2b-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 1080px) {
-    body { font-size: 16px; }
-    body { padding-top: 106px; }
-    [id] { scroll-margin-top: 118px; }
-    .header .bar { flex-wrap: wrap; height: auto; gap: 0; }
-    .logo { height: 56px; align-items: center; }
-    .logo img { height: 32px; }
-    .nav {
-      order: 3; flex: 0 0 calc(100% + 2 * var(--gutter));
-      margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
-      gap: 22px; overflow-x: auto; scrollbar-width: none;
-      border-top: 1px solid var(--line);
-    }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav a { padding: 13px 0 14px; font-size: 15px; }
-    .nav a::after { bottom: 0; }
-    .nav .only-m { display: block; }
-    .h-store { display: none; }
-    .hero-head { grid-template-columns: 1fr; align-items: start; gap: 22px; }
-    .hero-photo { aspect-ratio: 16 / 10; }
-    .ceo .wrap { grid-template-columns: 1fr; }
-    .ceo .photo { max-width: none; aspect-ratio: 1 / 1; }
-    .ceo .photo img { object-position: 50% 20%; }
-    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .summary li a, .summary li + li a { padding: 20px 14px 18px 0; border-left: 0; }
-    .summary li:nth-child(even) a { padding-left: 16px; border-left: 1px solid var(--line); }
-    .summary li:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .quick { display: none; }
-    .bottom-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      display: grid; grid-template-columns: 1fr 1fr;
-      padding-bottom: env(safe-area-inset-bottom);
-      background: #fff;
-      box-shadow: 0 -6px 20px -10px rgba(0,0,0,.3);
-    }
-    .bottom-bar a {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      height: 60px; font-size: 16px; font-weight: 800;
-    }
-    .bottom-bar .b-tel { background: var(--ink); color: #fff; }
-    .bottom-bar .b-kakao { background: #fee500; color: #191919; }
-    body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
-    .num-grid { grid-template-columns: 1fr; gap: 0; }
-    .stat { border-left: 0; border-top: 1px solid rgba(255,255,255,.14); padding: 44px 0; }
-    .stat:first-child { border-top: 0; }
-    .chapter, .chapter.reverse { grid-template-columns: 1fr; gap: 34px; }
-    .chapter.reverse .photo { order: 0; }
-    .chapter .photo { aspect-ratio: 4 / 3; }
-    .trust-top { grid-template-columns: 1fr; }
-    .cert-img { max-width: 360px; }
-    .ccp-grid, .scenes { grid-template-columns: 1fr; }
-    .visit-box { grid-template-columns: 1fr; }
-    .visit-box .photo { min-height: 260px; }
-  }
-  @media (max-width: 600px) {
-    .grid { grid-template-columns: 1fr; }
-    .b2b-grid { grid-template-columns: 1fr; }
-    .products-top { margin-bottom: 36px; }
-    .cert div { grid-template-columns: 92px 1fr; gap: 12px; }
-    .prod-banner { aspect-ratio: 16 / 9; }
-    .footer address span { display: block; }
-    .footer address span + span::before { display: none; }
-  }
-</style>
+<link href="css/style.css" rel="stylesheet">
 </head>
 <body>
 
-<!-- ===================== HEADER ===================== -->
-<header class="header" id="header">
+<header class="header">
   <div class="wrap bar">
-    <a href="#top" class="logo" aria-label="오즈네이쳐 처음으로"><img src="img/logo.png" alt="OZ nature 주식회사 오즈네이쳐" width="467" height="120"></a>
+    <a href="index.html" class="logo" aria-label="오즈네이쳐 처음으로"><img src="img/logo.png" alt="OZ nature 주식회사 오즈네이쳐" width="467" height="120"></a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <a href="#about">회사 소개</a>
-      <a href="#story">브랜드 스토리</a>
-      <a href="#products">제품</a>
-      <a href="#business">사업자 납품</a>
-      <a href="#trust">HACCP</a>
-      <a href="#visit">오시는 길</a>
-      <a class="only-m" href="https://mkt.shopping.naver.com/link/698d1da7169c1566c870f14b" target="_blank" rel="noopener">스마트스토어</a>
+      <a href="index.html" class="is-active" aria-current="page">집단급식</a>
+      <a href="franchise.html">프랜차이즈 납품</a>
+      <a href="restaurant.html">식당 납품</a>
+      <a href="index.html#trust">HACCP</a>
+      <a href="index.html#ceo">회사 소개</a>
+      <a href="index.html#visit">오시는 길</a>
     </nav>
     <div class="h-actions">
       <a class="h-tel" href="tel:0432352345" aria-label="전화 043-235-2345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span>043-235-2345</span></a>
-      <a class="h-kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡</a>
-      <a class="h-store" href="https://mkt.shopping.naver.com/link/698d1da7169c1566c870f14b" target="_blank" rel="noopener">스마트스토어</a>
+      <a class="h-kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
     </div>
   </div>
 </header>
 
-<!-- 아이콘 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
   <symbol id="i-talk" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.06 1 .1 1.5.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></symbol>
 </svg>
 
-<!-- 옆 바로가기 (PC) -->
-<aside class="quick" aria-label="빠른 문의">
-  <a class="q-kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카톡 문의</a>
-  <a class="q-tel" href="tel:0432352345" title="043-235-2345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화</a>
-  <a class="q-top" href="#top" aria-label="맨 위로">TOP</a>
-</aside>
-
-<!-- 하단 고정 바 (모바일) -->
-<nav class="bottom-bar" aria-label="빠른 문의">
-  <a class="b-tel" href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화 상담</a>
-  <a class="b-kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
-</nav>
-
 <main id="top">
 
-<!-- ===================== HERO: 회사 요약 ===================== -->
+<!-- 첫 화면: 집단급식 -->
 <section class="hero">
   <div class="wrap" id="heroInner">
-    <div class="hero-head">
-      <div>
-        <span class="eyebrow reveal">Oznature · Cheongju, Korea</span>
-        <h1 class="hero-title reveal d1">한돈과 수입육을<br>직접 손질해 공급하는<br><em>청주의 육류 전문 기업</em></h1>
-      </div>
-      <div class="reveal d2">
-        <p class="hero-lead">오즈네이쳐는 HACCP 인증 작업장에서 고기를 손질해 식당·정육점·단체급식 사업장에 납품하고, 스마트스토어로 가정의 식탁에도 보냅니다.</p>
-        <div class="hero-cta">
-          <a class="btn red" href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>납품 상담 043-235-2345</a>
-          <a class="btn kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
-        </div>
-      </div>
+    <span class="eyebrow reveal">집단급식 육류 납품 · 청주 세종 대전 천안</span>
+    <h1 class="h-hero reveal d1">매일 수백 명이<br class="m-br"> 먹는 고기,<br>오즈네이쳐가 <em>책임집니다.</em></h1>
+    <p class="sub reveal d2">학교·기업·병원 급식실에 필요한 고기를 HACCP 인증 작업장에서 손질합니다. 전날 주문하시면 다음 날, 저희 냉장차로 직접 가져다드립니다.</p>
+    <div class="btns reveal d3">
+      <a class="btn red" href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>납품 상담 043-235-2345</a>
+      <a class="btn line" href="#service">어떻게 납품하나요?</a>
     </div>
-    <figure class="photo hero-photo reveal d1">
+    <figure class="photo hero-photo reveal d2">
       <img src="img/company.jpg" alt="오즈네이쳐 본사 건물과 냉장 배송 차량">
-      <figcaption>사진 자리 · img/company.jpg</figcaption>
+      <figcaption>img/company.jpg</figcaption>
     </figure>
-    <ul class="summary">
-      <li class="reveal"><a href="#products"><b>무엇을</b><strong>한돈 · 수입육</strong><span>국내산 한돈과 수입 소·돼지고기</span></a></li>
-      <li class="reveal d1"><a href="#trust"><b>어디서</b><strong>HACCP 작업장</strong><span>인증받은 작업장에서 손질·포장</span></a></li>
-      <li class="reveal d2"><a href="#business"><b>누구에게</b><strong>사업장 · 가정</strong><span>식당·정육점·단체급식 납품, 온라인 판매</span></a></li>
-      <li class="reveal d3"><a href="#numbers"><b>어떻게</b><strong>직접 배송</strong><span>청주·세종·대전 자체 배송, 평일 당일 발송</span></a></li>
-    </ul>
   </div>
 </section>
 
-<!-- ===================== STATEMENT ===================== -->
-<section class="statement" id="about">
+<!-- 숫자로 가치 입증 -->
+<section class="numbers" aria-label="숫자로 보는 오즈네이쳐">
   <div class="wrap">
-    <span class="eyebrow reveal">Our Promise</span>
-    <p class="lines" id="lines">
-      <span>좋은 고기를 <em>고르고,</em></span>
-      <span>바르게 <em>손질해,</em></span>
-      <span>필요한 곳까지</span>
-      <span><em>직접 전합니다.</em></span>
-    </p>
-  </div>
-</section>
-
-<!-- ===================== CEO ===================== -->
-<section class="ceo" id="ceo">
-  <div class="wrap">
-    <figure class="photo reveal">
-      <img src="img/ceo.jpg" alt="오즈네이쳐 김대식 대표">
-      <figcaption>img/ceo.jpg</figcaption>
-    </figure>
-    <div class="reveal d1">
-      <span class="eyebrow">CEO Message</span>
-      <blockquote>고기는 정직해야 합니다.<br>고르는 눈도, 다루는 손도.</blockquote>
-      <p>오즈네이쳐는 사장님의 주방에 들어가는 고기도, 가정의 식탁에 오르는 고기도 같은 기준으로 다룹니다. HACCP 작업장에서 바르게 손질하고, 저희 차로 직접 싣고 가는 이유입니다.</p>
-      <p>한 번 거래를 시작한 분이 오래 함께하실 수 있도록, 매일의 기본을 지키겠습니다.</p>
-      <div class="sign">오즈네이쳐 대표 <strong>김대식</strong></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== FACTS ===================== -->
-<section class="numbers" id="numbers" aria-label="숫자로 보는 오즈네이쳐">
-  <div class="wrap">
-    <span class="eyebrow reveal">In Numbers</span>
-    <h2 class="h-section reveal d1">숫자로 보는 오즈네이쳐</h2>
+    <span class="eyebrow reveal">Proof</span>
+    <h2 class="h-big reveal d1">말보다 <em>숫자</em>가<br>먼저 증명합니다.</h2>
+    <p class="sub reveal d2">한 번 거래를 시작한 곳은 오래 남습니다. 그게 저희가 고기를 다루는 방식입니다.</p>
     <div class="num-grid">
-      <div class="stat reveal">
-        <strong><span class="count" data-to="11:30">11:30</span></strong>
-        <p class="stat-t">당일 발송 마감</p>
-        <p class="stat-d">평일 오전 11시 30분 전 주문은<br>그날 바로 보냅니다.</p>
-      </div>
-      <div class="stat reveal d1">
-        <strong><span class="count" data-to="3">3</span><small>개 도시</small></strong>
-        <p class="stat-t">직접 배송</p>
-        <p class="stat-d">청주·세종·대전은<br>저희 차로 직접 가져다드립니다.</p>
-      </div>
-      <div class="stat reveal d2">
-        <strong><span class="count" data-to="50,000">50,000</span><small>원</small></strong>
-        <p class="stat-t">이상 무료배송</p>
-        <p class="stat-d">진공포장·아이스팩·아이스박스까지<br>챙겨 보내 드립니다.</p>
-      </div>
+      <div class="stat reveal"><strong><span class="count" data-to="80">80</span><small>여 곳</small></strong><p><b>지금 거래 중인 곳</b>급식·프랜차이즈·식당</p></div>
+      <div class="stat reveal d1"><strong><span class="count" data-to="10">10</span><small>곳 이상</small></strong><p><b>20년째 함께하는 거래처</b>한 번 맺은 거래가 이어집니다</p></div>
+      <div class="stat reveal d2"><strong><span class="count" data-to="5~10">5~10</span><small>곳</small></strong><p><b>해마다 새로 늘어나는 거래처</b>매년 새 거래처가 더해집니다</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== STORY ===================== -->
-<section id="story">
-  <div class="story-head wrap">
-    <span class="eyebrow reveal">Our Story</span>
-    <h2 class="h-section reveal d1">고기 한 점이<br>식탁에 오르기까지</h2>
-  </div>
-
+<!-- 고민 → 답 -->
+<section class="sec" id="why">
   <div class="wrap">
-    <article class="chapter">
-      <figure class="photo reveal">
-        <img src="img/story-1.jpg" alt="부위별로 고른 원육">
-        <figcaption>사진 자리 · img/story-1.jpg<br>원육·부위 사진</figcaption>
-      </figure>
-      <div class="reveal d1">
-        <span class="num">01</span>
-        <span class="verb">고르다</span>
-        <h3>좋은 고기는<br>고르는 데서 시작됩니다</h3>
-        <p>국내산 한돈부터 수입 소고기·돼지고기까지. 찜, 구이, 불고기, 국거리처럼 쓰임에 맞는 부위를 골라 들여옵니다.</p>
-      </div>
-    </article>
-
-    <article class="chapter reverse">
-      <figure class="photo reveal">
-        <img src="img/story-2.jpg" alt="HACCP 작업장에서 고기를 손질하는 모습">
-        <figcaption>사진 자리 · img/story-2.jpg<br>작업장 손질 장면</figcaption>
-      </figure>
-      <div class="reveal d1">
-        <span class="num">02</span>
-        <span class="verb">다듬다</span>
-        <h3>HACCP 작업장에서<br>바르게 손질합니다</h3>
-        <p>위생 기준을 지키는 HACCP 인증 작업장에서 부위마다 용도에 맞게 손질하고, 진공포장으로 신선함을 지킵니다.</p>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <figure class="photo reveal">
-        <img src="img/story-3.jpg" alt="오즈네이쳐 냉장 배송 차량">
-        <figcaption>사진 자리 · img/story-3.jpg<br>포장·배송 장면</figcaption>
-      </figure>
-      <div class="reveal d1">
-        <span class="num">03</span>
-        <span class="verb">전하다</span>
-        <h3>청주·세종·대전은<br>직접 싣고 갑니다</h3>
-        <p>사업장 납품은 자체 배송으로, 가정 주문은 평일 오전 11시 30분 이전이면 그날 바로 보냅니다. 진공포장에 아이스팩과 아이스박스까지 챙겨 담습니다.</p>
-      </div>
-    </article>
-  </div>
-
-  <div class="bleed" id="bleed">
-    <figure class="photo">
-      <img src="img/wide.jpg" alt="잘 구워진 고기가 놓인 식탁">
-      <figcaption>사진 자리 · img/wide.jpg (식탁·조리 장면)</figcaption>
-    </figure>
-    <div class="wrap">
-      <blockquote class="reveal">고기를 아는 사람이<br>고기를 다룹니다.</blockquote>
-      <cite class="reveal d1">OZNATURE, 청주 지동로</cite>
+    <div class="sec-head">
+      <span class="eyebrow reveal">Why Oznature</span>
+      <h2 class="h-big reveal d1">급식 담당자님의 걱정,<br><em>먼저 해결했습니다.</em></h2>
+    </div>
+    <div class="qa">
+      <div class="qa-row reveal"><div class="qa-q">고기값이 갑자기 오르면요?</div><div class="qa-a"><strong>오르기 전에 먼저 알려 드립니다.</strong><span>시세가 오르면 미리 말씀드리고 단가를 조정합니다. 몰래 올리는 일은 없습니다.</span></div></div>
+      <div class="qa-row reveal"><div class="qa-q">배송이 늦으면 조리가 밀려요.</div><div class="qa-a"><strong>전날 주문, 다음 날 직접 배송.</strong><span>택배가 아니라 저희 냉장차가 갑니다. 청주·세종·대전·천안 모두 자체 배송입니다.</span></div></div>
+      <div class="qa-row reveal"><div class="qa-q">위생은 믿을 수 있나요?</div><div class="qa-a"><strong>HACCP 인증 작업장에서 손질합니다.</strong><span>금속검출기를 통과하고, 원료육과 완제품 모두 냉장 보관 기준을 지킵니다.</span></div></div>
+      <div class="qa-row reveal"><div class="qa-q">받은 고기가 이상하면요?</div><div class="qa-a"><strong>바로 바꿔 드립니다.</strong><span>제품에 문제가 있으면 교환·반품해 드립니다.</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== PRODUCTS ===================== -->
-<section class="products" id="products">
+<!-- 큰 사진 띠 (페이드) -->
+<div class="bleed" id="bleed">
+  <figure class="photo"><img src="img/wide.jpg" alt="도마 위에 놓인 돼지고기"><figcaption>img/wide.jpg</figcaption></figure>
+  <div class="wrap"><p>매일 먹는 고기라서,<br>매일 같은 기준으로.</p></div>
+</div>
+
+<!-- 납품 과정 -->
+<section class="sec gray" id="service">
   <div class="wrap">
-    <div class="products-top">
-      <div>
-        <span class="eyebrow reveal">Our Meat</span>
-        <h2 class="h-section reveal d1">오즈네이쳐의 고기</h2>
-      </div>
-      <div class="tabs reveal d2" role="tablist" aria-label="제품 분류">
-        <button class="tab" role="tab" aria-selected="true" data-filter="all">전체</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="pork">돼지고기</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="beef">소고기</button>
-      </div>
+    <div class="sec-head">
+      <span class="eyebrow reveal">Service</span>
+      <h2 class="h-big reveal d1">이렇게 <em>4단계</em>로<br>납품합니다.</h2>
+      <p class="sub reveal d2">처음이어도 어렵지 않습니다. 전화 한 통이면 시작됩니다.</p>
     </div>
-
-    <figure class="photo prod-banner reveal">
-      <img src="img/hero.jpg" alt="도마 위에 놓인 여러 부위의 소고기">
-      <figcaption>img/hero.jpg</figcaption>
-    </figure>
-
-    <div class="grid" id="grid">
-      <a class="card reveal" data-cat="pork" href="https://mkt.shopping.naver.com/link/698d1f79c002434027ada18e" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-moksal.jpg" alt="한돈 한방 목살"><figcaption class="ph-word">PORK</figcaption></figure>
-        <div class="card-body"><span class="tag">한돈 · 2kg</span><h4>한돈 한방 목살</h4><p>구이용과 수육용, 두 가지로 손질해 드립니다.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal d1" data-cat="pork" href="https://mkt.shopping.naver.com/link/698d1f791705d6275b0045d2" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-galbi.jpg" alt="돼지갈비"><figcaption class="ph-word">PORK</figcaption></figure>
-        <div class="card-body"><span class="tag">돼지고기 · 1kg</span><h4>돼지갈비 (찜용 · 포갈비)</h4><p>찜에는 찜용, 구이에는 포갈비. 요리에 맞춰 고르세요.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal d2" data-cat="pork" href="https://mkt.shopping.naver.com/link/698d1f79c002434027ada18d" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-yangnyeom-galbi.jpg" alt="양념돼지갈비"><figcaption class="ph-word">PORK</figcaption></figure>
-        <div class="card-body"><span class="tag">돼지고기 · 5kg</span><h4>양념돼지갈비</h4><p>양념까지 끝내 보내 드려요. 굽기만 하면 됩니다.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal" data-cat="pork" href="https://mkt.shopping.naver.com/link/6ad725ad77dc1937d99440e9" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-samgyeop.jpg" alt="3mm 냉동삼겹살"><figcaption class="ph-word">PORK</figcaption></figure>
-        <div class="card-body"><span class="tag">오스트리아산 · 1kg</span><h4>3mm 신선 냉동삼겹</h4><p>얇게 3mm. 팬에 올리면 금방 바삭하게 익습니다.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal d1" data-cat="pork" href="https://mkt.shopping.naver.com/link/69c37da4ce543671888dd5b5" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-jeyuk.jpg" alt="제육볶음용 돈목전지"><figcaption class="ph-word">PORK</figcaption></figure>
-        <div class="card-body"><span class="tag">돼지고기 · 1kg</span><h4>제육볶음용 돈목전지</h4><p>볶음에 딱 맞게 썰어 두었어요. 양념만 하면 끝.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal d2" data-cat="beef" href="https://mkt.shopping.naver.com/link/698d1f793eb2e502c5e3b809" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-la-galbi.jpg" alt="LA 꽃갈비"><figcaption class="ph-word">BEEF</figcaption></figure>
-        <div class="card-body"><span class="tag">초이스 등급 · 2kg</span><h4>LA 꽃갈비</h4><p>초이스 등급 LA갈비를 지방까지 정리해서 보냅니다.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal" data-cat="beef" href="https://mkt.shopping.naver.com/link/698d1f793eb2e502c5e3b808" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-yangnyeom-la.jpg" alt="양념 LA갈비"><figcaption class="ph-word">BEEF</figcaption></figure>
-        <div class="card-body"><span class="tag">소고기 · 5kg</span><h4>양념 LA갈비</h4><p>간장 양념, 너무 달지 않게. 온 가족이 좋아하는 맛.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal d1" data-cat="beef" href="https://mkt.shopping.naver.com/link/6a0e59be100adc7373855325" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-bulgogi.jpg" alt="소불고기용 우목심"><figcaption class="ph-word">BEEF</figcaption></figure>
-        <div class="card-body"><span class="tag">소고기 · 1kg</span><h4>소불고기용 우목심</h4><p>불고기 두께로 썰어 두었어요. 저녁 한 끼가 쉬워집니다.</p><span class="go">스토어에서 보기</span></div>
-      </a>
-      <a class="card reveal d2" data-cat="beef" href="https://mkt.shopping.naver.com/link/6b03e7d5f072e06bc99b53ff" target="_blank" rel="noopener">
-        <figure class="photo"><img src="img/p-gukgeori.jpg" alt="우목심 국거리"><figcaption class="ph-word">BEEF</figcaption></figure>
-        <div class="card-body"><span class="tag">소고기 · 500g</span><h4>우목심 국거리</h4><p>미역국, 무국에 바로 넣는 크기로 손질했습니다.</p><span class="go">스토어에서 보기</span></div>
-      </a>
+    <div class="steps">
+      <div class="step reveal"><b>STEP 1</b><strong>품목·사용량·지역을 알려 주세요</strong><span>쓰시는 부위와 양을 듣고 바로 안내해 드립니다.</span></div>
+      <div class="step reveal d1"><b>STEP 2</b><strong>샘플로 먼저 확인하세요</strong><span>샘플은 구매해서 받아 보실 수 있습니다. 샘플만 택배로도 보냅니다.</span></div>
+      <div class="step reveal d2"><b>STEP 3</b><strong>전날 주문, 다음 날 도착</strong><span>1박스부터 주문됩니다. 저희 냉장차로 직접 배송합니다.</span></div>
+      <div class="step reveal d3"><b>STEP 4</b><strong>단가는 시세대로, 투명하게</strong><span>오를 땐 미리 알립니다. 결제는 카드 또는 계좌이체.</span></div>
     </div>
-
-    <div class="products-more reveal">
-      <a class="btn" href="https://mkt.shopping.naver.com/link/698d1da7169c1566c870f14b" target="_blank" rel="noopener">스마트스토어 전체 보기 →</a>
+    <div class="supply">
+      <div class="reveal"><h3>공급하는 고기</h3><div class="chips"><span>한돈</span><span>수입 소고기</span><span>수입 돼지고기</span></div></div>
+      <div class="reveal d1"><h3>용도에 맞게 손질</h3><div class="chips"><span>불고기용</span><span>국거리</span><span>찜용</span><span>제육용</span><span>구이용</span><span>수육용</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== B2B ===================== -->
-<section class="b2b" id="business">
-  <div class="wrap">
-    <span class="eyebrow reveal">For Business</span>
-    <h2 class="h-section reveal d1">사장님, 고기 거래처<br>오즈네이쳐로 바꿔 보세요.</h2>
-    <p class="lead reveal d2">식당, 정육점, 단체급식 사업장에 고기를 납품합니다.<br>먼저 샘플로 받아 보고 결정하셔도 됩니다.</p>
-
-    <div class="b2b-grid">
-      <div class="b2b-item reveal"><b>01</b><h4>샘플 먼저</h4><p>매장 방문이나 택배로 샘플을 받아 보고 정하세요.</p></div>
-      <div class="b2b-item reveal d1"><b>02</b><h4>한돈·수입육 전문</h4><p>국내산 한돈과 수입 소·돼지고기를 한 곳에서 받으세요.</p></div>
-      <div class="b2b-item reveal d2"><b>03</b><h4>HACCP 작업장</h4><p>인증받은 작업장에서 손질하고 포장합니다.</p></div>
-      <div class="b2b-item reveal d3"><b>04</b><h4>직접 배송</h4><p>청주·세종·대전은 저희 차로 직접 가져다드립니다.</p></div>
-    </div>
-
-    <div class="b2b-cta reveal">
-      <a class="tel" href="tel:0432352345"><small>납품 상담 · 샘플 문의</small>043-235-2345</a>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="btn red" href="tel:0432352345">지금 전화하기</a>
-        <a class="btn kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== TRUST / HACCP ===================== -->
-<section class="trust" id="trust">
+<!-- HACCP -->
+<section class="sec" id="trust">
   <div class="wrap">
     <div class="trust-top">
       <figure class="cert-img reveal">
         <img src="img/haccp-cert.png" alt="오즈네이쳐 안전관리인증(HACCP) 인증서 제2023-6-0044호" width="595" height="731">
       </figure>
       <div class="reveal d1">
-        <span class="eyebrow">Safety First</span>
-        <h2 class="h-section">눈에 보이지 않는 곳까지<br>기준대로 지킵니다.</h2>
-        <p class="lead">오즈네이쳐 작업장은 한국식품안전관리인증원의 안전관리인증(HACCP)을 받은 식육포장처리 작업장입니다. 2023년 처음 인증을 받았고, 2026년 유효기간을 연장했습니다.</p>
+        <span class="eyebrow">HACCP</span>
+        <h2 class="h-big">보이지 않는 곳까지<br><em>기준대로.</em></h2>
+        <p class="sub">한국식품안전관리인증원의 HACCP 인증을 받은 식육포장처리 작업장입니다. 2023년 처음 인증받고, 2026년 연장했습니다.</p>
         <dl class="cert">
           <div><dt>인증번호</dt><dd>제2023-6-0044호</dd></div>
           <div><dt>적용 업종</dt><dd>식육포장처리업 (포장육)</dd></div>
-          <div><dt>최초 인증</dt><dd>2023. 02. 06</dd></div>
           <div><dt>유효기간</dt><dd>2026. 02. 06 ~ 2029. 02. 05</dd></div>
           <div><dt>인증기관</dt><dd>한국식품안전관리인증원</dd></div>
         </dl>
       </div>
     </div>
-
-    <h3 class="ccp-title reveal">세 단계 중요관리점(CCP)을 지킵니다</h3>
     <div class="ccp-grid">
-      <div class="ccp reveal"><b>CCP-1B</b><h4>원료육 냉장보관</h4><p>들어온 원료육은 정해진 온도에서 냉장 보관합니다.</p></div>
-      <div class="ccp reveal d1"><b>CCP-2P</b><h4>금속검출</h4><p>손질한 고기를 금속검출기에 통과시켜 이물을 확인합니다.</p></div>
-      <div class="ccp reveal d2"><b>CCP-3B</b><h4>완제품 냉장보관</h4><p>포장을 마친 제품도 출고 전까지 냉장 보관합니다.</p></div>
+      <div class="ccp reveal"><b>CCP-1B</b><strong>원료육 냉장보관</strong><span>들어온 고기는 정해진 온도에서 냉장 보관합니다.</span></div>
+      <div class="ccp reveal d1"><b>CCP-2P</b><strong>금속검출</strong><span>손질한 고기를 금속검출기에 통과시켜 이물을 확인합니다.</span></div>
+      <div class="ccp reveal d2"><b>CCP-3B</b><strong>완제품 냉장보관</strong><span>포장을 마친 제품도 출고 전까지 냉장 보관합니다.</span></div>
     </div>
-
     <div class="scenes">
-      <figure class="scene reveal">
-        <div class="photo"><img src="img/haccp-metal.webp" alt="고기 상자가 금속검출기를 지나가는 모습"></div>
-        <figcaption><b>금속검출기 통과</b>손질한 고기가 금속검출기를 지나가는 모습입니다.</figcaption>
-      </figure>
-      <figure class="scene reveal d1">
-        <div class="photo"><img src="img/haccp-clean.webp" alt="작업장 바닥과 운반 상자를 물로 세척하는 모습"></div>
-        <figcaption><b>작업장 세척</b>작업장 바닥과 운반 상자를 물로 깨끗이 씻어 냅니다.</figcaption>
-      </figure>
+      <figure class="scene reveal"><div class="photo"><img src="img/haccp-metal.webp" alt="고기 상자가 금속검출기를 지나가는 모습"></div><figcaption><b>금속검출기 통과</b>손질한 고기가 금속검출기를 지나갑니다.</figcaption></figure>
+      <figure class="scene reveal d1"><div class="photo"><img src="img/haccp-clean.webp" alt="작업장 바닥과 운반 상자를 물로 세척하는 모습"></div><figcaption><b>작업장 세척</b>바닥과 운반 상자를 물로 깨끗이 씻어 냅니다.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ===================== VISIT ===================== -->
-<section class="visit" id="visit">
+<!-- 다른 납품 채널 -->
+<section class="sec gray" id="channels">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Other Channels</span>
+      <h2 class="h-big reveal d1">급식 말고도,<br><em>이런 곳</em>에 납품합니다.</h2>
+    </div>
+    <div class="channels">
+      <a class="channel reveal" href="franchise.html">
+        <figure class="photo"><img src="img/story-2.jpg" alt="" aria-hidden="true"><figcaption></figcaption></figure>
+        <div><span>프랜차이즈 본사·가맹점</span><strong>프랜차이즈 납품</strong><i>어느 가맹점에서도 같은 고기로 →</i></div>
+      </a>
+      <a class="channel reveal d1" href="restaurant.html">
+        <figure class="photo"><img src="img/hero.jpg" alt="" aria-hidden="true"><figcaption></figcaption></figure>
+        <div><span>고깃집·국밥집·백반집</span><strong>식당 납품</strong><i>1박스부터, 가게 앞까지 →</i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 대표 인사말 -->
+<section class="sec ceo" id="ceo">
+  <div class="wrap">
+    <figure class="photo reveal"><img src="img/ceo.jpg" alt="오즈네이쳐 김대식 대표"><figcaption>img/ceo.jpg</figcaption></figure>
+    <div class="reveal d1">
+      <span class="eyebrow">CEO Message</span>
+      <blockquote>고기를 팔고 끝나는 회사가 아니라,<br>오래 함께 가는 파트너.</blockquote>
+      <p>단기 이익보다 거래처와 오래 가는 길을 택했습니다. 시세가 오르면 먼저 말씀드리고, 문제가 생기면 바로 바꿔 드립니다. 20년째 함께하는 거래처가 있는 이유입니다.</p>
+      <div class="sign">오즈네이쳐 대표 <strong>김대식</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 오시는 길 -->
+<section class="sec" id="visit" style="padding-top:0">
   <div class="wrap">
     <div class="visit-box reveal">
-      <figure class="photo">
-        <img src="img/store.jpg" alt="오즈네이쳐 매장 외관">
-        <figcaption>사진 자리 · img/store.jpg<br>매장 외관</figcaption>
-      </figure>
+      <figure class="photo"><img src="img/store.jpg" alt="오즈네이쳐 본사 건물"><figcaption>img/store.jpg</figcaption></figure>
       <div class="visit-info">
-        <span class="eyebrow">Visit &amp; Contact</span>
-        <h2 class="h-section" style="font-size:clamp(28px,3.4vw,42px)">청주 지동로에서<br>기다리고 있습니다.</h2>
+        <span class="eyebrow">Visit</span>
+        <h2 class="h-big" style="font-size:clamp(30px,3.4vw,46px)">청주 지동로에서<br>기다립니다.</h2>
         <dl>
-          <div><dt>매장</dt><dd>충북 청주시 흥덕구 지동로 37</dd></div>
+          <div><dt>주소</dt><dd>충북 청주시 흥덕구 지동로 37</dd></div>
           <div><dt>전화</dt><dd><a href="tel:0432352345">043-235-2345</a></dd></div>
-          <div><dt>카카오톡</dt><dd><a href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener">오즈네이쳐 채널 문의 →</a></dd></div>
-          <div><dt>온라인</dt><dd>네이버 스마트스토어 · 톡톡 상담</dd></div>
+          <div><dt>배송 지역</dt><dd>청주 · 세종 · 대전 · 천안 (자체 배송)</dd></div>
         </dl>
-        <div class="btns">
-          <a class="btn kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
+        <div class="btns" style="margin-top:28px">
           <a class="btn" href="https://map.naver.com/p/search/%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%ED%9D%A5%EB%8D%95%EA%B5%AC%20%EC%A7%80%EB%8F%99%EB%A1%9C%2037" target="_blank" rel="noopener">네이버 지도로 보기</a>
-          <a class="btn line" href="https://mkt.shopping.naver.com/link/698d1da7169c1566c870f14b" target="_blank" rel="noopener">스마트스토어</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 마지막 한 마디 -->
+<section class="call">
+  <div class="wrap">
+    <h2 class="h-big reveal">고민은 짧게,<br>전화 <em>한 통</em>이면 됩니다.</h2>
+    <p class="sub reveal d1">쓰시는 품목·사용량·지역만 말씀해 주세요. 바로 안내해 드립니다.</p>
+    <a class="tel reveal d2" href="tel:0432352345">043-235-2345</a>
+  </div>
+</section>
+
 </main>
 
-<!-- ===================== FOOTER ===================== -->
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <a href="#top" class="logo" aria-label="오즈네이쳐 처음으로"><img src="img/logo.png" alt="OZ nature 주식회사 오즈네이쳐" width="467" height="120"></a>
+      <a href="index.html" class="logo" aria-label="오즈네이쳐 처음으로"><img src="img/logo.png" alt="OZ nature 주식회사 오즈네이쳐" width="467" height="120"></a>
       <nav aria-label="하단 메뉴">
-        <a href="#story">브랜드 스토리</a>
-        <a href="#products">제품</a>
-        <a href="#business">사업자 납품</a>
-        <a href="#visit">오시는 길</a>
+        <a href="index.html">집단급식</a>
+        <a href="franchise.html">프랜차이즈 납품</a>
+        <a href="restaurant.html">식당 납품</a>
+        <a href="https://mkt.shopping.naver.com/link/698d1da7169c1566c870f14b" target="_blank" rel="noopener">스마트스토어</a>
       </nav>
     </div>
     <div class="f-contact">
       <a href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>043-235-2345</a>
-      <a class="kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 채널</a>
+      <a class="kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
     </div>
     <address>
       <span>농업회사법인 오즈네이쳐 주식회사</span>
+      <span>대표 김대식</span>
       <span>충북 청주시 흥덕구 지동로 37</span>
       <span>TEL 043-235-2345</span>
     </address>
@@ -836,118 +234,15 @@
   </div>
 </footer>
 
-<script>
-  // 사진이 아직 없으면 '사진 자리' 안내를 보여 줌
-  document.querySelectorAll('.photo img').forEach(function (img) {
-    function empty() { img.closest('.photo').classList.add('is-empty'); }
-    if (img.complete && img.naturalWidth === 0) empty();
-    img.addEventListener('error', empty);
-  });
+<aside class="quick" aria-label="빠른 연결">
+  <a class="q-tel" href="tel:0432352345" title="043-235-2345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화</a>
+  <a class="q-top" href="#top" aria-label="맨 위로">TOP</a>
+</aside>
+<nav class="bottom-bar" aria-label="빠른 문의">
+  <a class="b-tel" href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화 상담</a>
+  <a class="b-kakao" href="https://pf.kakao.com/_JtUXG" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 문의</a>
+</nav>
 
-  // 상단 카테고리: 지금 보고 있는 섹션 표시
-  var nav = document.getElementById('nav');
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-  var navSecs = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  var activeIdx = -2;
-  function activeNav() {
-    var line = window.innerHeight * 0.35, cur = -1;
-    navSecs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < line) cur = i; });
-    if (cur === activeIdx) return;
-    activeIdx = cur;
-    navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
-    if (cur >= 0 && nav.scrollWidth > nav.clientWidth) {
-      var a = navLinks[cur];
-      nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
-    }
-  }
-  activeNav();
-  window.addEventListener('scroll', activeNav, { passive: true });
-
-  // 스크롤 등장
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-
-    // 선언문: 스크롤에 맞춰 한 줄씩 진하게
-    var lines = document.querySelectorAll('#lines span');
-    function lightLines() {
-      var mark = window.innerHeight * 0.62;
-      lines.forEach(function (s) { s.classList.toggle('is-lit', s.getBoundingClientRect().top < mark); });
-    }
-    lightLines();
-    window.addEventListener('scroll', lightLines, { passive: true });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
-    document.querySelectorAll('#lines span').forEach(function (s) { s.classList.add('is-lit'); });
-  }
-
-  // 숫자: 화면에 닿으면 무작위로 돌다가 목표 숫자에서 멈춤
-  function runCount(el) {
-    var target = el.dataset.to, chars = target.split(''), locked = chars.map(function (c) { return !/\d/.test(c); });
-    var order = 0, start = performance.now();
-    var lockAt = chars.map(function (c) { return /\d/.test(c) ? 700 + (order++) * 230 : 0; });
-    (function tick(now) {
-      var t = now - start, done = true;
-      el.textContent = chars.map(function (c, i) {
-        if (locked[i] || t >= lockAt[i]) { locked[i] = true; return c; }
-        done = false;
-        return String(Math.floor(Math.random() * 10));
-      }).join('');
-      if (!done) setTimeout(function () { requestAnimationFrame(tick); }, 45);
-    })(start);
-  }
-  var counts = document.querySelectorAll('.count');
-  if ('IntersectionObserver' in window && !reduce) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
-      });
-    }, { threshold: 0.6 });
-    counts.forEach(function (el) { cio.observe(el); });
-  }
-
-  // 주제가 바뀌는 두 곳의 페이드: 첫 화면 요약이 사라지고, 큰 사진이 나타났다 사라짐
-  if (!reduce) {
-    var heroInner = document.getElementById('heroInner');
-    var bleed = document.getElementById('bleed');
-    var bleedPhoto = bleed.querySelector('.photo');
-    var bleedText = bleed.querySelector('.wrap');
-    var ticking = false;
-    function clamp(v) { return Math.max(0, Math.min(1, v)); }
-    function fades() {
-      ticking = false;
-      var vh = window.innerHeight;
-      var p = clamp((window.scrollY - vh * 0.15) / (vh * 0.7));
-      heroInner.style.opacity = 1 - p;
-      heroInner.style.transform = 'translateY(' + (-50 * p) + 'px)';
-      var r = bleed.getBoundingClientRect();
-      var o = Math.min(clamp((vh - r.top) / (vh * 0.75)), clamp(r.bottom / (vh * 0.75)));
-      bleedPhoto.style.opacity = o;
-      bleedText.style.opacity = o;
-    }
-    fades();
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(fades); }
-    }, { passive: true });
-  }
-
-  // 제품 분류 탭
-  var tabs = document.querySelectorAll('.tab');
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t); });
-      var f = t.dataset.filter;
-      document.querySelectorAll('#grid .card').forEach(function (c) {
-        c.hidden = !(f === 'all' || c.dataset.cat === f);
-        c.classList.add('is-in');
-      });
-    });
-  });
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
