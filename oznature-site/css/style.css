@@ -199,10 +199,11 @@ a { color: inherit; text-decoration: none; }
 .visit-info dl div { padding: 16px 0; border-top: 1px solid #dcdcdc; }
 .visit-info dt { font-size: 14px; font-weight: 700; color: var(--muted); }
 .visit-info dd { margin: 4px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-.call { background: var(--red); color: #fff; padding: clamp(90px, 11vw, 150px) 0; text-align: center; }
-.call .h-big em { color: #fff; text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: .06em; }
-.call .sub { margin-left: auto; margin-right: auto; color: rgba(255,255,255,.85); }
-.call .tel { display: inline-block; margin-top: 36px; font-size: clamp(44px, 7vw, 104px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+.call { background: #fff; color: var(--ink); padding: clamp(90px, 11vw, 150px) 0; text-align: center; border-top: 1px solid var(--line); }
+.call .sub { margin-left: auto; margin-right: auto; color: var(--ink-2); }
+.call .h-big { font-size: clamp(30px, 4vw, 56px); font-weight: 800; }
+.call small { display: block; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.call .tel { display: inline-block; margin-top: 32px; font-size: clamp(40px, 5.6vw, 80px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
 
 /* ---------- 푸터 ---------- */
 .footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 64px 0 56px; font-size: 14px; }
