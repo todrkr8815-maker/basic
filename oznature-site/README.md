@@ -71,7 +71,7 @@
 
 | 파일 이름 | 품목 |
 |---|---|
-| `p-samgyeop-handon.jpg` | 한돈 삼겹살 |
+| `story-2.jpg` | 한돈 삼겹살 (현재 사진 있음) |
 | `story-1.jpg` | 한돈 목살 (현재 사진 있음) |
 | `p-gabri.jpg` | 한돈 가브리살 |
 | `p-hangjeong.jpg` | 한돈 항정살 |
@@ -80,7 +80,7 @@
 | `p-la-galbi.jpg` | LA 꽃갈비 (수입 소고기) |
 | `p-yangnyeom-la.jpg` | 양념 LA갈비 |
 | `service.jpg` | 우목심 (현재 4단계 위 사진을 함께 씀) |
-| `story-2.jpg` | 3mm 냉동삼겹 (오스트리아산, 현재 사진 있음) |
+| `p-samgyeop-frozen.jpg` | 3mm 냉동삼겹 (오스트리아산) |
 
 모두 정사각으로 보입니다.
 
