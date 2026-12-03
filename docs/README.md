@@ -1,5 +1,9 @@
 # 오즈네이쳐 홈페이지
 
+실제 주소: https://www.oznature.co.kr (GitHub Pages, 이 `docs` 폴더가 그대로 사이트가 됩니다)
+- `CNAME` 파일: 연결할 도메인(www.oznature.co.kr). 지우면 도메인 연결이 끊깁니다.
+- `.nojekyll` 파일: GitHub가 파일을 그대로 올리게 하는 표시. 지우지 마세요.
+
 회사 홍보용 홈페이지입니다. 브라우저로 `index.html`을 열면 바로 보입니다.
 
 | 페이지 | 내용 |
