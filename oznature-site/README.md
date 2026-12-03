@@ -66,3 +66,24 @@
 ## 하단 채널 링크
 
 푸터의 `네이버 블로그`, `유튜브` 링크는 `data-link="naver-blog"`, `data-link="youtube"`가 붙은 `<a href="#">` 입니다. 주소가 정해지면 세 페이지(`index.html`, `franchise.html`, `restaurant.html`, `column.html`)의 `href="#"`를 바꿉니다.
+
+## 제품 소개 페이지 (`products.html`) 사진
+
+| 파일 이름 | 품목 |
+|---|---|
+| `p-samgyeop-handon.jpg` | 한돈 삼겹살 |
+| `story-1.jpg` | 한돈 목살 (현재 사진 있음) |
+| `p-gabri.jpg` | 한돈 가브리살 |
+| `p-hangjeong.jpg` | 한돈 항정살 |
+| `p-galbi.jpg` | 한돈 돼지갈비 |
+| `p-deungppyeo.jpg` | 한돈 등뼈 |
+| `p-la-galbi.jpg` | LA 꽃갈비 (수입 소고기) |
+| `p-yangnyeom-la.jpg` | 양념 LA갈비 |
+| `service.jpg` | 우목심 (현재 4단계 위 사진을 함께 씀) |
+| `story-2.jpg` | 3mm 냉동삼겹 (오스트리아산, 현재 사진 있음) |
+
+모두 정사각으로 보입니다.
+
+## 거래 기업 로고
+
+메인의 "대기업과의 거래가 우리를 증명합니다." 칸은 지금 회사 이름 글자로 되어 있습니다. 로고를 넣으려면 `<li>후니드</li>`를 `<li><img src="img/client-hooneed.png" alt="후니드"></li>`처럼 바꾸면 됩니다.
