@@ -82,7 +82,7 @@
 | `p-yangnyeom-la.jpg` | 양념육 — 양념 LA갈비 (2026-12-03 받은 사진) |
 | `p-yangnyeom-galbi.jpg` | 양념육 — 양념돼지갈비 |
 | `service.jpg` | 우목심 (현재 4단계 위 사진을 함께 씀) |
-| `p-samgyeop-frozen.jpg` | 3mm 냉동삼겹 (오스트리아산) |
+| `p-samgyeop-frozen.jpg` | 3mm 냉동삼겹 (오스트리아산, 2026-12-03 받은 사진) |
 
 모두 정사각으로 보입니다.
 
