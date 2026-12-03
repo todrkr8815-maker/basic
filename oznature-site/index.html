@@ -41,7 +41,11 @@
 
 <!-- 첫 화면: 작업 영상 -->
 <section class="hero-video">
-  <div class="hv-bg" aria-hidden="true"></div>
+  <div class="hv-frame">
+    <video class="hv-media" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-label="오즈네이쳐 작업장에서 슬라이서로 썬 고기를 정리하는 영상">
+      <source src="img/hero.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="wrap hv-grid" id="heroInner">
     <div class="hv-copy">
       <span class="eyebrow reveal">단체급식 육류 납품 · 청주 세종 대전 천안</span>
@@ -51,11 +55,6 @@
         <a class="btn red" href="tel:0432352345"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>납품 상담 043-235-2345</a>
         <a class="btn line" href="#items">대표 품목 보기</a>
       </div>
-    </div>
-    <div class="hv-frame">
-      <video class="hv-media" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-label="오즈네이쳐 HACCP 작업장에서 직원들이 고기를 손질하는 영상">
-        <source src="img/hero.mp4" type="video/mp4">
-      </video>
     </div>
   </div>
 </section>
