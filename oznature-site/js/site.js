@@ -62,9 +62,28 @@
     var bleed = document.getElementById('bleed');
     var ticking = false;
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    // 페이지마다 핵심 부분: 화면에 들어오며 천천히 나타나고, 위로 지나가며 부드럽게 사라짐
+    var fxEls = Array.prototype.slice.call(document.querySelectorAll(
+      '.sec-head, .trust-top, .ceo .wrap, .call .wrap, .visit-box, .channels, .client-grid, .steps-photo, main > .hero > .wrap:not(#heroInner)'
+    ));
+    fxEls.forEach(function (el) {
+      el.classList.add('fx');
+      el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('is-in'); });
+      if (el.classList.contains('reveal')) el.classList.add('is-in');
+    });
+    var headH = (document.querySelector('.header') || { offsetHeight: 0 }).offsetHeight;
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
     function fades() {
       ticking = false;
       var vh = window.innerHeight;
+      fxEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var enter = ease(clamp((vh - r.top) / (vh * 0.38)));
+        var leave = ease(clamp((r.bottom - headH) / (vh * 0.32)));
+        var o = Math.min(enter, leave);
+        el.style.opacity = o.toFixed(3);
+        el.style.transform = 'translateY(' + ((1 - enter) * 48 - (1 - leave) * 24).toFixed(1) + 'px)';
+      });
       if (heroInner) {
         var p = clamp((window.scrollY - vh * 0.2) / (vh * 0.7));
         heroInner.style.opacity = 1 - p;
