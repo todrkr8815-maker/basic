@@ -51,3 +51,18 @@
 | `p-gukgeori.jpg` | 우목심 국거리 | 정사각 |
 
 인증서 사진을 쓸 때는 대표자 성함·생년월일 같은 개인정보가 보이지 않게 가려 주세요.
+
+## 칼럼 글 쓰는 법
+
+칼럼 글은 모두 `js/columns.js` 한 파일에 들어 있습니다. `column.html`이 이 파일을 읽어 목록과 글 화면을 만듭니다.
+
+1. `js/columns.js`를 엽니다.
+2. `window.COLUMNS = [` 바로 아래에 기존 글 하나(`{` 부터 `},` 까지)를 복사해 붙여 넣습니다. 최신 글이 맨 위입니다.
+3. `id`(영문, 띄어쓰기 없이), `date`, `category`, `title`, `summary`를 바꿉니다.
+4. `body`에 문단을 한 줄씩 따옴표로 감싸 쉼표로 나열합니다. `"## "`로 시작하는 줄은 소제목이 됩니다.
+
+글 주소는 `column.html#글id` 입니다. 클로드 코드에게 "칼럼에 ○○ 글 올려 줘"라고 부탁해도 됩니다.
+
+## 하단 채널 링크
+
+푸터의 `네이버 블로그`, `유튜브` 링크는 `data-link="naver-blog"`, `data-link="youtube"`가 붙은 `<a href="#">` 입니다. 주소가 정해지면 세 페이지(`index.html`, `franchise.html`, `restaurant.html`, `column.html`)의 `href="#"`를 바꿉니다.
