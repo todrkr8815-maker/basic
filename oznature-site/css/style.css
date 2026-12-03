@@ -115,7 +115,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 납품 과정 ---------- */
 /* 한 줄에 한 단계씩 */
-.steps-photo { aspect-ratio: 3 / 1; border-radius: 6px; margin-bottom: clamp(40px, 5vw, 64px); }
+.steps-photo { aspect-ratio: 1920 / 750; border-radius: 6px; margin-bottom: clamp(40px, 5vw, 64px); }
 .steps { border-top: 2px solid var(--ink); }
 .step { display: grid; grid-template-columns: 110px minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: center; padding: clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid #d9d9d9; }
 .step b { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
