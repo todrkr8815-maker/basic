@@ -77,7 +77,7 @@
 | `p-gabri.jpg` | 한돈 가브리살 (2026-12-03 받은 사진) |
 | `p-hangjeong.jpg` | 한돈 항정살 (2026-12-03 받은 사진) |
 | `p-galbi.jpg` | 한돈 돼지갈비 (2026-12-03 받은 사진, 찜용+포갈비) |
-| `p-deungppyeo.jpg` | 한돈 등뼈 · 사골 · 잡뼈 |
+| `p-deungppyeo.jpg` | 한돈 등뼈 · 사골 · 잡뼈 (2026-12-03 받은 사골 사진) |
 | `p-la-galbi.jpg` | LA 꽃갈비 (수입 소고기, 2026-12-03 받은 사진) |
 | `p-yangnyeom-la.jpg` | 양념육 — 양념 LA갈비 (2026-12-03 받은 사진) |
 | `p-yangnyeom-galbi.jpg` | 양념육 — 양념돼지갈비 |
