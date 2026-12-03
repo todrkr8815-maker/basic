@@ -47,7 +47,7 @@
 | `p-jeyuk.jpg` | 제육볶음용 돈목전지 | 정사각 |
 | `p-la-galbi.jpg` | LA 꽃갈비 | 정사각 |
 | `p-yangnyeom-la.jpg` | 양념육 — 양념 LA갈비 (2026-12-03 받은 사진) |
-| `p-yangnyeom-galbi.jpg` | 양념육 — 양념돼지갈비 | 정사각 |
+| `p-yangnyeom-galbi.jpg` | 양념육 — 양념돼지갈비 (2026-12-03 받은 사진) | 정사각 |
 | `p-bulgogi.jpg` | 소불고기용 우목심 | 정사각 |
 | `p-gukgeori.jpg` | 우목심 국거리 | 정사각 |
 
@@ -80,7 +80,7 @@
 | `p-deungppyeo.jpg` | 한돈 등뼈 · 사골 · 잡뼈 (2026-12-03 받은 사골 사진) |
 | `p-la-galbi.jpg` | LA 꽃갈비 (수입 소고기, 2026-12-03 받은 사진) |
 | `p-yangnyeom-la.jpg` | 양념육 — 양념 LA갈비 (2026-12-03 받은 사진) |
-| `p-yangnyeom-galbi.jpg` | 양념육 — 양념돼지갈비 |
+| `p-yangnyeom-galbi.jpg` | 양념육 — 양념돼지갈비 (2026-12-03 받은 사진) |
 | `service.jpg` | 우목심 (현재 4단계 위 사진을 함께 씀) |
 | `p-minced.jpg` | 수입육 — 분쇄육 (2026-12-03 받은 사진) |
 | `p-samgyeop-frozen.jpg` | 3mm 냉동삼겹 (오스트리아산, 2026-12-03 받은 사진) |
