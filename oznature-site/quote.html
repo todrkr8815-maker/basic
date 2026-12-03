@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오즈네이쳐 | 견적 요청</title>
-<meta name="description" content="육류 납품 견적을 요청하세요. 업종·품목·사용량·지역을 남겨 주시면 확인 후 연락드립니다.">
+<meta name="description" content="육류 납품 견적을 요청하세요. 업종·품목·사용량을 남겨 주시면 확인 후 연락드립니다.">
 <meta property="og:title" content="오즈네이쳐 | 견적 요청">
 <meta property="og:description" content="매일 수백 명이 먹는 고기, 오즈네이쳐가 책임집니다.">
 <meta property="og:image" content="img/company.jpg">
@@ -47,14 +47,14 @@
   <div class="wrap quote-wrap">
     <div class="quote-side">
       <span class="eyebrow">Quote</span>
-      <h1 class="h-big">육류 납품<br><em>견적 요청</em></h1>
-      <p class="sub">아래 내용을 남겨 주시면 확인 후 상담 시간(09:00~17:00) 안에 연락드리겠습니다. 모르는 칸은 비워 두셔도 됩니다.</p>
+      <h1 class="h-big">육류 납품 <em>견적 요청</em></h1>
+      <p class="sub">아래 내용을 남겨 주시면 확인 후 상담 시간(09:00~17:00) 안에 연락드리겠습니다.</p>
       <ul class="quote-points">
         <li>샘플 구매 가능 · 택배 발송</li>
         <li>1박스부터 주문</li>
-        <li>청주·세종·대전·천안 자체 냉장차 배송</li>
+        <li>납품 지역은 상담 후 결정</li>
       </ul>
-      <p class="quote-tel">급하시면 전화 주세요<br><a href="tel:0432352345">043-235-2345</a></p>
+      <p class="quote-tel">궁금하신 사항은 연락 주세요<br><a href="tel:0432352345">043-235-2345</a></p>
     </div>
 
     <form class="quote-form" id="quoteForm" action="https://formsubmit.co/kimgogii@naver.com" method="POST">
@@ -72,28 +72,18 @@
           <label class="fld"><span>이메일</span><input type="email" id="q-email" name="이메일" placeholder="답변 받을 이메일"></label>
         </div>
         <div class="fld"><span>업종 <i>*</i></span><div class="chks"><label class="chk"><input type="radio" name="업종" value="단체급식" required><span>단체급식</span></label><label class="chk"><input type="radio" name="업종" value="프랜차이즈"><span>프랜차이즈</span></label><label class="chk"><input type="radio" name="업종" value="식당"><span>식당</span></label><label class="chk"><input type="radio" name="업종" value="정육점"><span>정육점</span></label><label class="chk"><input type="radio" name="업종" value="기타"><span>기타</span></label></div></div>
-        <div class="fld"><span>납품 지역 <i>*</i></span><div class="chks"><label class="chk"><input type="radio" name="납품지역" value="청주" required><span>청주</span></label><label class="chk"><input type="radio" name="납품지역" value="세종"><span>세종</span></label><label class="chk"><input type="radio" name="납품지역" value="대전"><span>대전</span></label><label class="chk"><input type="radio" name="납품지역" value="천안"><span>천안</span></label><label class="chk"><input type="radio" name="납품지역" value="기타"><span>기타</span></label></div></div>
-        <label class="fld"><span>상세 주소</span><input type="text" id="q-addr" name="납품주소" placeholder="예: 청주시 흥덕구 ○○로 00"></label>
       </fieldset>
 
       <fieldset>
-        <legend>2. 필요한 고기</legend>
-        <div class="fld"><span>한돈</span><div class="chks"><label class="chk"><input type="checkbox" name="품목_한돈" value="삼겹살"><span>삼겹살</span></label><label class="chk"><input type="checkbox" name="품목_한돈" value="목살"><span>목살</span></label><label class="chk"><input type="checkbox" name="품목_한돈" value="가브리살"><span>가브리살</span></label><label class="chk"><input type="checkbox" name="품목_한돈" value="항정살"><span>항정살</span></label><label class="chk"><input type="checkbox" name="품목_한돈" value="돼지갈비"><span>돼지갈비</span></label><label class="chk"><input type="checkbox" name="품목_한돈" value="등뼈"><span>등뼈</span></label></div></div>
-        <div class="fld"><span>수입육</span><div class="chks"><label class="chk"><input type="checkbox" name="품목_수입육" value="LA갈비"><span>LA갈비</span></label><label class="chk"><input type="checkbox" name="품목_수입육" value="양념 LA갈비"><span>양념 LA갈비</span></label><label class="chk"><input type="checkbox" name="품목_수입육" value="우목심"><span>우목심</span></label><label class="chk"><input type="checkbox" name="품목_수입육" value="냉동삼겹"><span>냉동삼겹</span></label></div></div>
-        <div class="fld"><span>급식용 손질</span><div class="chks"><label class="chk"><input type="checkbox" name="품목_급식손질" value="돈불고기"><span>돈불고기</span></label><label class="chk"><input type="checkbox" name="품목_급식손질" value="장조림용"><span>장조림용</span></label><label class="chk"><input type="checkbox" name="품목_급식손질" value="잡채용"><span>잡채용</span></label><label class="chk"><input type="checkbox" name="품목_급식손질" value="카레용"><span>카레용</span></label></div></div>
-        <label class="fld"><span>그 밖의 부위 · 손질 방법</span><input type="text" id="q-cut" name="기타품목_손질" placeholder="예: 목살 1cm 구이용, 앞다리 제육용 슬라이스"></label>
+        <legend>2. 필요한 육류</legend>
+        <label class="fld"><span>필요한 육류</span><input type="text" id="q-meat" name="필요한육류" placeholder="예: 삼겹살, 목살, 우목심"></label>
+        <label class="fld"><span>손질 방법</span><input type="text" id="q-cut" name="손질방법" placeholder="예: 구이용 1cm, 불고기용 슬라이스, 국거리"></label>
       </fieldset>
 
       <fieldset>
-        <legend>3. 사용량 · 배송</legend>
-        <div class="f-grid">
-          <label class="fld"><span>예상 사용량</span><input type="text" id="q-qty" name="예상사용량" placeholder="예: 주 50kg / 하루 300인분"></label>
-          <label class="fld"><span>주문 횟수</span><select id="q-freq" name="주문횟수"><option value="">선택</option><option>매일</option><option>주 2~3회</option><option>주 1회</option><option>월 2~3회</option><option>필요할 때</option></select></label>
-          <label class="fld"><span>납품 시작 희망일</span><input type="date" id="q-start" name="시작희망일"></label>
-          <label class="fld"><span>희망 배송 시간</span><input type="text" id="q-time" name="희망배송시간" placeholder="예: 오전 9시 전"></label>
-        </div>
-        <div class="fld"><span>필요한 것</span><div class="chks"><label class="chk"><input type="checkbox" name="요청사항" value="샘플 구매"><span>샘플 구매</span></label><label class="chk"><input type="checkbox" name="요청사항" value="방문 상담 예약"><span>방문 상담 예약</span></label><label class="chk"><input type="checkbox" name="요청사항" value="세금계산서 발행"><span>세금계산서 발행</span></label><label class="chk"><input type="checkbox" name="요청사항" value="거래명세서"><span>거래명세서</span></label></div></div>
-        <label class="fld"><span>문의 내용</span><textarea id="q-msg" name="문의내용" rows="5" placeholder="지금 쓰시는 고기, 원하시는 단가나 규격 등 편하게 적어 주세요."></textarea></label>
+        <legend>3. 사용량 · 문의</legend>
+        <label class="fld"><span>예상 사용량</span><input type="text" id="q-qty" name="예상사용량" placeholder="예: 주 50kg / 하루 300인분"></label>
+        <label class="fld"><span>문의 내용</span><textarea id="q-msg" name="문의내용" rows="5" placeholder="궁금하신 점을 편하게 적어 주세요."></textarea></label>
       </fieldset>
 
       <label class="agree"><input type="checkbox" id="q-agree" name="개인정보수집동의" value="동의함" required><span>견적 상담을 위해 업체명·담당자·연락처·이메일을 수집하는 데 동의합니다. 수집한 정보는 상담에만 쓰고, 상담이 끝나면 파기합니다. <i>*</i></span></label>
