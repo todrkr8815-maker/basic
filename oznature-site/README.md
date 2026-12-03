@@ -75,7 +75,7 @@
 | `story-1.jpg` | 한돈 목살 (현재 사진 있음) |
 | `p-gabri.jpg` | 한돈 가브리살 |
 | `p-hangjeong.jpg` | 한돈 항정살 |
-| `p-galbi.jpg` | 한돈 돼지갈비 |
+| `p-galbi.jpg` | 한돈 돼지갈비 (2026-12-03 받은 사진, 찜용+포갈비) |
 | `p-deungppyeo.jpg` | 한돈 등뼈 |
 | `p-la-galbi.jpg` | LA 꽃갈비 (수입 소고기) |
 | `p-yangnyeom-la.jpg` | 양념 LA갈비 |
