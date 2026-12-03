@@ -129,11 +129,14 @@ a { color: inherit; text-decoration: none; }
 .item h3 { margin: 4px 0 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.25; font-weight: 900; letter-spacing: -0.04em; }
 .item p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
 
-/* 첫 화면 작업 영상 */
-.hero-video { position: relative; height: calc(100svh - 76px); min-height: 560px; overflow: hidden; background: var(--dark); color: #fff; }
-.hv-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hv-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%); }
-.hv-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+/* 첫 화면 작업 영상 (세로 영상: PC는 오른쪽 액자, 휴대폰은 화면 가득) */
+.hero-video { position: relative; overflow: hidden; background: var(--dark); color: #fff; }
+.hv-bg { position: absolute; inset: -60px; background: url(../img/hero-poster.jpg) center / cover; filter: blur(30px) brightness(.32); }
+.hv-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(40px, 5vw, 90px); align-items: center; min-height: calc(100svh - 76px); padding-top: 48px; padding-bottom: 48px; }
+.hv-copy { position: relative; z-index: 2; }
+.hero-video .h-hero { font-size: clamp(40px, 5vw, 76px); }
+.hv-frame { position: relative; height: min(calc(100svh - 172px), 760px); min-height: 480px; aspect-ratio: 9 / 14; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.14); }
+.hv-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .hero-video .eyebrow { color: #fff; opacity: .9; }
 .hero-video .h-hero em { color: #ff4046; }
 .hero-video .sub { color: rgba(255,255,255,.86); }
@@ -273,7 +276,11 @@ a { color: inherit; text-decoration: none; }
   .match { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step { grid-template-columns: 90px minmax(0, 1fr); }
   .step span { grid-column: 2; }
-  .hero-video { height: calc(100svh - 166px); min-height: 520px; }
+  .hv-bg { display: none; }
+  .hv-grid { display: block; position: static; min-height: calc(100svh - 166px); padding-top: 0; padding-bottom: 0; }
+  .hv-copy { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 166px); padding: 80px 0 44px; }
+  .hv-frame { position: absolute; inset: 0; z-index: 1; height: auto; min-height: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .hv-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.5) 40%, rgba(0,0,0,.86) 100%); }
   .steps-photo { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 600px) {
