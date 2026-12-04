@@ -1,0 +1,54 @@
+/* 오즈네이쳐 카드뉴스 공통 템플릿 — 1080×1080 고정 */
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("fonts/Pretendard-Regular.otf"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("fonts/Pretendard-SemiBold.otf"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; src: url("fonts/Pretendard-Bold.otf"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; src: url("fonts/Pretendard-ExtraBold.otf"); }
+
+:root {
+  --cream: #F6F0E6;
+  --paper: #FFFDF9;
+  --ink: #231F1C;
+  --sub: #6B625A;
+  --line: #E3D9CB;
+  --red: #B8402C;      /* 포인트 */
+  --green: #3F6B45;    /* 로고 nature 계열 */
+  --mustard: #E9B04A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body { font-family: "Pretendard", sans-serif; color: var(--ink); word-break: keep-all; letter-spacing: -0.02em; }
+
+.card {
+  width: 1080px; height: 1080px; position: relative; overflow: hidden;
+  background: var(--cream); margin: 0 auto 40px; padding: 84px 84px 0;
+}
+.card.dark { background: var(--ink); color: var(--paper); }
+
+/* 상단 꼬리표 + 쪽수 */
+.tag {
+  display: inline-block; font-size: 26px; font-weight: 700; color: var(--red);
+  border: 2.5px solid var(--red); border-radius: 999px; padding: 8px 22px; letter-spacing: 0;
+}
+.dark .tag { color: var(--mustard); border-color: var(--mustard); }
+.page { position: absolute; top: 92px; right: 84px; font-size: 26px; font-weight: 600; color: var(--sub); letter-spacing: 0.04em; }
+.dark .page { color: #A89E94; }
+
+h1 { font-size: 96px; font-weight: 800; line-height: 1.16; letter-spacing: -0.04em; }
+h2 { font-size: 64px; font-weight: 800; line-height: 1.22; letter-spacing: -0.035em; margin-top: 28px; }
+.lead { font-size: 32px; font-weight: 400; line-height: 1.55; color: var(--sub); margin-top: 22px; }
+.dark .lead { color: #CFC6BB; }
+em { font-style: normal; color: var(--red); }
+.dark em { color: var(--mustard); }
+
+/* 하단 띠: 로고 + 한 줄 */
+.foot {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 96px; padding: 0 84px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 2px solid var(--line); background: var(--cream);
+}
+.foot img { height: 44px; }
+.foot span { font-size: 24px; font-weight: 600; color: var(--sub); }
+.dark .foot { background: var(--ink); border-top-color: #3A342F; }
+.dark .foot span { color: #A89E94; }
+.logo-chip { background: #fff; border-radius: 10px; padding: 6px 12px; display: flex; }
