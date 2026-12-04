@@ -9,7 +9,7 @@ node cardnews/render.js cardnews/006-pork-cuts-map
 ```
 
 - 주제마다 폴더 하나: `NNN-영문-슬러그/cards.html` (카드 = `<section class="card">`)
-- 결과: 같은 폴더 `out/01.png …` + 게시용 글 `caption.txt`
+- 결과: 같은 폴더 `out/01.png …` + 게시용 글 `caption.txt` (**해시태그·연락처 포함 300자 이내**, 사용자 지시 2026-12-04)
 - 공통 서식 `template.css`, 돼지 부위 그림 `pig.js`, 폰트 `fonts/`(Pretendard, OFL), 로고·제품 사진 `assets/`(홈페이지 브랜치에서 복사)
 
 ## 템플릿 규칙
