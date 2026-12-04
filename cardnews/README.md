@@ -10,7 +10,7 @@ node cardnews/render.js cardnews/006-pork-cuts-map
 
 - 주제마다 폴더 하나: `NNN-영문-슬러그/cards.html` (카드 = `<section class="card">`)
 - 결과: 같은 폴더 `out/01.png …` + 게시용 글 `caption.txt` (**해시태그·연락처 포함 300자 이내**, 사용자 지시 2026-12-04)
-- 공통 서식 `template.css`, 돼지 부위 그림 `pig.js`, 폰트 `fonts/`(Pretendard, OFL), 로고·제품 사진 `assets/`(홈페이지 브랜치에서 복사)
+- 공통 서식 `template.css`, 돼지·소 부위 그림 `pig.js`·`cow.js`, 폰트 `fonts/`(Pretendard, OFL), 로고·제품 사진 `assets/`(홈페이지 브랜치에서 복사)
 
 ## 템플릿 규칙
 
@@ -26,7 +26,7 @@ node cardnews/render.js cardnews/006-pork-cuts-map
 | 번호 | 주제 | 상태 |
 |---|---|---|
 | 6 | 돼지 한 마리 부위 지도 | 2026-12-04 완료 (6장) |
-| 7 | 소 부위별 쓰임 지도 (구이/국거리/찜/불고기) | |
+| 7 | 소 부위별 쓰임 지도 (구이/국거리/찜/불고기) | 2026-12-05 완료 (6장) |
 | 8 | 목살 vs 앞다리, 뭘 쓸지 정하는 기준 (식감·지방 → 조리법 → 단가 → 결론 플로차트) | |
 | 9 | 수입육이 맞는 메뉴 / 한돈이 맞는 메뉴 | |
 | 10 | 삼겹살 두께 1mm가 바꾸는 것 (대패/3mm/일반/오겹) | |

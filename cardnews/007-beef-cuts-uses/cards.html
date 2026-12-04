@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>07 소 부위별 쓰임 지도 — 오즈네이쳐 카드뉴스</title>
+<link rel="stylesheet" href="../template.css">
+<style>
+  .col h3 small { font-size: 23px; }
+</style>
+<script src="../cow.js"></script>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="card cover">
+  <span class="tag">사장님 고기 노트</span>
+  <div class="page">01 / 06</div>
+  <h1>소 한 마리,<br>어디서 <em>무엇</em>이<br>나올까?</h1>
+  <p class="lead">구이·국거리·찜·불고기, 쓰임새로 나누고 실전 팁까지.</p>
+  <div class="badge">저장해 두고<br>꺼내 보세요<small>총 6장</small></div>
+  <div class="animal" data-cow='{}'></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>한돈·수입육 납품 전문 오즈네이쳐</span></div>
+</section>
+
+<!-- 2. 지도 -->
+<section class="card map">
+  <span class="tag">쓰임새 지도</span>
+  <div class="page">02 / 06</div>
+  <h2>색으로 보는 소 부위</h2>
+  <div class="animal" data-cow='{}'></div>
+  <div class="legend" style="grid-template-columns:1fr; gap:18px; margin-top:28px; font-size:30px">
+    <div><i style="background:#C44536"></i><b>구이</b><span>등심 · 채끝 · 안심</span></div>
+    <div><i style="background:#4E8A8B"></i><b>국거리</b><span>양지 · 사태</span></div>
+    <div><i style="background:#9C6644"></i><b>찜</b><span>갈비 · 사태</span></div>
+    <div><i style="background:#E9B04A"></i><b>불고기</b><span>목심 · 앞다리 · 우둔 · 설도</span></div>
+  </div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>우둔·설도는 장조림·육회에도 많이 써요</span></div>
+</section>
+
+<!-- 3. 구이 · 찜 -->
+<section class="card">
+  <span class="tag">불 앞에서 빛나는 부위</span>
+  <div class="page">03 / 06</div>
+  <h2>구이 · 찜</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="img"><div class="big" data-cow='{"highlight":["deungsim","chaekkeut","ansim"],"labels":false}'></div></div>
+      <h3>구이 <small>등심 · 채끝 · 안심</small></h3>
+      <p>등 쪽 부위라 결이 부드러워 굽기만 해도 맛이 나요.</p>
+      <div class="chips"><span>등심구이</span><span>스테이크</span><span>안심구이</span></div>
+    </div>
+    <div class="col">
+      <div class="img"><img class="photo" src="../assets/p-la-galbi.jpg"><div class="mini" data-cow='{"highlight":["galbi","satae"],"labels":false}'></div></div>
+      <h3>찜 <small>갈비 · 사태</small></h3>
+      <p>뼈와 힘줄이 있어 오래 익힐수록 부드러워져요.</p>
+      <div class="chips"><span>갈비찜</span><span>사태찜</span><span>LA갈비</span></div>
+    </div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>구이용은 굽기 전 <strong>키친타월로 겉의 물기를 닦아 주세요.</strong> 겉면이 빨리 노릇하게 구워져요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>LA갈비는 갈비를 뼈째 가로로 얇게 썬 거예요</span></div>
+</section>
+
+<!-- 4. 국거리 · 불고기 -->
+<section class="card">
+  <span class="tag">매일 나가는 메뉴의 바탕</span>
+  <div class="page">04 / 06</div>
+  <h2>국거리 · 불고기</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="img"><div class="big" data-cow='{"highlight":["yangji","satae"],"labels":false}'></div></div>
+      <h3>국거리 <small>양지 · 사태</small></h3>
+      <p>오래 끓여도 잘 풀어지지 않고 국물이 진하게 우러나요.</p>
+      <div class="chips"><span>미역국</span><span>소고기무국</span><span>육개장</span></div>
+    </div>
+    <div class="col">
+      <div class="img"><div class="big" data-cow='{"highlight":["moksim","apdari","udun","seoldo"],"labels":false}'></div></div>
+      <h3>불고기 <small>목심·앞다리·우둔·설도</small></h3>
+      <p>얇게 썰어 양념에 재우기 좋고, 단가 부담도 덜해요.</p>
+      <div class="chips"><span>소불고기</span><span>장조림</span><span>육회</span></div>
+    </div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>국거리는 <strong>참기름에 먼저 볶다가 물을 부으면</strong> 국물이 진해져요. 불고기용은 결 반대로 썰어야 연해요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>목심은 불고기·국거리·샤브샤브 다 되는 부위예요</span></div>
+</section>
+
+<!-- 5. 메뉴로 거꾸로 찾기 -->
+<section class="card">
+  <span class="tag">메뉴로 거꾸로 찾기</span>
+  <div class="page">05 / 06</div>
+  <h2>이 메뉴엔 이 부위</h2>
+  <div class="table">
+    <div class="row"><span class="m">등심구이 · 스테이크</span><span class="arrow">→</span><span class="p"><span style="background:#C44536">등심</span><span style="background:#D9654B">채끝</span><span style="background:#7B2D26">안심</span></span></div>
+    <div class="row"><span class="m">LA갈비 · 갈비찜</span><span class="arrow">→</span><span class="p"><span style="background:#9C6644">갈비</span></span></div>
+    <div class="row"><span class="m">사태찜 · 수육</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#79B0A8">사태</span></span></div>
+    <div class="row"><span class="m">미역국 · 육개장</span><span class="arrow">→</span><span class="p"><span style="background:#4E8A8B">양지</span><span class="lt" style="background:#79B0A8">사태</span></span></div>
+    <div class="row"><span class="m">소고기무국</span><span class="arrow">→</span><span class="p"><span style="background:#4E8A8B">양지</span><span class="lt" style="background:#E9B04A">목심</span></span></div>
+    <div class="row"><span class="m">소불고기</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#E9B04A">목심</span><span class="lt" style="background:#F1C978">앞다리</span><span class="lt" style="background:#EDB95C">설도</span></span></div>
+    <div class="row"><span class="m">장조림 · 육회</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#D99A3A">우둔</span><span class="lt" style="background:#EDB95C">설도</span></span></div>
+    <div class="row"><span class="m">샤브샤브</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#E9B04A">목심</span><span style="background:#C44536">등심</span></span></div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>샤브샤브는 <strong>덩어리로 받아 그때그때 육절기로 썰면</strong> 색과 맛이 살아요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>이 장만 캡처해 두셔도 충분해요</span></div>
+</section>
+
+<!-- 6. 문의 -->
+<section class="card dark cta">
+  <span class="tag">오즈네이쳐</span>
+  <div class="page">06 / 06</div>
+  <h1>메뉴만 말씀하세요.<br><em>부위</em>는 저희가.</h1>
+  <p class="lead">쓰시는 메뉴와 하루 사용량을 알려 주시면<br>맞는 부위와 손질 방식을 같이 골라 드립니다.</p>
+  <div class="checks">
+    <div>한돈 · 수입육 전문</div>
+    <div>HACCP 인증 작업장</div>
+    <div>청주·세종·대전·천안 직접 배송</div>
+    <div>1박스부터 · 샘플 구매 가능</div>
+  </div>
+  <div class="contact">
+    <div><small>전화 상담 (09:00~17:00)</small><strong>043-235-2345</strong></div>
+    <div><small>카카오톡 채널</small><strong class="k">pf.kakao.com/_JtUXG</strong></div>
+  </div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>식당 · 정육점 · 단체급식 납품</span></div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-cow]").forEach(el => { el.innerHTML = cowSVG(JSON.parse(el.dataset.cow)); });
+</script>
+</body>
+</html>

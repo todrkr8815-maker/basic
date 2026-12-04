@@ -52,3 +52,64 @@ em { font-style: normal; color: var(--red); }
 .dark .foot { background: var(--ink); border-top-color: #3A342F; }
 .dark .foot span { color: #A89E94; }
 .logo-chip { background: #fff; border-radius: 10px; padding: 6px 12px; display: flex; }
+
+/* ── 공통 부품 (006에서 옮김, 007부터 이 파일만 써도 됨) ── */
+/* 표지 */
+.cover h1 { margin-top: 44px; }
+.cover .animal { position: absolute; width: 780px; right: 60px; bottom: 116px; }
+.cover .badge { position: absolute; right: 84px; top: 330px; width: 190px; height: 190px; border-radius: 50%;
+  background: var(--red); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; line-height: 1.25; text-align: center; transform: rotate(8deg); }
+.cover .badge small { font-size: 22px; font-weight: 600; opacity: .9; }
+
+/* 지도 */
+.map .animal { margin: 18px -20px 0; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 36px; margin-top: 18px; }
+.legend div { display: flex; align-items: center; font-size: 27px; font-weight: 600; }
+.legend i { width: 26px; height: 26px; border-radius: 7px; margin-right: 14px; flex: none; }
+.legend b { font-weight: 800; width: 104px; flex: none; }
+.legend span { color: var(--sub); font-weight: 500; }
+.note { font-size: 23px; color: var(--sub); margin-top: 18px; }
+
+/* 부위 2칸 */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 34px; }
+.cols.three { grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+.col .img { height: 250px; border-radius: 22px; overflow: hidden; background: var(--paper); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.col .img img.photo { width: 100%; height: 100%; object-fit: cover; }
+.col .img .mini { position: absolute; right: 12px; bottom: 12px; width: 170px; background: rgba(255,253,249,.94);
+  border-radius: 14px; padding: 6px 8px; }
+.col .img .big { width: 100%; padding: 8px 14px; }
+.col h3 { font-size: 46px; font-weight: 800; margin-top: 20px; letter-spacing: -0.03em; display: flex; align-items: baseline; gap: 12px; }
+.col h3 small { font-size: 24px; font-weight: 600; color: var(--sub); }
+.col p { font-size: 26px; line-height: 1.5; margin-top: 10px; color: #3E3832; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.chips span { font-size: 24px; font-weight: 700; background: var(--paper); border: 2px solid var(--line); border-radius: 999px; padding: 7px 18px; }
+.three .col .img { height: 330px; }
+.three .col h3 { font-size: 42px; }
+.three .col p { font-size: 24px; }
+.three .chips span { font-size: 22px; padding: 6px 14px; }
+.tip { position: absolute; left: 84px; right: 84px; bottom: 116px; background: var(--ink); color: var(--paper);
+  border-radius: 18px; padding: 22px 28px 22px 28px; font-size: 26px; font-weight: 500; line-height: 1.5; display: flex; gap: 22px; align-items: flex-start; }
+.tip b { flex: none; background: var(--mustard); color: var(--ink); font-size: 23px; font-weight: 800; border-radius: 8px; padding: 4px 12px; margin-top: 3px; }
+.tip strong { color: var(--mustard); font-weight: 700; }
+
+/* 메뉴로 찾기 */
+.table { margin-top: 22px; border-top: 3px solid var(--ink); }
+.row { display: flex; align-items: center; height: 56px; border-bottom: 2px solid var(--line); font-size: 29px; }
+.row .m { flex: 1; font-weight: 700; }
+.row .arrow { color: var(--sub); margin: 0 24px; font-weight: 400; }
+.row .p { width: 430px; display: flex; gap: 10px; flex-wrap: nowrap; }
+.row .p span { font-size: 24px; font-weight: 800; color: #fff; border-radius: 8px; padding: 5px 13px; white-space: nowrap; }
+.row .p span.lt { color: var(--ink); }
+
+/* 마지막 */
+.cta h1 { font-size: 88px; margin-top: 44px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 46px; }
+.checks div { background: #2E2925; border-radius: 16px; padding: 22px 24px; font-size: 28px; font-weight: 700; display: flex; gap: 14px; align-items: center; }
+.checks div::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--mustard); flex: none; }
+.contact { margin-top: 40px; display: flex; gap: 24px; }
+.contact div { flex: 1; border: 2.5px solid #4A433D; border-radius: 18px; padding: 20px 26px; }
+.contact small { display: block; font-size: 22px; color: #A89E94; font-weight: 600; }
+.contact strong { display: block; font-size: 40px; font-weight: 800; margin-top: 6px; letter-spacing: -0.01em; }
+.contact strong.k { font-size: 31px; padding-top: 7px; }
