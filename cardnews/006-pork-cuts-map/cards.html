@@ -26,28 +26,29 @@
   /* 부위 2칸 */
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 34px; }
   .cols.three { grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
-  .col .img { height: 380px; border-radius: 22px; overflow: hidden; background: var(--paper); position: relative;
+  .col .img { height: 250px; border-radius: 22px; overflow: hidden; background: var(--paper); position: relative;
     display: flex; align-items: center; justify-content: center; }
   .col .img img.photo { width: 100%; height: 100%; object-fit: cover; }
   .col .img .mini { position: absolute; right: 12px; bottom: 12px; width: 170px; background: rgba(255,253,249,.94);
     border-radius: 14px; padding: 6px 8px; }
   .col .img .big { width: 100%; padding: 8px 14px; }
-  .col h3 { font-size: 50px; font-weight: 800; margin-top: 24px; letter-spacing: -0.03em; display: flex; align-items: baseline; gap: 12px; }
+  .col h3 { font-size: 46px; font-weight: 800; margin-top: 20px; letter-spacing: -0.03em; display: flex; align-items: baseline; gap: 12px; }
   .col h3 small { font-size: 24px; font-weight: 600; color: var(--sub); }
   .col p { font-size: 26px; line-height: 1.5; margin-top: 10px; color: #3E3832; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .chips span { font-size: 24px; font-weight: 700; background: var(--paper); border: 2px solid var(--line); border-radius: 999px; padding: 7px 18px; }
   .three .col .img { height: 330px; }
   .three .col h3 { font-size: 42px; }
   .three .col p { font-size: 24px; }
   .three .chips span { font-size: 22px; padding: 6px 14px; }
-  .tip { position: absolute; left: 84px; right: 84px; bottom: 122px; background: var(--paper); border-left: 8px solid var(--red);
-    border-radius: 12px; padding: 18px 24px; font-size: 25px; font-weight: 600; line-height: 1.45; }
-  .tip b { color: var(--red); }
+  .tip { position: absolute; left: 84px; right: 84px; bottom: 116px; background: var(--ink); color: var(--paper);
+    border-radius: 18px; padding: 22px 28px 22px 28px; font-size: 26px; font-weight: 500; line-height: 1.5; display: flex; gap: 22px; align-items: flex-start; }
+  .tip b { flex: none; background: var(--mustard); color: var(--ink); font-size: 23px; font-weight: 800; border-radius: 8px; padding: 4px 12px; margin-top: 3px; }
+  .tip strong { color: var(--mustard); font-weight: 700; }
 
   /* 메뉴로 찾기 */
-  .table { margin-top: 30px; border-top: 3px solid var(--ink); }
-  .row { display: flex; align-items: center; height: 66px; border-bottom: 2px solid var(--line); font-size: 29px; }
+  .table { margin-top: 22px; border-top: 3px solid var(--ink); }
+  .row { display: flex; align-items: center; height: 56px; border-bottom: 2px solid var(--line); font-size: 29px; }
   .row .m { flex: 1; font-weight: 700; }
   .row .arrow { color: var(--sub); margin: 0 24px; font-weight: 400; }
   .row .p { width: 430px; display: flex; gap: 10px; flex-wrap: nowrap; }
@@ -72,10 +73,10 @@
 <!-- 1. 표지 -->
 <section class="card cover">
   <span class="tag">사장님 고기 노트</span>
-  <div class="page">01 / 09</div>
+  <div class="page">01 / 06</div>
   <h1>돼지 한 마리,<br>어디를 <em>어디에</em><br>쓸까?</h1>
-  <p class="lead">부위 7곳 + 특수부위 4곳, 메뉴까지 한 장씩 정리했어요.</p>
-  <div class="badge">저장해 두고<br>꺼내 보세요<small>총 9장</small></div>
+  <p class="lead">부위별 메뉴 + 바로 쓰는 손질·보관 팁까지 정리했어요.</p>
+  <div class="badge">저장해 두고<br>꺼내 보세요<small>총 6장</small></div>
   <div class="pig" data-pig='{"specials":false}'></div>
   <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>한돈·수입육 납품 전문 오즈네이쳐</span></div>
 </section>
@@ -83,7 +84,7 @@
 <!-- 2. 지도 -->
 <section class="card map">
   <span class="tag">부위 지도</span>
-  <div class="page">02 / 09</div>
+  <div class="page">02 / 06</div>
   <h2>한눈에 보는 돼지 부위</h2>
   <div class="pig" data-pig='{}'></div>
   <div class="legend">
@@ -102,29 +103,30 @@
 <!-- 3. 목살 · 삼겹살 -->
 <section class="card">
   <span class="tag">구이집의 두 기둥</span>
-  <div class="page">03 / 09</div>
+  <div class="page">03 / 06</div>
   <h2>목살 · 삼겹살</h2>
   <div class="cols">
     <div class="col">
       <div class="img"><img class="photo" src="../assets/p-moksal-handon.jpg"><div class="mini" data-pig='{"highlight":["moksal"],"labels":false,"specials":false}'></div></div>
       <h3>목살 <small>목 ~ 어깨 위</small></h3>
       <p>살코기 사이로 지방이 고루 퍼져 있어 구워도 퍽퍽하지 않아요.</p>
-      <div class="chips"><span>목살구이</span><span>수육</span><span>김치찜</span><span>스테이크</span></div>
+      <div class="chips"><span>목살구이</span><span>수육</span><span>김치찜</span></div>
     </div>
     <div class="col">
       <div class="img"><img class="photo" src="../assets/p-samgyeop-handon.jpg"><div class="mini" data-pig='{"highlight":["samgyeop"],"labels":false,"specials":false}'></div></div>
       <h3>삼겹살 <small>갈비 아래 뱃살</small></h3>
       <p>살과 지방이 층층이 쌓인 부위. 두께에 따라 전혀 다른 메뉴가 돼요.</p>
-      <div class="chips"><span>구이</span><span>대패</span><span>수육·보쌈</span><span>김치찌개</span></div>
+      <div class="chips"><span>구이</span><span>대패</span><span>수육·보쌈</span></div>
     </div>
   </div>
+  <div class="tip"><b>실전 팁</b><span>냉동육은 <strong>하루 전 냉장실에서 천천히 해동</strong>하세요. 핏물이 덜 빠져 식감이 살아요. 녹인 고기는 다시 얼리지 않기.</span></div>
   <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>두께별 차이는 다음 노트에서 정리해 드릴게요</span></div>
 </section>
 
 <!-- 4. 앞다리 · 뒷다리 -->
 <section class="card">
   <span class="tag">양념 메뉴와 급식의 주인공</span>
-  <div class="page">04 / 09</div>
+  <div class="page">04 / 06</div>
   <h2>앞다리 · 뒷다리</h2>
   <div class="cols">
     <div class="col">
@@ -137,107 +139,37 @@
       <div class="img"><img class="photo" src="../assets/item-bulgogi.jpg"><div class="mini" data-pig='{"highlight":["dwitdari"],"labels":false,"specials":false}'></div></div>
       <h3>뒷다리 <small>후지</small></h3>
       <p>지방이 적은 살코기. 단가 부담이 적어 많은 양을 쓰는 곳에 맞아요.</p>
-      <div class="chips"><span>돈불고기</span><span>장조림</span><span>카레</span><span>잡채</span><span>다짐육</span></div>
+      <div class="chips"><span>돈불고기</span><span>장조림</span><span>카레</span><span>잡채</span></div>
     </div>
   </div>
+  <div class="tip"><b>실전 팁</b><span>후지 불고기가 퍽퍽하면 <strong>간 배·양파를 양념에 넣어 재우세요.</strong> 과일 속 효소가 살을 부드럽게 해요.</span></div>
   <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>단체급식에서 가장 많이 쓰는 부위가 뒷다리예요</span></div>
-</section>
-
-<!-- 5. 등심 · 안심 -->
-<section class="card">
-  <span class="tag">튀김·볶음엔 살코기</span>
-  <div class="page">05 / 09</div>
-  <h2>등심 · 안심</h2>
-  <div class="cols">
-    <div class="col">
-      <div class="img"><div class="big" data-pig='{"highlight":["deungsim"],"labels":false,"specials":false}'></div></div>
-      <h3>등심 <small>등 쪽 긴 근육</small></h3>
-      <p>지방이 적고 결이 고와요. 얇게 펴서 튀기거나 채 썰어 쓰기 좋아요.</p>
-      <div class="chips"><span>돈가스</span><span>탕수육</span><span>잡채</span><span>폭찹</span></div>
-    </div>
-    <div class="col">
-      <div class="img"><div class="big" data-pig='{"highlight":["ansim"],"labels":false,"specials":false}'></div></div>
-      <h3>안심 <small>등심 안쪽</small></h3>
-      <p>한 마리에서 가장 부드러운 부위. 양이 적어 메뉴 이름에 '안심'을 걸 만해요.</p>
-      <div class="chips"><span>안심가스</span><span>장조림</span><span>탕수육</span><span>꼬치</span></div>
-    </div>
-  </div>
-  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>바삭한 메뉴는 등심, 부드러움이 생명이면 안심</span></div>
-</section>
-
-<!-- 6. 갈비 · 등뼈 -->
-<section class="card">
-  <span class="tag">뼈가 붙어야 맛있는 메뉴</span>
-  <div class="page">06 / 09</div>
-  <h2>갈비 · 등뼈</h2>
-  <div class="cols">
-    <div class="col">
-      <div class="img"><img class="photo" src="../assets/p-galbi.jpg"><div class="mini" data-pig='{"highlight":["galbi"],"labels":false,"specials":false}'></div></div>
-      <h3>갈비 <small>옆구리 갈비뼈</small></h3>
-      <p>뼈 주변 살이 진하고 쫄깃해요. 양념을 입히거나 오래 찌는 메뉴에 맞아요.</p>
-      <div class="chips"><span>양념돼지갈비</span><span>갈비찜</span><span>등갈비</span></div>
-    </div>
-    <div class="col">
-      <div class="img"><div class="big" data-pig='{"highlight":[],"spine":true,"specials":false}'></div></div>
-      <h3>등뼈 <small>척추뼈 + 붙은 살</small></h3>
-      <p>오래 끓일수록 국물이 깊어져요. 뼈 사이 살을 발라 먹는 재미까지.</p>
-      <div class="chips"><span>감자탕</span><span>뼈해장국</span><span>등뼈찜</span></div>
-    </div>
-  </div>
-  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>찜·탕은 뼈 크기를 맞춰 받는 게 중요해요</span></div>
-</section>
-
-<!-- 7. 특수부위 -->
-<section class="card">
-  <span class="tag">한 마리에서 조금만 나와요</span>
-  <div class="page">07 / 09</div>
-  <h2>특수부위 3총사</h2>
-  <div class="cols three">
-    <div class="col">
-      <div class="img"><img class="photo" src="../assets/p-hangjeong.jpg"></div>
-      <h3>항정살</h3>
-      <p>목덜미 아래. 지방 결이 촘촘해 쫄깃하고 고소해요.</p>
-      <div class="chips"><span>소금구이</span><span>덮밥</span></div>
-    </div>
-    <div class="col">
-      <div class="img"><img class="photo" src="../assets/p-gabri.jpg"></div>
-      <h3>가브리살</h3>
-      <p>목살과 등심 사이 덮개살. 얇고 쫄깃한 식감.</p>
-      <div class="chips"><span>구이</span><span>양념구이</span></div>
-    </div>
-    <div class="col">
-      <div class="img"><div class="big" data-pig='{"highlight":[],"specials":true,"specialList":[{"t":"갈매기살","x":540,"y":352,"tx":575,"ty":520,"anchor":"middle"}],"textScale":3}'></div></div>
-      <h3>갈매기살</h3>
-      <p>갈비 안쪽 횡격막. 결이 탄탄하고 씹는 맛이 있어요.</p>
-      <div class="chips"><span>구이</span><span>양념구이</span></div>
-    </div>
-  </div>
-  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>양이 적은 부위라 '한정 메뉴'로 걸기 좋아요</span></div>
 </section>
 
 <!-- 8. 메뉴로 거꾸로 찾기 -->
 <section class="card">
   <span class="tag">메뉴로 거꾸로 찾기</span>
-  <div class="page">08 / 09</div>
+  <div class="page">05 / 06</div>
   <h2>이 메뉴엔 이 부위</h2>
   <div class="table">
     <div class="row"><span class="m">구이 (기본 메뉴)</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#EE9A8F">삼겹살</span><span style="background:#E07A5F">목살</span></span></div>
     <div class="row"><span class="m">제육볶음 · 두루치기</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#E9B04A">앞다리</span></span></div>
     <div class="row"><span class="m">보쌈 · 수육</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#EE9A8F">삼겹살</span><span class="lt" style="background:#E9B04A">앞다리</span><span style="background:#E07A5F">목살</span></span></div>
     <div class="row"><span class="m">김치찌개</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#E9B04A">앞다리</span><span class="lt" style="background:#EE9A8F">삼겹살</span></span></div>
-    <div class="row"><span class="m">돈가스 · 탕수육</span><span class="arrow">→</span><span class="p"><span style="background:#C44536">등심</span><span style="background:#7B2D26">안심</span></span></div>
+    <div class="row"><span class="m">돈가스 · 탕수육 · 잡채</span><span class="arrow">→</span><span class="p"><span style="background:#C44536">등심</span><span style="background:#7B2D26">안심</span></span></div>
     <div class="row"><span class="m">돈불고기 · 장조림 · 카레</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#81A88B">뒷다리</span></span></div>
     <div class="row"><span class="m">양념갈비 · 갈비찜</span><span class="arrow">→</span><span class="p"><span style="background:#9C6644">갈비</span></span></div>
     <div class="row"><span class="m">감자탕 · 뼈해장국</span><span class="arrow">→</span><span class="p"><span style="background:#231F1C">등뼈</span></span></div>
-    <div class="row"><span class="m">특수부위 구이</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#fff;border:2px solid #231F1C">항정</span><span class="lt" style="background:#fff;border:2px solid #231F1C">가브리</span><span class="lt" style="background:#fff;border:2px solid #231F1C">갈매기</span></span></div>
+    <div class="row"><span class="m">특수부위 구이 (한정 메뉴)</span><span class="arrow">→</span><span class="p"><span class="lt" style="background:#fff;border:2px solid #231F1C">항정</span><span class="lt" style="background:#fff;border:2px solid #231F1C">가브리</span><span class="lt" style="background:#fff;border:2px solid #231F1C">갈매기</span></span></div>
   </div>
+  <div class="tip"><b>실전 팁</b><span>갈비·등뼈는 <strong>찬물에 담가 핏물을 빼고, 한 번 데친 첫 물은 버리세요.</strong> 찜·탕 잡내가 확 줄어요.</span></div>
   <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>이 장만 캡처해 두셔도 충분해요</span></div>
 </section>
 
 <!-- 9. 문의 -->
 <section class="card dark cta">
   <span class="tag">오즈네이쳐</span>
-  <div class="page">09 / 09</div>
+  <div class="page">06 / 06</div>
   <h1>부위 고민은<br><em>저희가</em> 하겠습니다.</h1>
   <p class="lead">메뉴와 하루 사용량만 알려 주세요.<br>맞는 부위와 손질 방식을 같이 골라 드립니다.</p>
   <div class="checks">
