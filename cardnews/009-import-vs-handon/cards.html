@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>09 수입육 vs 한돈 — 오즈네이쳐 카드뉴스</title>
+<link rel="stylesheet" href="../template.css">
+<style>
+  :root { --han: #B8402C; --imp: #3F6B8C; }
+  /* 표지 */
+  .split { position: absolute; left: 84px; right: 84px; bottom: 128px; height: 340px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .split .ph { border-radius: 26px; overflow: hidden; position: relative; }
+  .split .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .split .ph span { position: absolute; left: 18px; bottom: 18px; font-size: 34px; font-weight: 800; color: #fff; border-radius: 12px; padding: 8px 20px; }
+  .split .han span { background: var(--han); }
+  .split .imp span { background: var(--imp); }
+
+  /* 비교표 */
+  .cmp { margin-top: 30px; border-radius: 22px; overflow: hidden; background: var(--paper); }
+  .cmp .r { display: grid; grid-template-columns: 150px 1fr 1fr; border-bottom: 2px solid var(--line); }
+  .cmp .r:last-child { border-bottom: 0; }
+  .cmp .r > div { padding: 30px 22px; font-size: 30px; line-height: 1.4; font-weight: 600; }
+  .cmp .r > div:first-child { color: var(--sub); font-weight: 700; font-size: 25px; display: flex; align-items: center; }
+  .cmp .head > div { font-size: 38px !important; font-weight: 800 !important; padding: 20px 22px; color: #fff; }
+  .cmp .head > div:first-child { background: var(--ink); }
+  .cmp .head .h { background: var(--han); }
+  .cmp .head .i { background: var(--imp); }
+
+  /* 메뉴 카드 */
+  .feature { display: grid; grid-template-columns: 380px 1fr; gap: 30px; margin-top: 30px; }
+  .feature .ph { height: 400px; border-radius: 22px; overflow: hidden; }
+  .feature .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .feature ul { list-style: none; }
+  .feature li { font-size: 33px; font-weight: 800; padding: 22px 0; border-bottom: 2px dashed var(--line); }
+  .feature li small { display: block; font-size: 25px; font-weight: 500; color: var(--sub); margin-top: 4px; }
+  .feel { margin-top: 28px; background: var(--paper); border-radius: 18px; padding: 20px 26px; font-size: 27px; line-height: 1.45; font-weight: 600; }
+  .feel b { color: var(--han); }
+  .imp-card .feel b { color: var(--imp); }
+
+  .row .p span.h { background: var(--han); }
+  .row .p span.i { background: var(--imp); }
+  .row .p span.b { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .row { height: 58px; }
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="card cover">
+  <span class="tag">사장님 고기 노트</span>
+  <div class="page">01 / 06</div>
+  <h1>한돈 vs 수입육,<br><em>솔직하게</em><br>말씀드릴게요.</h1>
+  <p class="lead">어느 쪽이 좋은 고기냐가 아니라, 어느 메뉴에 맞느냐의 문제예요.</p>
+  <div class="split">
+    <div class="ph han"><img src="../assets/p-samgyeop-handon.jpg"><span>한돈</span></div>
+    <div class="ph imp"><img src="../assets/p-samgyeop-frozen.jpg"><span>수입육</span></div>
+  </div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>한돈·수입육 둘 다 다루는 오즈네이쳐</span></div>
+</section>
+
+<!-- 2. 차이 -->
+<section class="card">
+  <span class="tag">먼저, 무엇이 다른가</span>
+  <div class="page">02 / 06</div>
+  <h2>한눈에 보는 차이</h2>
+  <div class="cmp">
+    <div class="r head"><div></div><div class="h">한돈</div><div class="i">수입육</div></div>
+    <div class="r"><div>주로</div><div>냉장으로 유통</div><div>냉동으로 유통</div></div>
+    <div class="r"><div>단가</div><div>높은 편, 계절 따라 출렁</div><div>부담이 적은 편</div></div>
+    <div class="r"><div>메뉴판</div><div>'국내산' 표기</div><div>원산지 국가 표기</div></div>
+    <div class="r"><div>강점</div><div>생고기 그대로의 맛</div><div>원가를 맞추기 쉬움</div></div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>냉동 수입육은 <strong>냉장실에서 천천히 해동</strong>하고, 나온 핏물은 키친타월로 닦은 뒤 바로 조리하세요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>좋고 나쁨이 아니라 쓰임이 달라요</span></div>
+</section>
+
+<!-- 3. 한돈이 맞는 메뉴 -->
+<section class="card">
+  <span class="tag" style="color:var(--han);border-color:var(--han)">한돈이 맞는 메뉴</span>
+  <div class="page">03 / 06</div>
+  <h2>고기 맛이 곧 메뉴일 때</h2>
+  <div class="feature">
+    <div class="ph"><img src="../assets/p-moksal-handon.jpg"></div>
+    <ul>
+      <li>생삼겹 · 목살 구이<small>소금만 찍어 먹는 메인 메뉴</small></li>
+      <li>항정 · 가브리 구이<small>특수부위 한정 메뉴</small></li>
+      <li>수육 · 보쌈<small>고기가 주인공인 상차림</small></li>
+    </ul>
+  </div>
+  <div class="feel">손님이 차이를 느끼는 곳: <b>양념 없이 구울 때</b>의 향과 촉촉함</div>
+  <div class="tip"><b>실전 팁</b><span>냉장 한돈은 <strong>받자마자 냉장고 맨 아래 칸</strong>에. 개봉한 고기는 랩을 밀착해 덮고 먼저 쓰세요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>메뉴판의 '국내산'도 경쟁력이에요</span></div>
+</section>
+
+<!-- 4. 수입육이 맞는 메뉴 -->
+<section class="card imp-card">
+  <span class="tag" style="color:var(--imp);border-color:var(--imp)">수입육이 맞는 메뉴</span>
+  <div class="page">04 / 06</div>
+  <h2>양념·두께가 맛을 잡을 때</h2>
+  <div class="feature">
+    <div class="ph"><img src="../assets/p-yangnyeom-la.jpg"></div>
+    <ul>
+      <li>대패 · 3mm 냉동삼겹<small>얇게 빨리 굽는 회전 메뉴</small></li>
+      <li>LA갈비 · 소불고기<small>양념이 맛을 잡는 메뉴</small></li>
+      <li>제육 · 찌개 대량 조리<small>원가를 맞춰야 하는 메뉴</small></li>
+    </ul>
+  </div>
+  <div class="feel">손님이 차이를 덜 느끼는 곳: <b>양념이 진하고, 얇게 썬</b> 메뉴</div>
+  <div class="tip"><b>실전 팁</b><span>대패·3mm 냉동삼겹은 <strong>녹이지 말고 언 채로 바로</strong> 구워야 모양이 살아요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>남는 원가는 반찬·서비스로 돌릴 수 있어요</span></div>
+</section>
+
+<!-- 5. 요약표 -->
+<section class="card">
+  <span class="tag">메뉴별 추천표</span>
+  <div class="page">05 / 06</div>
+  <h2>우리 메뉴엔 뭐가 맞을까</h2>
+  <div class="table">
+    <div class="row"><span class="m">생삼겹 · 목살 구이</span><span class="arrow">→</span><span class="p"><span class="h">한돈</span></span></div>
+    <div class="row"><span class="m">항정 · 가브리 구이</span><span class="arrow">→</span><span class="p"><span class="h">한돈</span></span></div>
+    <div class="row"><span class="m">수육 · 보쌈 메인</span><span class="arrow">→</span><span class="p"><span class="h">한돈</span></span></div>
+    <div class="row"><span class="m">대패 · 냉동삼겹</span><span class="arrow">→</span><span class="p"><span class="i">수입육</span></span></div>
+    <div class="row"><span class="m">LA갈비 · 소불고기</span><span class="arrow">→</span><span class="p"><span class="i">수입육</span></span></div>
+    <div class="row"><span class="m">제육 · 찌개</span><span class="arrow">→</span><span class="p"><span class="b">둘 다 OK</span><span style="background:none;color:var(--sub);font-weight:600;padding-left:4px">원가 우선이면 수입</span></span></div>
+    <div class="row"><span class="m">단체급식</span><span class="arrow">→</span><span class="p"><span class="b">기준 따라</span><span style="background:none;color:var(--sub);font-weight:600;padding-left:4px">원산지 조건 먼저 확인</span></span></div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>메뉴판 원산지는 <strong>실제로 쓰는 고기와 꼭 맞추세요.</strong> 섞어 쓰면 둘 다 표시해야 해요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>이 장만 캡처해 두셔도 충분해요</span></div>
+</section>
+
+<!-- 6. 문의 -->
+<section class="card dark cta">
+  <span class="tag">오즈네이쳐</span>
+  <div class="page">06 / 06</div>
+  <h1>둘 다 있으니,<br><em>메뉴에 맞게</em> 권합니다.</h1>
+  <p class="lead">한돈만, 수입만 밀지 않아요.<br>메뉴와 원가에 맞는 쪽을 솔직하게 골라 드립니다.</p>
+  <div class="checks">
+    <div>한돈 · 수입육 전문</div>
+    <div>HACCP 인증 작업장</div>
+    <div>청주·세종·대전·천안 직접 배송</div>
+    <div>1박스부터 · 샘플 구매 가능</div>
+  </div>
+  <div class="contact">
+    <div><small>전화 상담 (09:00~17:00)</small><strong>043-235-2345</strong></div>
+    <div><small>카카오톡 채널</small><strong class="k">pf.kakao.com/_JtUXG</strong></div>
+  </div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>식당 · 정육점 · 단체급식 납품</span></div>
+</section>
+</body>
+</html>
