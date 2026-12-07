@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>10 삼겹살 두께 1mm가 바꾸는 것 — 오즈네이쳐 카드뉴스</title>
+<link rel="stylesheet" href="../template.css">
+<style>
+  /* 삼겹 단면 그림: 살(분홍)·지방(흰) 층 */
+  .slice { border-radius: 8px; width: 100%;
+    background: linear-gradient(180deg, #F3E4DA 0 18%, #E27F79 18% 40%, #F3E4DA 40% 52%, #D9675F 52% 78%, #F3E4DA 78% 100%);
+    box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+  .slice.skin { background: linear-gradient(180deg, #D9B08C 0 14%, #F3E4DA 14% 28%, #E27F79 28% 46%, #F3E4DA 46% 56%, #D9675F 56% 80%, #F3E4DA 80% 100%); }
+  .slice.t1 { height: 8px; } .slice.t2 { height: 18px; } .slice.t3 { height: 50px; } .slice.t4 { height: 66px; }
+
+  /* 표지 */
+  .stack { position: absolute; left: 84px; right: 84px; bottom: 140px; display: grid; gap: 30px; }
+  .stack .it { display: grid; grid-template-columns: 150px 1fr 170px; align-items: center; gap: 24px; }
+  .stack b { font-size: 36px; font-weight: 800; }
+  .stack span { font-size: 25px; color: var(--sub); font-weight: 600; text-align: right; }
+
+  /* 두께 비교 */
+  .scale { margin-top: 30px; background: var(--paper); border-radius: 22px; padding: 10px 30px; }
+  .scale .r { display: grid; grid-template-columns: 120px 240px 1fr; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 2px solid var(--line); }
+  .scale .r:last-child { border-bottom: 0; }
+  .scale .r b { font-size: 34px; font-weight: 800; }
+  .scale .time { display: flex; gap: 6px; }
+  .scale .time i { width: 26px; height: 14px; border-radius: 4px; background: var(--line); }
+  .scale .time i.on { background: var(--red); }
+  .scale p { font-size: 29px; line-height: 1.4; font-weight: 600; }
+  .scale p small { display: block; font-size: 24px; color: var(--sub); font-weight: 500; }
+  .scale-head { display: grid; grid-template-columns: 120px 240px 1fr; gap: 24px; font-size: 22px; color: var(--sub); font-weight: 700; margin: 24px 30px 0; }
+
+  /* 얇은/두꺼운 */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+  .pair .box { background: var(--paper); border-radius: 22px; overflow: hidden; }
+  .pair .box .ph { height: 250px; }
+  .pair .box .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .pair .box .body { padding: 22px 26px 24px; }
+  .pair h3 { font-size: 50px; font-weight: 800; }
+  .pair .how { font-size: 28px; font-weight: 700; color: var(--red); margin-top: 8px; }
+  .pair .set { font-size: 24px; color: var(--sub); font-weight: 600; margin-top: 20px; }
+  .pair .chips { margin-top: 8px; }
+  .pair .chips span { font-size: 24px; padding: 7px 16px; }
+  .pair .art { height: 250px; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 0 34px; background: #EFE6D8; }
+  .pair .art small { font-size: 22px; color: var(--sub); font-weight: 700; }
+
+  /* 요약표 */
+  .sum { margin-top: 26px; border-top: 3px solid var(--ink); }
+  .sum .r { display: grid; grid-template-columns: 130px 170px 1fr; gap: 20px; align-items: center; padding: 30px 0; border-bottom: 2px solid var(--line); }
+  .sum .r b { font-size: 32px; font-weight: 800; }
+  .sum .r .t { font-size: 24px; font-weight: 800; color: #fff; background: var(--red); border-radius: 8px; padding: 5px 12px; justify-self: start; }
+  .sum .r .t.l2 { background: #C9603F; } .sum .r .t.l3 { background: #8E3B2E; } .sum .r .t.l4 { background: #5A2A22; }
+  .sum .r p { font-size: 28px; font-weight: 600; line-height: 1.4; }
+  .sum .head { font-size: 22px; color: var(--sub); font-weight: 700; padding: 14px 0 !important; }
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="card cover">
+  <span class="tag">사장님 고기 노트</span>
+  <div class="page">01 / 06</div>
+  <h1>삼겹살,<br>두께 <em>1mm</em>가<br>메뉴를 바꿉니다</h1>
+  <p class="lead">대패 · 3mm · 일반 · 오겹, 굽는 법과 상차림까지.</p>
+  <div class="stack">
+    <div class="it"><b>대패</b><div class="slice t1"></div><span>종이처럼 얇게</span></div>
+    <div class="it"><b>3mm</b><div class="slice t2"></div><span>얇고 고르게</span></div>
+    <div class="it"><b>일반</b><div class="slice t3"></div><span>도톰하게</span></div>
+    <div class="it"><b>오겹</b><div class="slice skin t4"></div><span>껍질까지</span></div>
+  </div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>한돈·수입육 납품 전문 오즈네이쳐</span></div>
+</section>
+
+<!-- 2. 한눈에 -->
+<section class="card">
+  <span class="tag">두께 4단계</span>
+  <div class="page">02 / 06</div>
+  <h2>두꺼울수록 불 앞에 오래</h2>
+  <div class="scale-head"><span>두께</span><span>굽는 시간</span><span>식감</span></div>
+  <div class="scale">
+    <div class="r"><b>대패</b><div class="time"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>바삭·고소<small>몇 초면 끝</small></p></div>
+    <div class="r"><b>3mm</b><div class="time"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><p>부드럽고 가벼움<small>앞뒤 금방</small></p></div>
+    <div class="r"><b>일반</b><div class="time"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p>육즙 · 씹는 맛<small>겉 익히고 잘라서 속까지</small></p></div>
+    <div class="r"><b>오겹</b><div class="time"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>쫄깃한 껍질<small>가장 오래, 껍질 바삭하게</small></p></div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>어느 두께든 <strong>뒤집는 건 한 번에 크게.</strong> 자주 뒤집으면 겉이 노릇하게 익지 않아요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>굽는 시간은 불판·불 세기에 따라 달라요</span></div>
+</section>
+
+<!-- 3. 얇은 쪽 -->
+<section class="card">
+  <span class="tag">얇은 쪽 — 빠른 회전</span>
+  <div class="page">03 / 06</div>
+  <h2>대패 · 3mm</h2>
+  <div class="pair">
+    <div class="box">
+      <div class="art"><small>대패 (단면)</small><div class="slice t1"></div><div class="slice t1"></div><div class="slice t1"></div><div class="slice t1"></div></div>
+      <div class="body">
+        <h3>대패</h3>
+        <div class="how">센 불에 펼쳐서 바로</div>
+        <div class="set">이런 상차림에</div>
+        <div class="chips"><span>숙주볶음</span><span>부추무침</span><span>점심 정식</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="ph"><img src="../assets/p-samgyeop-frozen.jpg"></div>
+      <div class="body">
+        <h3>3mm</h3>
+        <div class="how">달군 불판에 앞뒤 한 번씩</div>
+        <div class="set">이런 상차림에</div>
+        <div class="chips"><span>쌈 채소</span><span>파절이</span><span>구운 김치</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>얇은 고기는 <strong>불판을 충분히 달군 뒤</strong> 올리세요. 덜 달궈지면 들러붙고 찢어져요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>손님 회전이 빠른 가게에 잘 맞아요</span></div>
+</section>
+
+<!-- 4. 두꺼운 쪽 -->
+<section class="card">
+  <span class="tag">두꺼운 쪽 — 고기가 주인공</span>
+  <div class="page">04 / 06</div>
+  <h2>일반 · 오겹</h2>
+  <div class="pair">
+    <div class="box">
+      <div class="ph"><img src="../assets/p-samgyeop-handon.jpg"></div>
+      <div class="body">
+        <h3>일반</h3>
+        <div class="how">겉 노릇 → 가위로 잘라 속까지</div>
+        <div class="set">이런 상차림에</div>
+        <div class="chips"><span>소금·멜젓</span><span>구운 마늘</span><span>버섯</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="art"><small>오겹 (껍질 붙은 삼겹)</small><div class="slice skin t4"></div></div>
+      <div class="body">
+        <h3>오겹</h3>
+        <div class="how">껍질 쪽부터 오래, 바삭하게</div>
+        <div class="set">이런 상차림에</div>
+        <div class="chips"><span>멜젓</span><span>명이나물</span><span>묵은지</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>오겹은 <strong>껍질에 칼집을 몇 줄 넣어 두면</strong> 구울 때 말리지 않고 고르게 익어요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>객단가를 올리는 메인 메뉴에 잘 맞아요</span></div>
+</section>
+
+<!-- 5. 요약표 -->
+<section class="card">
+  <span class="tag">캡처해 두는 두께표</span>
+  <div class="page">05 / 06</div>
+  <h2>우리 가게엔 몇 mm?</h2>
+  <div class="sum">
+    <div class="r head"><span>두께</span><span>굽는 시간</span><span>잘 맞는 가게</span></div>
+    <div class="r"><b>대패</b><span class="t">가장 짧게</span><p>점심 장사 · 회전 빠른 술집</p></div>
+    <div class="r"><b>3mm</b><span class="t l2">짧게</span><p>냉동삼겹 전문점 · 쌈 위주 상차림</p></div>
+    <div class="r"><b>일반</b><span class="t l3">충분히</span><p>삼겹살 구이 전문점 · 고깃집 메인</p></div>
+    <div class="r"><b>오겹</b><span class="t l4">가장 오래</span><p>특화 메뉴로 차별화하고 싶은 가게</p></div>
+  </div>
+  <div class="tip"><b>실전 팁</b><span>가게에서 직접 썰 땐 <strong>덩어리를 살짝 얼린 반냉동 상태에서</strong> 썰어야 두께가 고르게 나와요.</span></div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>이 장만 캡처해 두셔도 충분해요</span></div>
+</section>
+
+<!-- 6. 문의 -->
+<section class="card dark cta">
+  <span class="tag">오즈네이쳐</span>
+  <div class="page">06 / 06</div>
+  <h1>몇 mm로 받을지,<br><em>메뉴부터</em> 같이 정해요.</h1>
+  <p class="lead">한돈 냉장 삼겹부터 3mm 냉동삼겹까지.<br>가게 메뉴와 회전에 맞는 두께를 상담해 드립니다.</p>
+  <div class="checks">
+    <div>한돈 · 수입육 전문</div>
+    <div>HACCP 인증 작업장</div>
+    <div>청주·세종·대전·천안 직접 배송</div>
+    <div>1박스부터 · 샘플 구매 가능</div>
+  </div>
+  <div class="contact">
+    <div><small>전화 상담 (09:00~17:00)</small><strong>043-235-2345</strong></div>
+    <div><small>카카오톡 채널</small><strong class="k">pf.kakao.com/_JtUXG</strong></div>
+  </div>
+  <div class="foot"><div class="logo-chip"><img src="../assets/logo.png" alt="오즈네이쳐"></div><span>식당 · 정육점 · 단체급식 납품</span></div>
+</section>
+</body>
+</html>
