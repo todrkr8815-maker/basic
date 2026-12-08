@@ -166,8 +166,9 @@ qa:
 cta_title: 오늘 저녁은<br>제육볶음 어때요?
 
 storage:
-  shelf_life: 제조일로부터 5일 이내   # 사용자: "제조일로부터 5일 이내로 다 맞추자" (2026-12-08)
-  unify: true       # Q&A·보관방법도 이 기한 하나로
+  # 사용자(2026-12-08): 냉동실 보관 2년, 냉장실로 옮겨 먹으면 5일 이내
+  frozen: 제조일로부터 2년
+  thawed_days: 5
 notice:
   maker: 스미스필드 (Smithfield Foods, 미국)
   importer: false   # 사용자 요청으로 뺌 (2026-12-08)

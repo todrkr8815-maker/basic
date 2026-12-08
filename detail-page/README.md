@@ -46,7 +46,7 @@ detail-page/
 | 4 | 리뷰: 최근 6개월 평점 + 실제 후기 2개 | `trust.rating` `reviews` 또는 `img/review1.jpg` | 02 띠, 04 후기 |
 | 5★ | **그 제품만의 망설임** (안 사는 진짜 이유) | `worry.text` `worry.answer` | 핵심요약, 13 비교 첫 줄 |
 | 6 | 추천 대상 2종 | `targets.items` | 11 추천 대상 |
-| 7 | 보관·소비기한 | `storage.shelf_life` `kind` | 17 Q&A, 18 고시 |
+| 7 | 보관·소비기한 (냉동 보관 시 기한 + 냉장 해동 후 n일) | `storage.frozen` `storage.thawed_days` `kind` | 16 해동 안내, 17 Q&A, 18 고시 |
 
 같이 받을 것:
 

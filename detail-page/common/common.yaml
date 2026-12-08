@@ -136,10 +136,11 @@ haccp_copy:
 thaw_guide:
   title: 받으시면<br>이렇게 두세요
   items:
+    # {thawed} = 냉장 해동 후 n일, {frozen} = 제품 yaml storage.frozen
     - big: 곧 드실 거면
-      text: 드시기 전날 <strong>냉장실</strong>로 옮겨<br>천천히 녹여 주세요.<br>냉장고 자연해동이 가장 맛있어요.
+      text: 드시기 전날 <strong>냉장실</strong>로 옮겨<br>천천히 녹여 주세요.<br>녹인 뒤 <strong>{thawed}일 안에</strong> 드세요.
     - big: 나중에 드실 거면
-      text: 받자마자 <strong>냉동실</strong>에<br>넣어 두세요.
+      text: 받자마자 <strong>냉동실</strong>에<br>넣어 두세요.<br><strong>{frozen}</strong>까지 괜찮아요.
   note: 한 번 녹인 고기는<br>다시 얼리지 마세요.
 
 # ■ 16 포장

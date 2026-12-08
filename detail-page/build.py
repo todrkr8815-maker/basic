@@ -410,23 +410,29 @@ class Page:
         t = self.g("thaw_guide")
         if not t:
             return ""
-        cells = "".join(f'<div class="tw"><p class="hb-big">{i["big"]}</p><p>{i["text"]}</p></div>' for i in t["items"])
+        fill = lambda x: x.replace("{thawed}", str(self.thaw())).replace("{frozen}", str(self.g("storage.frozen") or ""))
+        cells = "".join(f'<div class="tw"><p class="hb-big">{i["big"]}</p><p>{fill(i["text"])}</p></div>' for i in t["items"])
         return (f'<div class="thaw mt-l"><h3>{t["title"]}</h3><div class="tws mt">{cells}</div>'
                 f'<p class="tw-note">{t.get("note", "")}</p></div>')
 
+    # 소비기한은 두 가지: 냉동실에 둘 때(storage.frozen) / 냉장실로 옮겨 녹인 뒤(n일)
+    def frozen(self):
+        return self.g("storage.frozen") or self.need("18", "냉동 보관 시 소비기한 (storage.frozen)")
+
     def keep_line(self):
-        """Q&A 보관 답의 기한 문장 — storage.unify면 소비기한 하나로 통일."""
-        if self.g("storage.unify") and self.g("storage.shelf_life"):
-            return f'{self.g("storage.shelf_life")}에 드세요.<br>제조일은 포장 라벨에 찍혀 있어요.'
-        return f"녹인 뒤에는 {self.thaw()}일 안에 드시는 게 좋아요."
+        """Q&A 보관 답의 기한 문장"""
+        return (f"냉동실에서는 {self.frozen()},<br>냉장실로 옮겨 녹인 뒤에는 {self.thaw()}일 안에 드세요.<br>"
+                f"제조일은 포장 라벨에 찍혀 있어요.")
+
+    def shelf_notice(self):
+        return (f"냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>"
+                f"냉장실에서 해동한 뒤 {self.thaw()}일 이내")
 
     def keep_notice(self):
-        if self.g("storage.unify") and self.g("storage.shelf_life"):
-            return f"냉동 {self.g('freeze')} 보관<br>{self.g('storage.shelf_life')} 섭취"
-        return f"냉동 {self.g('freeze')} 보관<br>해동 후 {self.thaw()}일 이내 섭취"
+        return f"냉동 {self.g('freeze')} 보관<br>냉장 해동 후 {self.thaw()}일 이내 섭취<br>해동 후 재냉동 금지"
 
     def thaw(self):
-        return self.g("thaw_days")[self.g("kind", "pork")]
+        return self.g("storage.thawed_days") or self.g("thaw_days")[self.g("kind", "pork")]
 
     def s17_end(self):
         s = self.g("ship")
@@ -471,7 +477,7 @@ class Page:
             ("포장단위별 내용물의 용량(중량), 수량", self.v("weight", "18", "중량")),
             ("생산자" if n.get("importer") is False else "생산자, 수입자", self.maker_row(n, origin)),
             ("원산지", origin or self.need("18", "원산지")),
-            ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>소비기한: {self.v('storage.shelf_life', '18', '소비기한')}"),
+            ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>소비기한: {self.shelf_notice()}"),
             ("관련법상 표시사항", f"축산물 등급: {n.get('grade') or self.need('18', '등급')}<br>이력관리번호: {n.get('trace')}"),
             ("수입 축산물", imp),
             ("상품구성", n.get("set") or f"{self.g('name')} {self.g('weight')}"),

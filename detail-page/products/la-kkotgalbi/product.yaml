@@ -110,7 +110,7 @@ qa:
 cta_title: 이번 주말 저녁은<br>갈비 굽는 냄새로
 
 storage:
-  shelf_life: ""
+  frozen: ""
 notice:
   maker: ""
   grade: 초이스
