@@ -214,7 +214,8 @@ notice:
 # 공통 "만진 손 세 번" 문구 대신
 factory:
   title: 손질하고 재운 곳에서<br>바로 보내드려요
-  # 실제 포장 라벨 사진(img/label.jpg)을 받으면 ① 제조일 ② 원재료로 표시. 이력번호 조회 안내는 뺌
+  # 라벨 사진 img/label.jpg — 사용자 사진 IMG_5195 (원본 originals/label_photo.jpg), mark_label.py로 ① 제조일 ② 원재료 표시
+  #   python3 mark_label.py products/yangnyeom-la/originals/label_photo.jpg products/yangnyeom-la/img/label.jpg --crop 100,905,1330,998 --date 330,1420,460,74 --trace 330,1558,1050,152
   label_text: >-
     <strong>① 제조일</strong> — 언제 만든 갈비인지<br>
     <strong>② 원재료</strong> — 무엇을 넣었는지<br>
