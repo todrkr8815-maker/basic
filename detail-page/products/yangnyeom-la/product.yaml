@@ -51,7 +51,7 @@ hook:
     국내산 마늘과 으깬 국내산 참깨를<br>
     듬뿍 넣은 특제 간장 양념이에요.<br>
     <strong>너무 달지 않고, 맛있게 달아요.</strong>
-  proof: ""         # 증거 사진(proof.jpg) 아래 설명 — 사진 받으면 씀
+  proof: 구우면 간장 양념이<br>윤기 나게 반짝여요
   bubbles:
     - 국내산 마늘<br>듬뿍
     - 참깨는 으깨서<br>고소하게
@@ -124,6 +124,7 @@ cook:
   title: 이렇게 드세요
   recipes:
     - name: 프라이팬 구이
+      gif: cookgif      # 사진도 됨 (cookgif.jpg)
       time: 10분 · 먹을 만큼
       ingredients: 양념 LA갈비 · (있으면) 양파 · 대파
       sauce: 따로 필요 없어요 — 양념이 되어 있어요
