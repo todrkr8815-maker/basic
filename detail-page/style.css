@@ -149,6 +149,18 @@ strong{font-weight:800}
 .rcs{display:grid;gap:22px}
 .rc{border:2px solid var(--ink);padding:40px 30px}
 .rn{font-size:40px;font-weight:900;letter-spacing:-.03em;margin-bottom:6px}
+/* 14 조리법 상세형 */
+.s-cook .rhead{margin-top:60px}
+.s-cook:has(+ .full){padding-bottom:50px}
+.s-cook-after{padding-top:50px;padding-bottom:40px}
+.s-cook+.s-cook:not(.s-cook-after){padding-top:40px}
+.s-cook+.s-cook:not(.s-cook-after) .rhead{margin-top:0;padding-top:70px;border-top:3px solid var(--ink)}
+.rt{font-size:24px;color:var(--soft)}
+.ring{margin-top:34px;padding:28px 20px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ring p{font-size:24px;line-height:1.6}.ring b{color:var(--red);margin-right:8px}
+.rsteps{list-style:none;margin-top:40px}
+.rsteps li{margin-bottom:30px}.rsteps li p{font-size:25px;line-height:1.5}
+.rsteps .tn{width:46px;height:46px;line-height:46px;font-size:24px;margin-bottom:10px}
 .tip{margin-top:40px;padding:36px 30px;border-top:3px solid var(--red);border-bottom:3px solid var(--red)}
 
 /* 15 HACCP · 16 포장 */
@@ -157,6 +169,13 @@ strong{font-weight:800}
 .hb{padding:34px 10px;border-bottom:1px solid var(--line)}
 .hb:first-child{border-top:3px solid var(--ink)}
 .hb-big{font-size:34px;font-weight:800;color:var(--red);margin-bottom:10px;letter-spacing:-.02em}
+/* 16 해동·보관 안내 */
+.thaw{padding-top:60px;border-top:3px solid var(--ink)}
+.tws{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tw{border:2px solid var(--ink);padding:36px 16px}
+.tw p{font-size:24px;line-height:1.55}
+.tw .hb-big{font-size:30px}
+.tw-note{margin-top:30px;font-size:25px;font-weight:700;color:var(--red)}
 .hb-close{margin-top:60px;font-size:30px;line-height:1.5;font-weight:600}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .chips span{display:inline-block;font-size:25px;font-weight:700;border:2px solid var(--ink);border-radius:40px;padding:10px 26px;margin:6px}

@@ -352,11 +352,40 @@ class Page:
         c = self.g("cook")
         rs = c.get("recipes") or []
         cards = "".join(f'<div class="rc"><p class="rn">{r["name"]}</p><p class="sub">{r.get("time","")}</p>'
-                        f'<p>{r["text"]}</p></div>' for r in rs) or self.need("14", "조리법 3가지")
+                        f'<p>{r.get("text", "")}</p></div>' for r in rs) or self.need("14", "조리법 3가지")
         tip = f'<div class="tip"><p class="sub">한 가지 팁</p><p>{c["tip"]}</p></div>' if c.get("tip") else ""
+        if rs and any("steps" in r for r in rs):
+            return self.s14_recipes(c, rs, tip)
         return (self.child_img("cookgif", "조리GIF") +
                 f'<section class="sec s-cook" data-label="이렇게드세요" data-sec="14"><h2>{c.get("title")}</h2>'
                 f'<div class="rcs mt-l">{cards}</div>{tip}</section>')
+
+    def s14_recipes(self, c, rs, tip):
+        """조리법 상세형 — 요리마다 재료·양념·순서. gif: 슬롯이 있는 요리는 이름 다음에 GIF를
+        .page 직계로 끼움 (GIF는 내보낼 때 원본 그대로 복사해야 해서 섹션을 둘로 나눔)."""
+        out, open_ = [], (f'<section class="sec s-cook" data-label="이렇게드세요" data-sec="14">'
+                          f'<p class="sub">추천 요리 {len(rs)}가지</p><h2>{c.get("title")}</h2>')
+        for n, r in enumerate(rs, 1):
+            head = (f'<div class="rhead"><p class="st-tag">추천 {n}</p><p class="rn">{r["name"]}</p>'
+                    f'<p class="rt">{r.get("time", "")}</p></div>')
+            steps = "".join(f'<li><span class="tn">{i}</span><p>{s}</p></li>' for i, s in enumerate(r.get("steps", []), 1))
+            body = (f'<div class="ring"><p><b>재료</b> {r.get("ingredients", "")}</p>'
+                    f'<p><b>양념</b> {r.get("sauce", "")}</p></div><ol class="rsteps">{steps}</ol>')
+            gif = r.get("gif")
+            if gif and self.find(gif):
+                out.append(open_ + head + "</section>")
+                out.append(self.child_img(gif, f"{r['name'].replace(' ', '')}GIF"))
+                open_ = f'<section class="sec s-cook s-cook-after" data-label="{r["name"].replace(" ", "")}" data-sec="14">'
+                out.append(open_ + body)
+                open_ = ""
+            else:
+                out.append(open_ + head + body)
+                open_ = ""
+            if n < len(rs):
+                out.append("</section>")
+                open_ = f'<section class="sec s-cook" data-label="{rs[n]["name"].replace(" ", "")}" data-sec="14">'
+        out.append(tip + "</section>")
+        return "".join(out)
 
     def s15_haccp(self):
         # 인증서는 이미지만 — 번호·연도·CCP 같은 상세 정보는 적지 않고, 소비자가 받는 고기로 풀어 씀
@@ -374,7 +403,16 @@ class Page:
         chips = "".join(f"<span>{x}</span>" for x in self.g("pack_items"))
         return (f'<section class="sec s-pack" data-label="포장" data-sec="16"><h2>{pc["title"]}</h2>'
                 f'<div class="pair mt-l">{self.img("pack1", "sq")}{self.img("pack2", "sq")}</div>'
-                f'<p class="chips mt-l">{chips}</p><p class="mt">{pc["text"]}</p></section>')
+                f'<p class="chips mt-l">{chips}</p><p class="mt">{pc["text"]}</p>{self.thaw_guide()}</section>')
+
+    def thaw_guide(self):
+        """16 포장 아래 — 곧 드실 때 / 나중에 드실 때 (공통)"""
+        t = self.g("thaw_guide")
+        if not t:
+            return ""
+        cells = "".join(f'<div class="tw"><p class="hb-big">{i["big"]}</p><p>{i["text"]}</p></div>' for i in t["items"])
+        return (f'<div class="thaw mt-l"><h3>{t["title"]}</h3><div class="tws mt">{cells}</div>'
+                f'<p class="tw-note">{t.get("note", "")}</p></div>')
 
     def keep_line(self):
         """Q&A 보관 답의 기한 문장 — storage.unify면 소비기한 하나로 통일."""
