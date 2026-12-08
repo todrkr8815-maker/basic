@@ -63,6 +63,8 @@ reviews: []
 #    date: "2026.11"
 
 # ■ 08 원료 스토리 (농장 직거래·농장에서 바로 표현 금지)
+# 06 "저희가 이 일을 하는 이유" 스토리는 모든 제품 공통(common.yaml story) — 여기에 적지 않습니다.
+
 origin_story:
   title: ""
   text: ""

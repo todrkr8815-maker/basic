@@ -240,13 +240,18 @@ class Page:
         l = self.g("local")
         local_img = self.img("local", "wide") if self.find("local") else self.ph("local")
         return (f'<section class="sec s-local" data-label="청주로컬" data-sec="5"><p class="sub">{l["sub"]}</p>'
-                f'<h2>{l["title"]}</h2><div class="mt-l">{local_img}</div><p class="mt">{l["text"]}</p>'
-                f'<div class="why"><h3>{l["why_title"]}</h3><p>{l["why_text"]}</p></div></section>')
+                f'<h2>{l["title"]}</h2><div class="mt-l">{local_img}</div><p class="mt">{l["text"]}</p></section>')
 
     def s06_family(self):
-        cap = self.g("family_caption")
-        return (f'<section class="s-family" data-label="아빠아들" data-sec="6">{self.img("family", "wide")}'
-                f'{f"<p class=fam-cap>{cap}</p>" if cap else ""}</section>')
+        """저희가 이 일을 하는 이유 — 모든 제품 공통 (common.yaml story, 제품 yaml에서 덮어쓸 수 있음)"""
+        s = self.g("story") or {}
+        steps = "".join(f'<div class="st-step"><p class="st-tag">{i["tag"]}</p><h3>{i["title"]}</h3>'
+                        f'<p>{i["text"]}</p></div>' for i in s.get("steps", []))
+        closing = f'<p class="st-close">{s["closing"]}</p>' if s.get("closing") else ""
+        return (f'<section class="sec s-family" data-label="우리가하는이유" data-sec="6">'
+                f'<p class="sub">{s.get("sub", "저희가 이 일을 하는 이유")}</p><h2>{s.get("title", "")}</h2>'
+                f'<div class="mt-l">{self.img("family", "wide")}</div>'
+                f'<div class="story">{steps}</div>{closing}</section>')
 
     def s07_trust(self):
         t = self.g("trust3")

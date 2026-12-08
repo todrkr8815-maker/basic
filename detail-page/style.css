@@ -81,10 +81,15 @@ strong{font-weight:800}
 /* 05 청주 · 06 일러스트 · 07 숫자 3칸 */
 .wide{width:760px;margin-left:auto;margin-right:auto}
 
-.why{margin-top:70px;padding-top:60px;border-top:3px solid var(--ink)}
-.why p{margin-top:24px}
-.s-family img{width:860px;object-fit:contain}
-.fam-cap{font-size:30px;font-weight:700;padding:20px 50px 70px}
+/* 06 저희가 이 일을 하는 이유 — 단계 사이를 짧은 빨간 세로줄로 잇는다 (차별점 timeline과 다른 모양) */
+.s-family img{object-fit:contain}
+.story{margin-top:40px}
+.st-step{padding:0 20px}
+.st-step+.st-step::before{content:"";display:block;width:3px;height:56px;background:var(--red);margin:34px auto}
+.st-tag{display:inline-block;font-size:24px;font-weight:800;color:var(--red);border:2px solid var(--red);border-radius:40px;padding:4px 22px;margin-bottom:18px}
+.st-step h3{margin-bottom:16px}
+.st-close{margin-top:80px;padding-top:60px;border-top:3px solid var(--ink);font-size:51px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.st-close strong{color:var(--red)}
 .grid{display:grid;gap:18px}
 .grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}
 .gc{border-top:3px solid var(--ink);padding:30px 6px 0}
