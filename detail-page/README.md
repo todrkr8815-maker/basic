@@ -147,6 +147,16 @@ build를 실행하면 다른 제품들이 쓴 형식을 보여 주고, 두 섹�
 - [ ] 차별점 숫자에 증거 사진(`proof`)이 붙었나
 - [ ] 맛집·식당·단체급식 납품, 농장 직거래, 단순 변심 환불 표현이 없나
 
+## 라벨 사진 → ① 제조일 ② 이력번호 표시
+
+```bash
+python3 detail-page/mark_label.py 라벨원본.jpg detail-page/products/<제품>/img/label.jpg --crop x,y,w,h --date x,y,w,h --trace x,y,w,h
+```
+
+- 좌표는 원본 사진(회전 반영) 픽셀 기준입니다. `--crop`은 4:3으로 잡습니다.
+- 라벨 아래에 이력번호 조회 3단계가 자동으로 붙습니다. 원산지가 국내면 '축산물이력제', 수입이면 '미트와치'로 안내합니다 (`common.yaml` factory.trace).
+- 원본은 `products/<제품>/originals/`에 둡니다.
+
 ## 작업 영상 → GIF
 
 ```bash

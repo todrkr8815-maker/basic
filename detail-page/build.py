@@ -322,7 +322,17 @@ class Page:
         return (f'<section class="sec s-factory" data-label="공장직영" data-sec="12"><p class="sub">공장 직영</p>'
                 f'<h2>{f["title"]}</h2><p class="mt">{f["text"]}</p><div class="fcols mt-l">{cols}</div>'
                 f'<div class="lbl mt-l"><h3>{f["label_title"]}</h3>{self.img("label", "wide mt")}'
-                f'<p class="mt">{f["label_text"]}</p></div>{dbox}</section>')
+                f'<p class="mt">{f["label_text"]}</p>{self.trace_guide()}</div>{dbox}</section>')
+
+    def trace_guide(self):
+        """12 라벨 아래 — 이력번호 조회 3단계 (국내/수입 자동 선택)"""
+        t = self.g("factory.trace")
+        if not t:
+            return ""
+        kind = "domestic" if "국내" in str(self.g("origin")) else "imported"
+        steps = "".join(f'<li><span class="tn">{i}</span><p>{s}</p></li>' for i, s in enumerate(t[kind], 1))
+        return (f'<div class="trc mt-l"><h3>{t["title"]}</h3><ol class="mt">{steps}</ol>'
+                f'<p class="cap">{t.get(kind + "_note", "")}</p></div>')
 
     def s13_compare(self):
         rows = []

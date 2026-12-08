@@ -93,10 +93,26 @@ factory:
       title: 보내는 곳
       text: 같은 건물에서<br>바로 포장해 보내요
   label_title: 받으시면<br>라벨부터 확인해 보세요
+  # 라벨 사진은 mark_label.py로 ① 제조일 ② 이력번호에 빨간 네모를 침
   label_text: >-
-    라벨에 <strong>작업일자</strong>가 찍혀 있어요.<br>
-    언제 손질한 고기인지<br>
-    숫자로 바로 보입니다.
+    <strong>① 제조일</strong> — 언제 손질한 고기인지<br>
+    <strong>② 이력번호</strong> — 어디서 온 고기인지<br>
+    라벨에 숫자로 찍혀 있어요.
+  # 이력번호 조회 안내 — 원산지가 국내면 domestic, 아니면 imported
+  #   수입: 수입축산물 이력관리시스템 미트와치(meatwatch.go.kr), 12자리 이력번호, 2018년부터 수입 돼지고기 포함
+  #   국내: 축산물이력제(mtrace.go.kr)
+  trace:
+    title: 이력번호로<br>직접 확인해 보세요
+    imported:
+      - 라벨에서<br><strong>이력번호 12자리</strong>를<br>찾아요
+      - 네이버에서<br><strong>'미트와치'</strong>를<br>검색해요
+      - 번호를 넣으면<br><strong>원산지·도축일·수입일</strong>이<br>나와요
+    imported_note: 미트와치는 정부(축산물품질평가원)가 운영하는<br>수입 고기 이력 조회 누리집이에요.
+    domestic:
+      - 라벨에서<br><strong>이력번호</strong>를<br>찾아요
+      - 네이버에서<br><strong>'축산물이력제'</strong>를<br>검색해요
+      - 번호를 넣으면<br><strong>도축장·도축일</strong>이<br>나와요
+    domestic_note: 축산물이력제는 정부(축산물품질평가원)가 운영하는<br>고기 이력 조회 누리집이에요.
   discount_text: 중간 유통이 없어서<br>공장직영 할인가로 드려요
 
 # ■ 15 HACCP
