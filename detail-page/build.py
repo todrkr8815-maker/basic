@@ -280,7 +280,20 @@ class Page:
     def s08_origin(self):
         return (f'<section class="sec s-origin" data-label="원료이야기" data-sec="8"><p class="sub">원료 이야기</p>'
                 f'<h2>{self.v("origin_story.title", "08", "원료 스토리 제목")}</h2>{self.img("origin", "wide mt")}'
-                f'<p class="mt">{self.v("origin_story.text", "08", "원료 스토리 설명")}</p></section>')
+                f'<p class="mt">{self.v("origin_story.text", "08", "원료 스토리 설명")}</p>{self.grade_guide()}</section>')
+
+    def grade_guide(self):
+        """08 원료 이야기 아래 (선택) — 등급 설명. product.yaml grade: title·lead·items(name·text·ours)·closing"""
+        gd = self.g("grade")
+        if not gd:
+            return ""
+        rows = "".join(
+            f'<li class="{"ours" if i.get("ours") else ""}">'
+            f'{f"<span class=gtag>{gd.get("ours_tag", "이 제품")}</span>" if i.get("ours") else ""}'
+            f'<p class="gname">{i["name"]}</p><p>{i.get("text", "")}</p></li>' for i in gd.get("items", []))
+        closing = f'<p class="mt">{gd["closing"]}</p>' if gd.get("closing") else ""
+        return (f'<div class="grade mt-l"><h3>{gd.get("title", "")}</h3>'
+                f'<p class="mt">{gd.get("lead", "")}</p><ol class="glad mt">{rows}</ol>{closing}</div>')
 
     def s09_hook(self):
         pts = self.g("points.items") or []

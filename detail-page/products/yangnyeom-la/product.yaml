@@ -41,7 +41,7 @@ trust:
   keyword_rank: ""
   rating: "5.0"     # 최근 6개월 평점 (스토어 캡처 2026-12-08: 최근 6개월 5.0, 전체 4.92)
   review_count: ""
-  discount: ""      # 공장직영 할인율 — 받아야 함
+  discount: "40"    # 공장직영 할인율 (사용자 2026-12-08)
 
 hook:
   number: 30년
@@ -106,6 +106,26 @@ origin_story:
     청주 작업장에서 굵은 지방을<br>
     <strong>하나하나 떼어 내요.</strong><br>
     그다음 특제 양념에 하루 동안 재워 보내요.
+
+# 08 아래 등급 설명 — 미국 농무부(USDA) 소고기 품질 등급: 프라임 > 초이스 > 셀렉트 (마블링 기준). 셀렉트를 "최고 등급"처럼 쓰지 않음
+grade:
+  title: 셀렉트 등급이<br>뭐예요?
+  lead: >-
+    미국 농무부(USDA)가 소고기에 매기는 등급이에요.<br>
+    고기 속 하얀 지방, <strong>마블링</strong>이 얼마나 많은지로 나눠요.
+  ours_tag: 김고기 LA갈비
+  items:
+    - name: 프라임
+      text: 마블링이 가장 많아요
+    - name: 초이스
+      text: 마블링이 알맞게 있어요
+    - name: 셀렉트
+      text: 마블링이 적고 살코기가 많아요
+      ours: true
+  closing: >-
+    기름이 적은 살코기라서<br>
+    <strong>양념이 속까지 잘 배고,<br>
+    구울 때 기름이 덜 튀어요.</strong>
 
 points:
   format: grid
