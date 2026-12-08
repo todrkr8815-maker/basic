@@ -1,0 +1,127 @@
+# 제육볶음용 돈목전지 1kg
+# 사용자 확인 (2026-12-08): 미국산 스미스필드 / 한입 크기, 두께 3mm(일반 제육용) / 공장직영 저가 / HACCP 시설 작업
+# 스미스필드 사실: 1936년 미국 버지니아주 스미스필드에서 시작, 미국 최대 돼지고기 생산 회사 (공개 자료)
+# worry(망설임)·targets·recipes는 Claude 초안 — 사장님 확인 전
+
+name: 제육볶음용 돈목전지
+name_sub: 3mm 한입 크기로 썰어 보내요,<br>봉지 열고 바로 볶으세요
+weight: 1kg
+origin: 미국산
+part: 돼지 목전지 (목살·앞다리살)
+kind: pork
+
+main_copy: 썰 필요 없이,<br>바로 볶는 제육 고기
+
+trust:
+  keyword: 제육볶음용 돼지고기
+  keyword_rank: ""
+  rating: ""
+  review_count: ""
+  discount: ""
+
+hook:
+  number: 3mm
+  label: 한입 크기 두께
+  title: 칼·도마 없이<br>바로 팬에 올리세요
+  text: >-
+    3mm 두께, 한입 크기로<br>
+    저희가 미리 썰어 보내요.<br>
+    양념에 버무려 팬에 올리면<br>
+    <strong>10분 남짓이면 제육볶음이 돼요.</strong>
+  proof: 썰지 않고 그대로 볶는 크기예요
+  bubbles:
+    - 3mm,<br>딱 제육용 두께
+    - 한입 크기로<br>미리 썰었어요
+    - 살코기와 기름이<br>알맞게 섞였어요
+
+worry:   # 초안 — 확인 필요
+  text: 수입 돼지고기는<br>잡내 날까 봐 걱정돼요
+  answer: 정해진 온도로 보관하며 손질하고,<br>라벨에 작업일자까지 찍어 보내요
+
+summary:
+  what: 미국 스미스필드 목전지 1kg,<br>3mm 한입 크기로 썰어 보내요
+  imagine: 양념에 버무려 팬에 올리면<br>오늘 저녁 제육볶음 끝
+
+reviews: []
+
+origin_story:
+  title: 미국 스미스필드<br>돼지고기예요
+  text: >-
+    스미스필드는 1936년<br>
+    미국 버지니아주 스미스필드에서 시작해<br>
+    <strong>미국에서 돼지고기를 가장 많이 만드는 회사</strong>가 됐어요.<br><br>
+    그 목전지를 받아<br>
+    청주 작업장에서 저희가 직접 썰어요.
+
+points:
+  format: timeline
+  items:
+    - big: 스미스필드
+      title: 미국산 목전지
+      text: 목살과 앞다리살이 섞여<br>볶으면 촉촉해요
+    - big: 3mm
+      title: 일반 제육용 두께
+      text: 양념이 빨리 배고<br>센 불에 금방 익어요
+    - big: 한입
+      title: 한입 크기로 썰기
+      text: 도마·칼 꺼낼 필요 없이<br>봉지 열고 바로 볶아요
+
+health:
+  title: 살코기와 기름이<br>알맞게 섞인 부위예요
+  text: >-
+    살코기는 씹는 맛을,<br>
+    기름은 볶을 때 촉촉함을 줘요.
+  gif_top: 제육 한 접시(고기 200g)면
+  gif_big: 달걀 5개만큼 단백질
+  note: 돼지 앞다리살 생것 100g당 단백질 약 16~20g, 달걀 1개 약 6g 기준으로 낮춰 잡은 값이에요
+
+targets:
+  format: table
+  title: 이런 분께<br>권해요
+  items:
+    - who: 퇴근하고 밥하는 집
+      text: 썰고 다듬는 시간 없이<br>바로 볶아 저녁 한 끼
+    - who: 아이 있는 집
+      text: 아이 건 간장 양념으로 맵지 않게,<br>어른 건 고추장으로 따로
+
+compare:
+  title: 제육용 고기 사 보면<br>이런 적 있으셨죠?
+  rows:
+    - common: 제육용이라더니<br>커서 다시 썰어요
+      ours: 3mm 한입 크기라<br>바로 볶으면 돼요
+    - common: 언제 손질했는지<br>알 수가 없어요
+      ours: 라벨에 작업일자가<br>찍혀서 와요
+    - common: 주문하고<br>며칠씩 기다려요
+      ours: 평일 11:30 전 주문은<br>오늘 출발해요
+
+cook:
+  title: 이렇게<br>드세요
+  recipes:
+    - name: 고추장 제육볶음
+      time: 15분
+      text: 고추장·고춧가루·간장·설탕에<br>버무려 센 불에 볶아요
+    - name: 간장 돼지불고기
+      time: 15분
+      text: 간장·설탕·다진 마늘에 재워<br>양파와 함께 볶아요
+    - name: 김치 두루치기
+      time: 20분
+      text: 신 김치와 함께 볶다가<br>물을 조금 넣어 자작하게
+  tip: 양념에 30분만 재워 두면<br>훨씬 부드러워요
+
+qa:
+  - q: 양념이 되어 있나요?
+    a: 양념하지 않은 생고기예요.<br>집에 있는 양념으로<br>원하는 맛을 내세요.
+cta_title: 오늘 저녁은<br>제육볶음 어때요?
+
+storage:
+  shelf_life: ""
+notice:
+  maker: 스미스필드 (Smithfield Foods, 미국)
+  importer: ""
+  grade: 해당 없음 (수입육)
+  trace: 포장 라벨에 표기
+  set: ""
+
+# 수입육이라 "만진 손 세 번"(공통 문구) 대신 이 제품만 덮어씀
+factory:
+  title: 손질한 곳에서<br>바로 보내드려요

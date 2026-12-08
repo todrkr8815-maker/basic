@@ -364,13 +364,19 @@ class Page:
             + self.child_img("same_day", "당일출고")
         )
 
+    def maker_row(self, n, origin):
+        maker = n.get("maker") or self.need("18", "생산자")
+        if "국내" in str(origin):
+            return maker
+        return f"생산자: {maker}<br>수입자: {n.get('importer') or self.need('18', '수입자')}"
+
     def s18_notice(self):
         n, origin = self.g("notice"), self.g("origin")
         imp = "해당 없음" if "국내" in str(origin) else ("축산물위생관리법에 따른 수입신고 필" if origin else self.need("18", "원산지"))
         rows = [
             ("품목 또는 명칭", self.v("name", "18", "상품명")),
             ("포장단위별 내용물의 용량(중량), 수량", self.v("weight", "18", "중량")),
-            ("생산자, 수입자", n.get("maker") or self.need("18", "생산자·수입자")),
+            ("생산자, 수입자", self.maker_row(n, origin)),
             ("원산지", origin or self.need("18", "원산지")),
             ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>소비기한: {self.v('storage.shelf_life', '18', '소비기한')}"),
             ("관련법상 표시사항", f"축산물 등급: {n.get('grade') or self.need('18', '등급')}<br>이력관리번호: {n.get('trace')}"),

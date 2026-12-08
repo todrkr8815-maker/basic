@@ -51,7 +51,7 @@ detail-page/
 
 - 네이버 검색 키워드와 순위 (`trust.keyword`, `keyword_rank`)
 - 공장직영 할인율 (`trust.discount`, 가격 금액은 쓰지 않음)
-- 생산자·수입자 (`notice.maker`)
+- 생산자·수입자 (`notice.maker`, `notice.importer`)
 - 단백질 수치 GIF 문구 (`health.gif_top`, `gif_big`)
 
 ## 사진·GIF 자리표
