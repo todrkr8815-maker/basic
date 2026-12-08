@@ -57,10 +57,11 @@ hook:
     - 참깨는 으깨서<br>고소하게
     - 연육제·식용본드<br>넣지 않아요
 
-# 09 손질 과정 GIF — 사용자가 보낸 GIF 3개 (세절 → 지방 제거 → 양념). 지금은 채팅에 정지 사진(500px)만 와서 1프레임.
-#   움직이는 원본 GIF를 originals/work/ 에 넣고 같은 명령으로 다시 만들면 됨
-#   python3 video_gif.py products/yangnyeom-la/originals/work/1_saejeol.webp products/yangnyeom-la/img/workgif1.gif --step 1 --text "갈비를 기계로<br>뼈째 얇게 잘라요" --red 0.1
-#   python3 video_gif.py products/yangnyeom-la/originals/work/2_jibang.webp products/yangnyeom-la/img/workgif2.gif --step 2 --text "두꺼운 기름은 칼로<br>하나하나 떼어 내요" --red 0.1
+# 09 손질 과정 GIF — 세절 → 떡지방 제거 → 양념
+#   1·2는 사용자 영상 (la갈비_작업영상5 = 세절 8.5초, 작업영상3 = 떡지방 제거 18초) → video/ (git 제외)
+#   python3 video_gif.py products/yangnyeom-la/video/work1_saejeol.mp4 products/yangnyeom-la/img/workgif1.gif --step 1 --text "갈비를 기계로<br>뼈째 얇게 잘라요" --max 8.5 --speed 1.5 --red 0.1
+#   python3 video_gif.py products/yangnyeom-la/video/work2_jibang.mp4 products/yangnyeom-la/img/workgif2.gif --step 2 --text "뭉친 떡지방은 칼로<br>하나하나 떼어 내요" --max 12 --speed 1.5 --red 0.1
+#   3은 아직 채팅 정지 사진(500px)뿐 — 양념 영상 오면 video/work3_yangnyeom.* 로 같은 방식
 #   python3 video_gif.py products/yangnyeom-la/originals/work/3_yangnyeom.webp products/yangnyeom-la/img/workgif3.gif --step 3 --text "30년 수제 양념에 버무려<br>24시간 냉장 숙성해요" --y 0.5 --red 0.1
 work:
   title: 자르고, 다듬고,<br>하루 재워 보내드려요
