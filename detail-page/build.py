@@ -394,8 +394,10 @@ class Page:
         ben = "".join(f'<div class="hb"><p class="hb-big">{i["big"]}</p><p>{i["text"]}</p></div>'
                       for i in hc.get("items", []))
         closing = f'<p class="hb-close">{hc["closing"]}</p>' if hc.get("closing") else ""
-        return (self.child_img("haccpgif", "HACCP작업장") +
-                f'<section class="sec s-haccp" data-label="HACCP인증" data-sec="15"><p class="sub">HACCP 인증 작업장</p>'
+        # "HACCP 인증 작업장" 바로 아래에 작업장 GIF(절반 크기) — GIF는 .page 직계라 섹션을 나눔
+        return (f'<section class="sec s-haccp-top" data-label="HACCP인증" data-sec="15"><p class="sub">HACCP 인증 작업장</p></section>'
+                + self.child_img("haccpgif", "HACCP작업장") +
+                f'<section class="sec s-haccp" data-label="HACCP인증서" data-sec="15">'
                 f'<h2>{hc["title"]}</h2><div class="mt-l">{self.img("cert", "cert")}</div>'
                 f'<p class="mt-l">{hc["text"]}</p><div class="hbs mt">{ben}</div>{closing}</section>')
 

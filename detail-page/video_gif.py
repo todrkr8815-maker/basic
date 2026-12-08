@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--colors", type=int, default=96)
     ap.add_argument("--lossy", type=int, default=110)
     ap.add_argument("--red", type=float, default=0.0, help="고기 붉은 기 올리기 (0.1 = 10%%)")
+    ap.add_argument("--scale", type=float, default=1.0, help="영상 크기 (0.5 = 절반, 가로 860 흰 바탕 가운데)")
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         # 회전 정보는 ffmpeg가 자동 반영 → 세로 영상. 가로 860에 맞춘 뒤 4:5로 자름
@@ -59,7 +60,8 @@ def main():
                         "-vf", vf, "-an", f"{tmp}/f%04d.png"], check=True)
         frames = sorted(Path(tmp).glob("f*.png"))
         b = band(a.step, a.text) if a.text else None
-        H = VH + (b.height if b else 0)
+        vw, vh = round(W * a.scale), round(VH * a.scale)
+        H = vh + (b.height if b else 0)
         rgb = []
         for p in frames:
             im = Image.new("RGB", (W, H), "white")
@@ -68,9 +70,11 @@ def main():
                 fr = ImageEnhance.Color(fr).enhance(1 + a.red * 1.5)
                 r, g, b_ = fr.split()
                 fr = Image.merge("RGB", (r.point(lambda v: min(255, round(v * (1 + a.red * 0.5)))), g, b_))
-            im.paste(fr, (0, 0))
+            if a.scale != 1:
+                fr = fr.resize((vw, vh), Image.LANCZOS)
+            im.paste(fr, ((W - vw) // 2, 0))
             if b:
-                im.paste(b, (0, VH))
+                im.paste(b, (0, vh))
             rgb.append(im)
         # 공용 팔레트: 프레임 몇 장을 이어 붙여 한 번에 색을 뽑음
         pick = rgb[:: max(1, len(rgb) // 6)][:6]
@@ -79,7 +83,12 @@ def main():
             sheet.paste(im, (0, H * i))
         q = sheet.quantize(colors=a.colors - 3, method=Image.MEDIANCUT)
         # 흰 띠가 누렇게 뭉개지지 않게 흰색·빨강·검정을 팔레트에 그대로 박아 둠
-        colors = q.getpalette()[: (a.colors - 3) * 3] + [255, 255, 255, *RED, *INK]
+        base = q.getpalette()[: (a.colors - 3) * 3]
+        # 거의 흰색(누르스름한 흰색 포함)은 순백으로 — gifsicle 손실 압축이 흰 바탕을 미색으로 바꾸지 못하게
+        for i in range(0, len(base), 3):
+            if min(base[i:i + 3]) >= 238:
+                base[i:i + 3] = [255, 255, 255]
+        colors = base + [255, 255, 255, *RED, *INK]
         pal = Image.new("P", (1, 1))
         pal.putpalette(colors + [0] * (768 - len(colors)))
         out = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in rgb]
