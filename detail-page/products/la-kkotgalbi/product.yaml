@@ -1,0 +1,118 @@
+# 예시 제품: LA 꽃갈비 2kg
+# 확인된 사실: 2kg, 초이스 등급, 기름(지방) 손질해서 보냄.
+# 나머지 문구는 틀 확인용 초안 — 사장님 확인 전. 빈칸(원산지·차별점 숫자·후기·평점 등)은 받아야 채움.
+
+name: LA 꽃갈비
+name_sub: 초이스 등급 갈비,<br>기름은 손질해서 보내요
+weight: 2kg
+origin: ""
+part: 소갈비 (LA식 가로 썰기)
+kind: beef
+
+main_copy: 기름은 저희가 떼고,<br>갈비만 보내드려요
+
+trust:
+  keyword: LA갈비
+  keyword_rank: ""
+  rating: ""
+  review_count: ""
+  discount: ""
+
+hook:
+  number: ""
+  label: ""
+  title: 구워 보면 보여요,<br>기름 손질의 차이
+  text: >-
+    LA갈비는 뼈 사이사이<br>
+    기름이 많은 부위예요.<br>
+    저희는 굵은 기름을 먼저 떼어 내고 보내요.<br>
+    <strong>팬에 기름이 덜 고이고, 먹을 살이 많아요.</strong>
+  proof: 손질 전과 후, 같은 갈비예요
+  bubbles:
+    - 굵은 기름은<br>미리 떼어 냈어요
+    - 뼈 모양 그대로<br>가로로 썰었어요
+    - 초이스 등급<br>갈비예요
+
+worry:
+  text: LA갈비는 기름이 많아서<br>구우면 반은 버린다
+  answer: 굵은 기름은<br>저희가 먼저 떼어 냈어요
+
+summary:
+  what: 초이스 등급 LA갈비 2kg,<br>기름을 손질해서 보내요
+  imagine: 양념에 하룻밤 재워 두면<br>주말 저녁은 굽기만 하면 돼요
+
+reviews: []
+
+origin_story:
+  title: 초이스 등급 갈비만<br>받아서 손질해요
+  text: >-
+    육가공 회사에서 초이스 등급 갈비를 받아<br>
+    청주 작업장에서 저희가 직접 다듬어요.<br>
+    마블링이 고르게 든 갈비만 골라<br>
+    기름을 떼고 진공포장합니다.
+
+points:
+  format: grid
+  items:
+    - big: 초이스
+      title: 등급
+      text: 마블링이 고르게 든<br>등급이에요
+    - big: 2kg
+      title: 넉넉한 양
+      text: 네 식구 한 끼,<br>둘이면 두 끼예요
+    - big: 손질
+      title: 기름 정리
+      text: 굵은 기름은<br>미리 떼어 냈어요
+
+health:
+  title: 기름을 떼어 낸 만큼<br>살코기를 더 드세요
+  text: >-
+    기름진 부분은 줄이고<br>
+    씹는 살은 그대로 남겼어요.
+  gif_top: ""
+  gif_big: ""
+  note: ""
+
+targets:
+  format: bubble
+  title: 이런 집에<br>권해요
+  items:
+    - who: 주말마다 고기 굽는 집
+      text: 갈비 한 판 올리면<br>온 식구가 식탁에 모여요
+    - who: 명절·집들이 상차림
+      text: 전날 양념에 재워 두면<br>손님 오기 전엔 굽기만 하면 돼요
+
+compare:
+  title: LA갈비 사 보면<br>이런 적 있으셨죠?
+  rows:   # 첫 줄은 worry(망설임)가 자동으로 들어갑니다
+    - common: 언제 손질했는지<br>알 수가 없어요
+      ours: 라벨에 작업일자가<br>찍혀서 와요
+    - common: 주문하고<br>며칠씩 기다려요
+      ours: 평일 11:30 전 주문은<br>오늘 출발해요
+
+cook:
+  title: 이렇게<br>드세요
+  recipes:
+    - name: 간장 양념 구이
+      time: 반나절 재우기
+      text: 간장·배·마늘 양념에<br>반나절 재운 뒤 팬에 구워요
+    - name: 소금 구이
+      time: 10분
+      text: 물기를 닦고 소금만 뿌려<br>센 불에 앞뒤로 구워요
+    - name: 에어프라이어
+      time: 20분
+      text: 양념한 갈비를 펼쳐 넣고<br>중간에 한 번 뒤집어 주세요
+  tip: 굽기 전, 찬물에 30분 담가<br>핏물과 뼛가루를 빼 주세요
+
+qa:
+  - q: 핏물은 꼭 빼야 하나요?
+    a: 찬물에 30분쯤 담가 두고<br>물을 두세 번 갈아 주세요.<br>뼛가루도 함께 씻겨 나가요.
+cta_title: 이번 주말 저녁은<br>갈비 굽는 냄새로
+
+storage:
+  shelf_life: ""
+notice:
+  maker: ""
+  grade: 초이스
+  trace: 포장 라벨에 표기
+  set: ""

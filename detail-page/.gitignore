@@ -1,0 +1,4 @@
+products/*/dist/
+products/*/export/
+products/*/gen/
+common/gen/

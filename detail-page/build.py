@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""김고기 상세페이지 만들기.
+
+사용법:  python3 detail-page/build.py <제품폴더이름>
+  예)   python3 detail-page/build.py la-kkotgalbi
+결과:   detail-page/products/<제품>/dist/index.html (+ img/, fonts/)
+
+제품마다 바뀌는 건 products/<제품>/product.yaml 과 img/ 사진뿐.
+섹션 순서·디자인·사진 자리는 이 파일이 고정합니다.
+빈 칸은 빨간 점선 "입력 필요", 없는 사진은 회색 "사진 자리"로 보입니다.
+"""
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+from PIL import Image
+
+import gifs
+
+HERE = Path(__file__).resolve().parent
+COMMON = HERE / "common"
+EXTS = (".gif", ".jpg", ".jpeg", ".png", ".webp")
+
+# ─── 사진·GIF 자리 (파일 이름 = 자리 이름) ─────────────────────────────
+# name: (섹션, 무엇을 찍은 사진, 비율, 공용/제품, 선택 여부)
+SLOTS = {
+    "main":     ("01 메인", "생고기 대표 컷 (덩어리 또는 슬라이스, 크게)", "4/5", "제품", False),
+    "review1":  ("04 후기", "후기 캡처 1 (없으면 product.yaml reviews 원문)", None, "제품", True),
+    "review2":  ("04 후기", "후기 캡처 2", None, "제품", True),
+    "local":    ("05 청주 로컬", "작업장 건물 외관", "16/9", "공용", True),
+    "family":   ("06 아빠·아들", "아빠·아들 일러스트", None, "공용", False),
+    "origin":   ("08 원료 스토리", "원료 사진 (들어온 원육 덩어리·상자·등급 표시)", "4/3", "제품", False),
+    "proof":    ("09 차별점", "차별점 숫자가 눈에 보이는 컷 (자 대고 두께, 손질 전후 등) — 위에 말풍선", "1/1", "제품", False),
+    "cook1":    ("10 건강", "조리 완성 사진 1", "1/1", "제품", False),
+    "numgif":   ("10 수치 GIF", "product.yaml health.gif_top·gif_big을 채우면 자동 생성", None, "자동", False),
+    "raw4":     ("11 추천 대상", "생고기 다른 각도", "16/9", "제품", True),
+    "factory1": ("12 공장 직영", "손질하는 장면 (세로 사진)", "3/4", "공용", False),
+    "factory2": ("12 공장 직영", "포장·출고 장면 (세로 사진)", "3/4", "공용", False),
+    "label":    ("12 라벨 증거", "이 제품 라벨 클로즈업 — 작업일자 보이게", "4/3", "제품", False),
+    "raw3":     ("13 타사 비교", "받았을 때 모습 그대로 (포장 뜯어 접시 위)", "4/3", "제품", False),
+    "cookgif":  ("14 조리 GIF", "굽거나 끓이는 장면 GIF (원본 그대로 사용, 4MB 넘으면 줄임)", None, "제품", False),
+    "haccpgif": ("15 HACCP GIF", "작업장 GIF", None, "공용", False),
+    "cert":     ("15 인증서", "HACCP 인증서 (성함·생년월일 가림)", None, "공용", False),
+    "pack1":    ("16 포장", "포장 사진 1 (정사각으로 잘림)", "1/1", "공용 가능", False),
+    "pack2":    ("16 포장", "포장 사진 2 (정사각으로 잘림)", "1/1", "공용 가능", False),
+    "cook2":    ("17 마지막 CTA", "조리 완성 사진 2 (식탁 위, 먹고 싶게)", "4/3", "제품", False),
+    "same_day": ("03·17 당일출고 GIF", "common.yaml same_day_gif 문구로 자동 생성", None, "자동", False),
+}
+
+
+def merge(a, b):
+    out = dict(a)
+    for k, v in (b or {}).items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+class Page:
+    def __init__(self, slug):
+        self.slug = slug
+        self.dir = HERE / "products" / slug
+        self.dist = self.dir / "dist"
+        self.c = yaml.safe_load((COMMON / "common.yaml").read_text())
+        self.p = yaml.safe_load((self.dir / "product.yaml").read_text()) or {}
+        self.d = merge(self.c, self.p)  # 제품 값이 공통 값을 덮어씀
+        self.missing, self.optional, self.notes = [], [], []
+
+    # ─── 값·자리 ────────────────────────────────────────────────
+    def g(self, path, default=""):
+        cur = self.d
+        for k in path.split("."):
+            if not isinstance(cur, dict) or k not in cur:
+                return default
+            cur = cur[k]
+        return default if cur is None else cur
+
+    def need(self, sec, label):
+        self.missing.append((sec, label))
+        return f'<span class="need">입력 필요 · {label}</span>'
+
+    def v(self, path, sec, label):
+        val = self.g(path)
+        return str(val) if str(val).strip() else self.need(sec, label)
+
+    def find(self, name):
+        for d in (self.dir / "img", self.dir / "gen", COMMON / "img", COMMON / "gen"):
+            for ext in EXTS:
+                f = d / f"{name}{ext}"
+                if f.exists():
+                    return f
+        return None
+
+    def asset(self, src, name):
+        dst = self.dist / "img" / f"{name}{src.suffix.lower()}"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.suffix.lower() == ".gif":
+            shutil.copyfile(src, dst)  # GIF는 재저장 금지 (애니메이션 보존)
+            if src.stat().st_size > 4 * 1024 * 1024:
+                self.notes.append(f"{src.name}가 4MB를 넘습니다 — 프레임 절반·duration 2배·96색 공용 팔레트로 줄이세요")
+        else:
+            im = Image.open(src)
+            if im.width > 1720:
+                im = im.convert("RGB")
+                im.resize((1720, round(im.height * 1720 / im.width)), Image.LANCZOS).save(
+                    dst.with_suffix(".jpg"), quality=90)
+                dst = dst.with_suffix(".jpg")
+            else:
+                shutil.copyfile(src, dst)
+        return f"img/{dst.name}"
+
+    def ph(self, name, label_attr=None):
+        sec, what, ratio, scope, opt = SLOTS[name]
+        (self.optional if opt else self.missing).append((sec, f"사진 {name}"))
+        ar = f' style="aspect-ratio:{ratio}"' if ratio else ' style="aspect-ratio:16/9"'
+        la = f' data-label="{label_attr}"' if label_attr else ""
+        tag = "선택 · " if opt else ""
+        return (f'<div class="ph{" opt" if opt else ""}"{ar}{la}><b>{tag}사진 자리</b>'
+                f'<span>{what}</span><code>img/{name}.{"gif" if name.endswith("gif") or name == "same_day" else "jpg"}</code><i>{sec} · {scope}</i></div>')
+
+    def img(self, name, cls="", ratio=None, alt=""):
+        f = self.find(name)
+        if not f:
+            return self.ph(name)
+        ratio = ratio or SLOTS[name][2]
+        st = f' style="aspect-ratio:{ratio}"' if ratio else ""
+        return f'<img class="ph-ok {cls}" src="{self.asset(f, name)}" alt="{alt}"{st}>'
+
+    def child_img(self, name, label):
+        """.page 직계 <img> — 내보낼 때 원본 파일을 그대로 복사함."""
+        f = self.find(name)
+        if not f:
+            return self.ph(name, label)
+        return f'<img class="full" data-label="{label}" src="{self.asset(f, name)}" alt="">'
+
+    # ─── 반복 표현 형식 4가지 (grid / bubble / table / timeline) ─────
+    def items(self, fmt, items, cols=3):
+        if fmt == "grid":
+            cells = "".join(
+                f'<div class="gc">{f"<p class=gbig>{i.get("big")}</p>" if i.get("big") else ""}'
+                f'<p class="sub">{i.get("title","")}</p><p>{i.get("text","")}</p></div>' for i in items)
+            return f'<div class="grid c{cols}">{cells}</div>'
+        if fmt == "bubble":
+            out = []
+            for n, i in enumerate(items):
+                big = f'<em class="bbig">{i["big"]}</em> ' if i.get("big") else ""
+                out.append(f'<div class="chat {"r" if n % 2 else "l"}"><p class="who">{big}{i.get("title","")}</p>'
+                           f'<div class="bub"><p>{i.get("text","")}</p></div></div>')
+            return f'<div class="chats">{"".join(out)}</div>'
+        if fmt == "table":
+            rows = "".join(
+                f'<tr><th>{f"<em>{i.get("big")}</em><br>" if i.get("big") else ""}{i.get("title","")}</th>'
+                f'<td>{i.get("text","")}</td></tr>' for i in items)
+            return f'<table class="vt">{rows}</table>'
+        if fmt == "timeline":
+            rows = "".join(
+                f'<li><span class="dot"></span>{f"<p class=gbig>{i.get("big")}</p>" if i.get("big") else ""}'
+                f'<p class="sub">{i.get("title","")}</p><p>{i.get("text","")}</p></li>' for i in items)
+            return f'<ol class="tl">{rows}</ol>'
+        raise SystemExit(f"format '{fmt}'는 없습니다 — grid / bubble / table / timeline 중 하나")
+
+    # ─── 섹션 ───────────────────────────────────────────────────
+    def s01_main(self):
+        return (f'<section class="s-main" data-label="메인" data-sec="1"><div class="hero">'
+                f'{self.img("main", "hero-img")}<div class="fade"></div>'
+                f'<p class="hero-copy">{self.v("main_copy", "01", "메인 사진 위 한 줄")}</p></div></section>')
+
+    def s02_name(self):
+        t = self.g("trust")
+        rank = (f"네이버 ‘{t.get('keyword')}’ 검색 <em>{t.get('keyword_rank')}위</em>"
+                if t.get("keyword") and str(t.get("keyword_rank", "")).strip()
+                else self.need("02", "네이버 검색 키워드·순위"))
+        rating = str(t.get("rating", "")).strip()
+        disc = str(t.get("discount", "")).strip()
+        cells = [
+            (f"★ {rating}" if rating else self.need("02", "평점"), "최근 6개월<br>실제 평점"),
+            (f"{disc}%" if disc else self.need("02", "할인율"), "공장직영<br>할인"),
+            (self.v("hook.number", "02", "차별점 숫자"), self.g("hook.label") or self.need("02", "차별점 이름")),
+            (self.g("ship.cutoff_short"), "평일 이 시간 전<br>당일출고"),
+        ]
+        band = "".join(f'<div class="bc"><p class="bv">{a}</p><p class="bl">{b}</p></div>' for a, b in cells)
+        return (f'<section class="sec s-name" data-label="상품명" data-sec="2">'
+                f'<p class="sub">{self.g("brand")}</p>'
+                f'<h1 class="t1">{self.v("name", "02", "상품명")}</h1>'
+                f'<p class="name-sub">{self.v("name_sub", "02", "상품명 아래 한 줄")}</p>'
+                f'<p class="meta">{self.g("weight") or self.need("02", "중량")} · {self.g("origin") or self.need("02", "원산지")} · {self.g("part") or self.need("02", "부위")}</p>'
+                f'<p class="rank">{rank}</p><div class="band">{band}</div></section>')
+
+    def s02_summary(self):
+        worry = (f'<span class="q">“{self.g("worry.text")}”</span><br>{self.g("worry.answer")}'
+                 if self.g("worry.text") and self.g("worry.answer") else self.need("요약", "망설임과 답"))
+        num = (f'<em>{self.g("hook.number")}</em> {self.g("hook.label")}'
+               if self.g("hook.number") else self.need("요약", "차별점 숫자"))
+        rows = [("이런 고기예요", self.v("summary.what", "요약", "이런 고기예요")),
+                ("이런 걱정은", worry), ("이게 달라요", num),
+                ("받으면 이렇게", self.v("summary.imagine", "요약", "받으면 이렇게"))]
+        body = "".join(f'<div class="sr"><p class="sl">{a}</p><p class="st">{b}</p></div>' for a, b in rows)
+        return (f'<section class="sec s-sum" data-label="핵심요약" data-sec="2">'
+                f'<div class="dark"><p class="sub">바쁘시면 이것만 보세요</p>{body}</div></section>')
+
+    def s03_sameday(self):
+        return self.child_img("same_day", "당일출고")
+
+    def s04_reviews(self):
+        t = self.g("trust")
+        rating, cnt = str(t.get("rating", "")).strip(), str(t.get("review_count", "")).strip()
+        cards = []
+        for n in (1, 2):
+            f = self.find(f"review{n}")
+            if f:
+                cards.append(f'<div class="rv shot">{self.img(f"review{n}")}</div>')
+        if len(cards) < 2:
+            for r in (self.g("reviews") or [])[: 2 - len(cards)]:
+                stars = "★" * int(r.get("stars", 5))
+                cards.append(f'<div class="rv"><p class="stars">{stars}</p><p>{r.get("text","")}</p>'
+                             f'<p class="who">{r.get("who","")} · {r.get("date","")}</p></div>')
+        while len(cards) < 2:
+            cards.append(f'<div class="rv">{self.need("04", f"실제 후기 {len(cards)+1} (캡처 review{len(cards)+1}.jpg 또는 원문)")}</div>')
+        head = (f'<h2>최근 6개월 평점<br><em>{rating}</em></h2><p class="stars big">★★★★★</p>'
+                if rating else f'<h2>최근 6개월 평점</h2>{self.need("04", "평점")}')
+        foot = f"<p class=meta>리뷰 {cnt}개 기준</p>" if cnt else ""
+        return (f'<section class="sec s-rev" data-label="실구매후기" data-sec="4">'
+                f'<p class="sub">실제로 사 드신 분들</p>{head}{foot}<div class="rvs">{"".join(cards)}</div></section>')
+
+    def s05_local(self):
+        l = self.g("local")
+        local_img = self.img("local", "wide") if self.find("local") else self.ph("local")
+        return (f'<section class="sec s-local" data-label="청주로컬" data-sec="5"><p class="sub">{l["sub"]}</p>'
+                f'<h2>{l["title"]}</h2>{local_img}<p class="mt">{l["text"]}</p>'
+                f'<div class="why"><h3>{l["why_title"]}</h3><p>{l["why_text"]}</p></div></section>')
+
+    def s06_family(self):
+        cap = self.g("family_caption")
+        return (f'<section class="s-family" data-label="아빠아들" data-sec="6">{self.img("family", "wide")}'
+                f'{f"<p class=fam-cap>{cap}</p>" if cap else ""}</section>')
+
+    def s07_trust(self):
+        t = self.g("trust3")
+        cells = "".join(f'<div class="gc"><p class="gbig">{i["big"]}</p><p>{i["text"]}</p></div>' for i in t["items"])
+        return (f'<section class="sec s-trust" data-label="믿을수있는제품" data-sec="7">'
+                f'<h2>{t["title"]}</h2><div class="grid c3 mt">{cells}</div></section>')
+
+    def s08_origin(self):
+        return (f'<section class="sec s-origin" data-label="원료이야기" data-sec="8"><p class="sub">원료 이야기</p>'
+                f'<h2>{self.v("origin_story.title", "08", "원료 스토리 제목")}</h2>{self.img("origin", "wide mt")}'
+                f'<p class="mt">{self.v("origin_story.text", "08", "원료 스토리 설명")}</p></section>')
+
+    def s09_hook(self):
+        pts = self.g("points.items") or []
+        pts_html = (self.items(self.g("points.format", "grid"), pts) if pts
+                    else self.need("09", "차별점 3칸 (points.items)"))
+        bubs = "".join(f'<p class="bb b{n}">{b}</p>' for n, b in enumerate((self.g("hook.bubbles") or [])[:3]))
+        if not self.g("hook.bubbles"):
+            bubs = f'<p class="bb b0">{self.need("09", "말풍선 문구 2~3개")}</p>'
+        return (f'<section class="sec s-hook" data-label="차별점" data-sec="9">'
+                f'<p class="sub">{self.g("name")}만의 차이</p>'
+                f'<p class="hero-num">{self.v("hook.number", "09", "차별점 숫자")}</p>'
+                f'<p class="num-label">{self.g("hook.label") or self.need("09", "차별점 이름")}</p>'
+                f'<h2 class="mt">{self.v("hook.title", "09", "차별점 제목")}</h2>'
+                f'<p class="mt">{self.v("hook.text", "09", "차별점 설명")}</p>'
+                f'<div class="mt-l">{pts_html}</div>'
+                f'<div class="proof mt-l">{self.img("proof", "sq")}{bubs}</div>'
+                f'<p class="cap">{self.v("hook.proof", "09", "증거 사진 설명")}</p></section>')
+
+    def s10_health(self):
+        h = self.g("health")
+        sec = (f'<section class="sec s-health" data-label="건강" data-sec="10">{self.img("cook1", "sq")}'
+               f'<h2 class="mt-l">{self.v("health.title", "10", "건강 제목")}</h2>'
+               f'<p class="mt">{self.v("health.text", "10", "건강 설명")}</p>'
+               f'{f"<p class=note>{h.get("note")}</p>" if h.get("note") else ""}</section>')
+        if h.get("gif_big"):
+            gifs.blink_gif(self.dir / "gen" / "numgif.gif", h.get("gif_top", ""), h["gif_big"])
+        else:
+            self.missing.append(("10", "수치 GIF 문구 (health.gif_top·gif_big)"))
+        return sec + self.child_img("numgif", "수치GIF")
+
+    def s11_targets(self):
+        t = self.g("targets")
+        its = [{"title": i.get("who", ""), "text": i.get("text", "")} for i in (t.get("items") or [])]
+        body = self.items(t.get("format", "bubble"), its, cols=2) if its else self.need("11", "추천 대상 2종")
+        raw4 = self.img("raw4", "wide") if self.find("raw4") else self.ph("raw4")
+        return (f'<section class="sec s-target" data-label="추천대상" data-sec="11">'
+                f'<h2>{t.get("title")}</h2><div class="mt-l">{raw4}</div><div class="mt-l">{body}</div></section>')
+
+    def s12_factory(self):
+        f = self.g("factory")
+        cols = "".join(f'<div class="fc">{self.img(c["slot"], "tall")}<p class="sub">{c["title"]}</p><p>{c["text"]}</p></div>'
+                       for c in f["cols"])
+        disc = str(self.g("trust.discount")).strip()
+        dbox = (f'<div class="disc"><p class="dv">공장직영 <em>{disc}%</em> 할인</p><p>{f["discount_text"]}</p></div>'
+                if disc else f'<div class="disc">{self.need("12", "공장직영 할인율")}</div>')
+        return (f'<section class="sec s-factory" data-label="공장직영" data-sec="12"><p class="sub">공장 직영</p>'
+                f'<h2>{f["title"]}</h2><p class="mt">{f["text"]}</p><div class="fcols mt-l">{cols}</div>'
+                f'<div class="lbl mt-l"><h3>{f["label_title"]}</h3>{self.img("label", "wide mt")}'
+                f'<p class="mt">{f["label_text"]}</p></div>{dbox}</section>')
+
+    def s13_compare(self):
+        rows = []
+        if self.g("worry.text"):
+            rows.append({"common": self.g("worry.text"), "ours": self.g("worry.answer")})
+        else:
+            self.need("13", "망설임 (worry)")
+        rows += self.g("compare.rows") or []
+        trs = "".join(f'<tr><td class="cm">{r["common"]}</td><td class="ou">{r["ours"]}</td></tr>' for r in rows)
+        return (f'<section class="sec s-compare" data-label="비교" data-sec="13">'
+                f'<h2>{self.v("compare.title", "13", "비교 제목")}</h2>'
+                f'<table class="cmp mt-l"><thead><tr><th>흔한 경험</th><th class="ou">{self.g("brand")}</th></tr></thead>'
+                f'<tbody>{trs}</tbody></table><div class="mt-l">{self.img("raw3", "wide")}</div>'
+                f'<p class="cap">받으시면 이 모습 그대로 와요</p></section>')
+
+    def s14_cook(self):
+        c = self.g("cook")
+        rs = c.get("recipes") or []
+        cards = "".join(f'<div class="rc"><p class="rn">{r["name"]}</p><p class="sub">{r.get("time","")}</p>'
+                        f'<p>{r["text"]}</p></div>' for r in rs) or self.need("14", "조리법 3가지")
+        tip = f'<div class="tip"><p class="sub">한 가지 팁</p><p>{c["tip"]}</p></div>' if c.get("tip") else ""
+        return (self.child_img("cookgif", "조리GIF") +
+                f'<section class="sec s-cook" data-label="이렇게드세요" data-sec="14"><h2>{c.get("title")}</h2>'
+                f'<div class="rcs mt-l">{cards}</div>{tip}</section>')
+
+    def s15_haccp(self):
+        h, hc = self.g("haccp"), self.g("haccp_copy")
+        return (self.child_img("haccpgif", "HACCP작업장") +
+                f'<section class="sec s-haccp" data-label="HACCP인증" data-sec="15"><p class="sub">HACCP</p>'
+                f'<h2>{hc["title"]}</h2><p class="mt">{hc["text"]}</p><div class="mt-l">{self.img("cert", "cert")}</div>'
+                f'<p class="cap">{h["name"]} {h["cert_no"]}<br>{h["period"]} · {h["ccp"]}</p></section>')
+
+    def s16_pack(self):
+        pc = self.g("pack_copy")
+        chips = "".join(f"<span>{x}</span>" for x in self.g("pack_items"))
+        return (f'<section class="sec s-pack" data-label="포장" data-sec="16"><h2>{pc["title"]}</h2>'
+                f'<div class="pair mt-l">{self.img("pack1", "sq")}{self.img("pack2", "sq")}</div>'
+                f'<p class="chips mt-l">{chips}</p><p class="mt">{pc["text"]}</p></section>')
+
+    def thaw(self):
+        return self.g("thaw_days")[self.g("kind", "pork")]
+
+    def s17_end(self):
+        s = self.g("ship")
+        ship_rows = [
+            ("출발", f"{s['cutoff']} 전 주문은<br><strong>오늘 바로 출발</strong>해요"),
+            ("쉬는 날", f"{s['no_day']}에는 출고하지 않아요.<br>다음 평일에 출발해요"),
+            ("택배", f"{s['courier']} · 배송비 {s['fee']}<br><strong>{s['free_over']} 이상 무료</strong>"),
+            ("배송 불가", f"{s['no_area']}은<br>배송이 어려워요"),
+        ]
+        ship = "".join(f'<div class="kv"><p class="sub">{a}</p><p>{b}</p></div>' for a, b in ship_rows)
+        qa = (self.g("qa_common") or []) + (self.g("qa") or [])
+        qas = "".join(f'<div class="qa"><p class="qq">Q. {x["q"]}</p><p>{x["a"].replace("{thaw}", str(self.thaw()))}</p></div>'
+                      for x in qa)
+        rd = self.g("return_days")
+        return (
+            f'<section class="sec s-ship" data-label="배송안내" data-sec="17"><h2>배송 안내</h2>'
+            f'<div class="kvs mt-l">{ship}</div></section>'
+            f'<section class="sec s-qa" data-label="자주묻는질문" data-sec="17"><h2>자주 묻는 질문</h2>'
+            f'<div class="mt-l">{qas}</div></section>'
+            f'<section class="sec s-return" data-label="교환반품" data-sec="17"><h2>교환·반품</h2>'
+            f'<p class="mt">받으신 날부터 <strong>{rd}일 안에</strong><br>네이버 톡톡으로 사진과 함께 알려 주세요.<br>'
+            f'상품에 문제가 있으면<br>교환·반품해 드려요.</p>'
+            f'<p class="meta mt">상담 {self.g("phone")} · 네이버 톡톡이 가장 빨라요</p></section>'
+            f'<section class="sec s-cta" data-label="마지막CTA" data-sec="17"><div class="hero">'
+            f'{self.img("cook2", "hero-img")}<div class="fade"></div></div>'
+            f'<h2 class="cta-t">{self.v("cta_title", "17", "마지막 CTA 제목")}</h2>'
+            f'<p class="mt">{self.g("cta_sub")}</p></section>'
+            + self.child_img("same_day", "당일출고")
+        )
+
+    def s18_notice(self):
+        n, origin = self.g("notice"), self.g("origin")
+        imp = "해당 없음" if "국내" in str(origin) else ("축산물위생관리법에 따른 수입신고 필" if origin else self.need("18", "원산지"))
+        rows = [
+            ("품목 또는 명칭", self.v("name", "18", "상품명")),
+            ("포장단위별 내용물의 용량(중량), 수량", self.v("weight", "18", "중량")),
+            ("생산자, 수입자", n.get("maker") or self.need("18", "생산자·수입자")),
+            ("원산지", origin or self.need("18", "원산지")),
+            ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>소비기한: {self.v('storage.shelf_life', '18', '소비기한')}"),
+            ("관련법상 표시사항", f"축산물 등급: {n.get('grade') or self.need('18', '등급')}<br>이력관리번호: {n.get('trace')}"),
+            ("수입 축산물", imp),
+            ("상품구성", n.get("set") or f"{self.g('name')} {self.g('weight')}"),
+            ("보관방법 또는 취급방법", f"냉동 {self.g('freeze')} 보관<br>해동 후 {self.thaw()}일 이내 섭취"),
+            ("소비자상담 관련 전화번호", f"{self.g('phone')} (네이버 톡톡 우선)"),
+        ]
+        trs = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
+        sl = self.g("seller")
+        h = self.g("haccp")
+        return (f'<section class="sec s-notice" data-label="상품정보제공고시" data-sec="18"><h3>상품정보제공고시</h3>'
+                f'<table class="ntc mt">{trs}</table></section>'
+                f'<section class="sec s-seller" data-label="판매자정보" data-sec="18"><h3>판매자 정보</h3>'
+                f'<table class="ntc mt"><tr><th>상호</th><td>{sl["name"]}</td></tr>'
+                f'<tr><th>주소</th><td>{sl["addr"]}</td></tr>'
+                f'<tr><th>상담</th><td>{self.g("phone")} · 네이버 톡톡 우선</td></tr>'
+                f'<tr><th>HACCP</th><td>{h["name"]} {h["cert_no"]}<br>{h["period"]}</td></tr></table></section>')
+
+    # ─── 조립 ───────────────────────────────────────────────────
+    def build(self):
+        if self.dist.exists():
+            shutil.rmtree(self.dist)
+        (self.dist / "fonts").mkdir(parents=True)
+        for f in (COMMON / "fonts").glob("*.woff2"):
+            shutil.copyfile(f, self.dist / "fonts" / f.name)
+        sd = self.g("same_day_gif")
+        gifs.blink_gif(COMMON / "gen" / "same_day.gif", sd["top"], sd["big"])
+
+        pf, tf = self.g("points.format", "grid"), self.g("targets.format", "bubble")
+        if pf == tf:
+            self.notes.append(f"차별점(points)과 추천대상(targets)이 같은 형식({pf})입니다 — 다르게 골라 주세요")
+        others = []
+        for y in (HERE / "products").glob("*/product.yaml"):
+            if y.parent.name in (self.slug, "_template"):
+                continue
+            o = yaml.safe_load(y.read_text()) or {}
+            others.append(f"{y.parent.name}: 차별점 {o.get('points', {}).get('format')}, 추천 {o.get('targets', {}).get('format')}")
+        if others:
+            self.notes.append("다른 제품 형식 → " + " / ".join(others))
+
+        body = "".join([
+            self.s01_main(), self.s02_name(), self.s02_summary(), self.s03_sameday(), self.s04_reviews(),
+            self.s05_local(), self.s06_family(), self.s07_trust(), self.s08_origin(), self.s09_hook(),
+            self.s10_health(), self.s11_targets(), self.s12_factory(), self.s13_compare(), self.s14_cook(),
+            self.s15_haccp(), self.s16_pack(), self.s17_end(), self.s18_notice(),
+        ])
+        css = (HERE / "style.css").read_text()
+        title = f'{self.g("brand")} {self.g("name") or self.slug} 상세페이지'
+        seen, miss = set(), []
+        for m in self.missing:
+            if m not in seen:
+                seen.add(m)
+                miss.append(m)
+        rep = "".join(f"<li><b>{s}</b> {l}</li>" for s, l in miss)
+        opt = "".join(f"<li><b>{s}</b> {l}</li>" for s, l in dict.fromkeys(self.optional))
+        notes = "".join(f"<li>{n}</li>" for n in self.notes)
+        bar = (f'<aside class="pv"><p><strong>미리보기</strong> · 가로 860px · '
+               f'빨간 점선 = 입력 필요 {len(miss)}곳 · 회색 상자 = 사진·GIF 자리</p>'
+               f'<details><summary>채워야 할 것 보기</summary><ul>{rep}</ul>'
+               f'{f"<p>선택 사진</p><ul>{opt}</ul>" if opt else ""}'
+               f'{f"<p>알림</p><ul>{notes}</ul>" if notes else ""}</details></aside>')
+        html = f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="claude:search" content="네이버 스마트스토어용 육류 상세페이지 미리보기. 가로 860px 흰 바탕에 빨강 강조, 18개 섹션이 고정된 틀로 이어지고 사진·GIF 자리와 입력이 필요한 칸이 표시된다. 섹션별 이미지로 내보내기 전에 확인하는 화면.">
+<style>{css}</style></head>
+<body>{bar}<main class="page">{body}</main>
+<script>{{const fit=()=>{{const w=innerWidth;document.documentElement.style.zoom=w<860?w/860:1}};fit();addEventListener('resize',fit)}}</script>
+</body></html>"""
+        (self.dist / "index.html").write_text(html)
+        return miss
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    pg = Page(sys.argv[1])
+    miss = pg.build()
+    print(f"완성: {pg.dist / 'index.html'}")
+    print(f"입력 필요 {len(miss)}곳")
+    for s, l in miss:
+        print(f"  [{s}] {l}")
+    for n in pg.notes:
+        print(f"  알림: {n}")
+
+
+if __name__ == "__main__":
+    main()

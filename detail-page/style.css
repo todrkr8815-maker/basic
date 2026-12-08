@@ -1,0 +1,165 @@
+/*
+VOICE  상냥하고 솔직한 동네 정육점 사장님 말투, 짧고 크게
+IDEA   스마트스토어 세로 상세페이지 — 고기 사진이 주인공, 글은 그 옆의 설명서
+PICTURE 생고기·조리 사진을 860px 가득, 글이 겹치면 흰 페이드
+COLOUR 흰 바탕, 검정 #111, 강조 빨강 #D81B20, 핵심 블록만 검정 배경 (누런색 금지)
+TYPE   Pretendard — 제목 86 / h2 69 / h3 51 / 소제목 25 / 본문 24
+LAYOUT .page(860px) 직계 자식 = 섹션 1개 = 내보낼 이미지 1장, 모든 글 가운데 정렬
+*/
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;src:url(fonts/Pretendard-ExtraBold.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:900;src:url(fonts/Pretendard-Black.subset.woff2) format("woff2")}
+
+:root{color-scheme:light;--ink:#111;--red:#D81B20;--line:#e3e3e3;--soft:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+
+.page{width:860px;margin:0 auto;background:#fff;text-align:center}
+.page>*{display:block;width:860px}
+.sec{padding:110px 50px}
+img{display:block;width:100%;object-fit:cover}
+
+/* 글자 크기 — 본문 24는 고정, 강조만 키움 */
+.t1{font-size:86px;line-height:1.15;font-weight:900;letter-spacing:-.03em}
+h2{font-size:69px;line-height:1.22;font-weight:800;letter-spacing:-.035em}
+h3{font-size:51px;line-height:1.28;font-weight:800;letter-spacing:-.03em}
+.sub{font-size:25px;line-height:1.5;font-weight:700;color:var(--red);margin-bottom:14px}
+p{font-size:24px;line-height:1.7}
+em{font-style:normal;color:var(--red)}
+strong{font-weight:800}
+.mt{margin-top:28px}.mt-l{margin-top:56px}
+.meta{font-size:22px;color:var(--soft);margin-top:14px}
+.cap{font-size:22px;color:var(--soft);margin-top:18px}
+.note{font-size:20px;color:var(--soft);margin-top:24px}
+
+/* 01 메인 · 17 CTA — 사진 크게, 글이 겹치는 곳은 흰 페이드 */
+.hero{position:relative}
+.hero-img{width:860px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(rgba(255,255,255,0),#fff 82%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:56px;font-size:51px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+
+/* 02 상품명 + 후킹 띠 */
+.s-name{padding-top:70px}
+.name-sub{font-size:30px;font-weight:600;margin-top:22px;line-height:1.5}
+.rank{font-size:25px;font-weight:700;margin-top:30px}
+.band{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.bc{padding:30px 6px}.bc+.bc{border-left:1px solid var(--line)}
+.bv{font-size:40px;line-height:1.2;font-weight:900;color:var(--red)}
+.bl{font-size:22px;line-height:1.45;margin-top:10px;font-weight:600}
+
+/* 핵심 요약 — 검정 블록 */
+.s-sum{padding-top:0}
+.dark{background:#111;color:#fff;padding:64px 44px}
+.dark .sub{color:#ff5a5e}
+.sr{padding:30px 0}.sr+.sr{border-top:1px solid #333}
+.sl{font-size:25px;font-weight:700;color:#ff5a5e}
+.st{font-size:32px;line-height:1.5;font-weight:700;margin-top:8px}
+.st .q{color:#aaa;font-weight:600}
+.dark em{color:#ff5a5e}
+
+/* 04 후기 */
+.stars{color:var(--red);font-size:26px;letter-spacing:.1em}
+.stars.big{font-size:44px;margin-top:10px}
+.rvs{display:grid;gap:24px;margin-top:50px}
+.rv{border:2px solid var(--ink);padding:40px 36px}
+.rv .who{font-size:20px;color:var(--soft);margin-top:12px}
+.rv.shot{padding:0;border-color:var(--line)}
+.rv.shot img{object-fit:contain}
+
+/* 05 청주 · 06 일러스트 · 07 숫자 3칸 */
+.wide{width:760px;margin-left:auto;margin-right:auto}
+.s-local .wide{margin-top:44px}
+.why{margin-top:70px;padding-top:60px;border-top:3px solid var(--ink)}
+.why p{margin-top:24px}
+.s-family img{width:860px;object-fit:contain}
+.fam-cap{font-size:30px;font-weight:700;padding:20px 50px 70px}
+.grid{display:grid;gap:18px}
+.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}
+.gc{border-top:3px solid var(--ink);padding:30px 6px 0}
+.gbig{font-size:54px;line-height:1.15;font-weight:900;color:var(--red);letter-spacing:-.03em;margin-bottom:12px}
+
+/* 09 차별점 */
+.hero-num{font-size:170px;line-height:1;font-weight:900;color:var(--red);letter-spacing:-.05em;margin-top:20px}
+.num-label{font-size:36px;font-weight:800;margin-top:12px}
+.proof{position:relative;width:760px;margin-left:auto;margin-right:auto}
+.sq{aspect-ratio:1/1}
+.bb{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:18px 28px;
+  font-size:26px;line-height:1.4;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bb::after{content:"";position:absolute;bottom:-16px;left:44px;border:14px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.bb.b0{top:6%;left:4%}.bb.b1{top:40%;right:4%}.bb.b2{bottom:8%;left:8%}
+.bb.b1::after{left:auto;right:44px}
+
+/* 형식 4가지: 말풍선 / 비교표 / 세로 타임라인 (그리드는 위) */
+.chats{display:flex;flex-direction:column;gap:30px}
+.chat{max-width:600px}.chat.l{align-self:flex-start}.chat.r{align-self:flex-end}
+.chat .who{font-size:25px;font-weight:700;margin-bottom:10px}
+.bbig{font-weight:900}
+.bub{position:relative;border:3px solid var(--ink);border-radius:34px;padding:28px 34px;background:#fff}
+.chat.l .bub{border-top-left-radius:4px}.chat.r .bub{border-top-right-radius:4px;background:#111;color:#fff}
+.vt{width:100%;border-collapse:collapse;border-top:3px solid var(--ink)}
+.vt th,.vt td{padding:28px 12px;border-bottom:1px solid var(--line);font-size:24px;line-height:1.55;text-align:center;vertical-align:middle}
+.vt th{width:34%;font-size:25px;font-weight:800}.vt th em{font-size:40px;font-weight:900}
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:3px solid var(--red)}
+.tl li{position:relative;background:#fff;margin:0 auto 34px;max-width:560px;padding:16px 10px;border:2px solid var(--ink)}
+.tl .dot{display:block;width:22px;height:22px;border-radius:50%;background:var(--red);margin:0 auto 12px}
+
+/* 12 공장 직영 */
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tall{aspect-ratio:3/4}
+.fc .sub{margin-top:22px;margin-bottom:6px}
+.lbl{padding-top:60px;border-top:3px solid var(--ink)}
+.disc{margin-top:60px;border:3px solid var(--red);padding:40px 30px}
+.dv{font-size:51px;line-height:1.25;font-weight:900;margin-bottom:12px}
+
+/* 13 비교 */
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th{font-size:25px;font-weight:800;padding:20px 8px;border-bottom:3px solid var(--ink);color:var(--soft)}
+.cmp th.ou{color:#fff;background:var(--red)}
+.cmp td{font-size:24px;line-height:1.55;padding:30px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp td.cm{color:#888;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.cmp td.ou{font-weight:800}
+
+/* 14 조리법 */
+.rcs{display:grid;gap:22px}
+.rc{border:2px solid var(--ink);padding:40px 30px}
+.rn{font-size:40px;font-weight:900;letter-spacing:-.03em;margin-bottom:6px}
+.tip{margin-top:40px;padding:36px 30px;border-top:3px solid var(--red);border-bottom:3px solid var(--red)}
+
+/* 15 HACCP · 16 포장 */
+.cert{width:600px;margin:0 auto;object-fit:contain;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chips span{display:inline-block;font-size:25px;font-weight:700;border:2px solid var(--ink);border-radius:40px;padding:10px 26px;margin:6px}
+
+/* 17 배송 · Q&A · 반품 · CTA */
+.kvs{border-top:3px solid var(--ink)}
+.kv{padding:30px 0;border-bottom:1px solid var(--line)}.kv .sub{margin-bottom:6px}
+.qa{padding:34px 0;border-bottom:1px solid var(--line)}.qa:first-child{border-top:3px solid var(--ink)}
+.qq{font-size:30px;font-weight:800;margin-bottom:10px}
+.s-cta{padding-top:0}.s-cta .hero{margin:0 -50px}
+.cta-t{margin-top:-30px;position:relative}
+
+/* 18 고시 — 이 표만 왼쪽 정렬 */
+.ntc{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);text-align:left}
+.ntc th,.ntc td{font-size:20px;line-height:1.6;padding:16px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ntc th{width:36%;font-weight:700}
+.s-notice,.s-seller{padding-top:70px;padding-bottom:70px}
+.s-seller{padding-top:0}
+
+/* 미리보기 전용 표시 (내보낼 때 막힘·숨김) */
+.need{display:inline-block;border:3px dashed var(--red);color:var(--red);font-size:22px;font-weight:700;
+  padding:6px 14px;line-height:1.4;letter-spacing:0;vertical-align:middle}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:repeating-linear-gradient(45deg,#f1f1f1 0 18px,#e9e9e9 18px 36px);border:3px dashed #aaa;color:#555;padding:30px}
+.page>.ph{width:860px}
+.ph b{font-size:30px;color:#333}.ph span{font-size:22px;line-height:1.5;max-width:560px}
+.ph code{font:700 22px/1 ui-monospace,monospace;background:#fff;padding:8px 12px;border:1px solid #ccc;color:var(--red)}
+.ph i{font-size:18px;font-style:normal;color:#777}
+.ph.opt{opacity:.75}
+.pv{width:860px;margin:0 auto;padding:18px 24px;border-bottom:1px solid var(--line);font-size:16px;text-align:left;background:#fff}
+.pv p{font-size:16px;line-height:1.6}.pv summary{cursor:pointer;font-weight:700;color:var(--red);padding:6px 0}
+.pv ul{margin:6px 0 10px 20px;font-size:15px;line-height:1.7;columns:2}.pv li b{color:var(--red)}
