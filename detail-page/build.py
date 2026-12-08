@@ -176,6 +176,17 @@ class Page:
                 f'{self.img("main", "hero-img")}<div class="fade"></div>'
                 f'<p class="hero-copy">{self.v("main_copy", "01", "메인 사진 위 한 줄")}</p></div></section>')
 
+    def s01_proven(self):
+        """(선택) 메인 바로 아래 — 이 제품이 이미 증명된 이야기 (검정 핵심 블록). yaml proven 이 없으면 생략."""
+        p = self.g("proven")
+        if not p:
+            return ""
+        nums = "".join(f'<div class="pn"><p class="pn-big">{n["big"]}</p><p>{n["label"]}</p></div>'
+                       for n in p.get("nums", []))
+        return (f'<section class="sec s-proven" data-label="입증" data-sec="1">'
+                f'<div class="dark"><p class="sub">{p.get("sub", "")}</p><div class="pns">{nums}</div>'
+                f'<h2 class="mt">{p.get("title", "")}</h2><p class="mt">{p.get("text", "")}</p></div></section>')
+
     def s02_name(self):
         t = self.g("trust")
         if t.get("keyword") is False:  # keyword: false → 검색 순위 줄 빼기
@@ -295,7 +306,7 @@ class Page:
 
     def s10_health(self):
         h = self.g("health")
-        sec = (f'<section class="sec s-health" data-label="건강" data-sec="10">{self.img("cook1", "sq")}'
+        sec = (f'<section class="sec s-health" data-label="{h.get("label") or "건강"}" data-sec="10">{self.img("cook1", "sq")}'
                f'<h2 class="mt-l">{self.v("health.title", "10", "건강 제목")}</h2>'
                f'<p class="mt">{self.v("health.text", "10", "건강 설명")}</p>'
                f'{f"<p class=note>{h.get("note")}</p>" if h.get("note") else ""}</section>')
@@ -521,7 +532,7 @@ class Page:
             self.notes.append("다른 제품 형식 → " + " / ".join(others))
 
         body = "".join([
-            self.s01_main(), self.s02_name(), self.s02_summary(), self.s03_sameday(), self.s04_reviews(),
+            self.s01_main(), self.s01_proven(), self.s02_name(), self.s02_summary(), self.s03_sameday(), self.s04_reviews(),
             self.s05_local(), self.s06_family(), self.s07_trust(), self.s08_origin(), self.s09_hook(), self.s09_work(),
             self.s10_health(), self.s11_targets(), self.s12_factory(), self.s13_compare(), self.s14_cook(),
             self.s15_haccp(), self.s16_pack(), self.s17_end(), self.s18_notice(),

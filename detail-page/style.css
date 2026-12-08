@@ -81,6 +81,14 @@ strong{font-weight:800}
 /* 05 청주 · 06 일러스트 · 07 숫자 3칸 */
 .wide{width:760px;margin-left:auto;margin-right:auto}
 
+/* 01 입증 (선택) — 메인 바로 아래 검정 블록 */
+.s-proven{padding-top:0}
+.s-proven .dark{padding:70px 40px 64px}
+.pns{display:grid;grid-template-columns:1fr 1fr;margin-top:30px}
+.pn+.pn{border-left:1px solid #333}
+.pn-big{font-size:69px;font-weight:900;line-height:1.1;color:#ff5a5e;letter-spacing:-.03em;margin-bottom:8px}
+.pn p:last-child{font-size:24px;color:#ddd}
+.s-proven h2{color:#fff}
 /* 06 저희가 이 일을 하는 이유 — 단계 사이를 짧은 빨간 세로줄로 잇는다 (차별점 timeline과 다른 모양) */
 .s-family img{object-fit:contain}
 .story{margin-top:40px}
