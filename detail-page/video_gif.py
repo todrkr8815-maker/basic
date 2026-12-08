@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 HERE = Path(__file__).resolve().parent
 FONT = HERE / "common" / "fonts" / "Pretendard-Bold.otf"
@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--max", type=float, default=8, help="최대 초 (원본 기준)")
     ap.add_argument("--colors", type=int, default=96)
     ap.add_argument("--lossy", type=int, default=110)
+    ap.add_argument("--red", type=float, default=0.0, help="고기 붉은 기 올리기 (0.1 = 10%%)")
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         # 회전 정보는 ffmpeg가 자동 반영 → 세로 영상. 가로 860에 맞춘 뒤 4:5로 자름
@@ -62,7 +63,12 @@ def main():
         rgb = []
         for p in frames:
             im = Image.new("RGB", (W, H), "white")
-            im.paste(Image.open(p).convert("RGB"), (0, 0))
+            fr = Image.open(p).convert("RGB")
+            if a.red:  # 채도 + 빨강 채널을 조금 올림 (흰 비계·흰 띠는 거의 그대로)
+                fr = ImageEnhance.Color(fr).enhance(1 + a.red * 1.5)
+                r, g, b_ = fr.split()
+                fr = Image.merge("RGB", (r.point(lambda v: min(255, round(v * (1 + a.red * 0.5)))), g, b_))
+            im.paste(fr, (0, 0))
             if b:
                 im.paste(b, (0, VH))
             rgb.append(im)

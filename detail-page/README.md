@@ -156,6 +156,7 @@ python3 detail-page/video_gif.py 영상.mov detail-page/products/<제품>/img/wo
 - `--y`: 세로 영상에서 4:5로 자를 위치입니다. 0은 위, 1은 아래입니다.
 - `--max`: 원본에서 쓸 초입니다.
 - `--speed`: 빨리 감기 배수입니다.
+- `--red`: 고기가 허옇게 나올 때 붉은 기를 올립니다. `0.1`이 10%입니다. 흰 비계와 문구 띠는 거의 그대로입니다.
 - 4MB가 넘으면 `--max`를 줄이거나 `--speed`를 올립니다.
 - `gifsicle`이 있으면 손실 압축을 한 번 더 합니다 (`apt-get install gifsicle`).
 - 원본 영상은 `products/<제품>/video/`에 둡니다. 용량이 커서 git에는 올리지 않습니다.
