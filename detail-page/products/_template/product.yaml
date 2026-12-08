@@ -36,6 +36,11 @@ hook:
   bubbles: []       # 증거 사진 위 말풍선 2~3개
   review: {}        # 차별점을 뒷받침하는 실제 후기 한 줄 {text, who} (선택)
 
+# ■ 09 손질 과정 (선택) — 작업 영상이 있으면 video_gif.py로 img/workgif1~3.gif 를 만들면 자동으로 섹션이 생김
+work:
+  title: 이렇게 썰어서<br>보내드려요
+  text: ""
+
 # ■ 5. 망설임 — 고객이 안 사는 진짜 이유 (필수)
 worry:
   text: ""          # 예) 냉동이라 퍽퍽할 것 같아요

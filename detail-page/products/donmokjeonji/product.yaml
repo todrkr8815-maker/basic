@@ -81,6 +81,14 @@ origin_story:
     그 목전지를 받아<br>
     청주 작업장에서 저희가 직접 썰어요.
 
+# 09 손질 과정 GIF — 사용자 영상 3개 (작업 순서: 7초 → 12초 → 15초), 원본은 video/
+#   python3 video_gif.py products/donmokjeonji/video/work1_7s.mov products/donmokjeonji/img/workgif1.gif --step 1 --text "..." --y 0.75 --max 7 --speed 1.5
+work:
+  title: 이렇게 썰어서<br>보내드려요
+  text: >-
+    기계로 3mm 두께를 맞추고,<br>
+    사람 손으로 한입 크기로 자릅니다.
+
 points:
   format: timeline
   items:

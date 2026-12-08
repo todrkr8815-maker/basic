@@ -32,6 +32,9 @@ SLOTS = {
     "family":   ("06 아빠·아들", "아빠·아들 일러스트", None, "공용", False),
     "origin":   ("08 원료 스토리", "원료 사진 (들어온 원육 덩어리·상자·등급 표시)", "4/3", "제품", False),
     "proof":    ("09 차별점", "차별점 숫자가 눈에 보이는 컷 (자 대고 두께, 손질 전후 등) — 위에 말풍선", "1/1", "제품", False),
+    "workgif1": ("09 손질 과정", "작업 영상 1 → video_gif.py로 GIF (단계 문구 포함)", None, "제품", True),
+    "workgif2": ("09 손질 과정", "작업 영상 2 → GIF", None, "제품", True),
+    "workgif3": ("09 손질 과정", "작업 영상 3 → GIF", None, "제품", True),
     "cook1":    ("10 건강", "조리 완성 사진 1", "1/1", "제품", False),
     "numgif":   ("10 수치 GIF", "product.yaml health.gif_top·gif_big을 채우면 자동 생성", None, "자동", False),
     "raw4":     ("11 추천 대상", "생고기 다른 각도", "16/9", "제품", True),
@@ -273,6 +276,17 @@ class Page:
                 f'<div class="proof mt-l">{self.img("proof", "sq")}{bubs}</div>'
                 f'<p class="cap">{self.v("hook.proof", "09", "증거 사진 설명")}</p></section>')
 
+    def s09_work(self):
+        """차별점 바로 뒤: 손질 과정 GIF (작업 순서대로). 영상이 없는 제품은 통째로 빠짐."""
+        gifs_ = [n for n in ("workgif1", "workgif2", "workgif3") if self.find(n)]
+        if not gifs_:
+            return ""
+        w = self.g("work") or {}
+        head = (f'<section class="sec s-work" data-label="손질과정" data-sec="9">'
+                f'<p class="sub">손질 과정</p><h2>{w.get("title", "이렇게 썰어서<br>보내드려요")}</h2>'
+                f'{f"<p class=mt>{w.get("text")}</p>" if w.get("text") else ""}</section>')
+        return head + "".join(self.child_img(n, f"손질과정{i+1}") for i, n in enumerate(gifs_))
+
     def s10_health(self):
         h = self.g("health")
         sec = (f'<section class="sec s-health" data-label="건강" data-sec="10">{self.img("cook1", "sq")}'
@@ -442,7 +456,7 @@ class Page:
 
         body = "".join([
             self.s01_main(), self.s02_name(), self.s02_summary(), self.s03_sameday(), self.s04_reviews(),
-            self.s05_local(), self.s06_family(), self.s07_trust(), self.s08_origin(), self.s09_hook(),
+            self.s05_local(), self.s06_family(), self.s07_trust(), self.s08_origin(), self.s09_hook(), self.s09_work(),
             self.s10_health(), self.s11_targets(), self.s12_factory(), self.s13_compare(), self.s14_cook(),
             self.s15_haccp(), self.s16_pack(), self.s17_end(), self.s18_notice(),
         ])

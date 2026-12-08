@@ -116,6 +116,9 @@ strong{font-weight:800}
 .tl li{position:relative;background:#fff;margin:0 auto 34px;max-width:560px;padding:16px 10px;border:2px solid var(--ink)}
 .tl .dot{display:block;width:22px;height:22px;border-radius:50%;background:var(--red);margin:0 auto 12px}
 
+/* 09 손질 과정 */
+.s-work{padding-bottom:50px}
+
 /* 12 공장 직영 */
 .fcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .tall{aspect-ratio:3/4}
