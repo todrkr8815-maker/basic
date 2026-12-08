@@ -343,6 +343,17 @@ class Page:
                 f'<div class="pair mt-l">{self.img("pack1", "sq")}{self.img("pack2", "sq")}</div>'
                 f'<p class="chips mt-l">{chips}</p><p class="mt">{pc["text"]}</p></section>')
 
+    def keep_line(self):
+        """Q&A 보관 답의 기한 문장 — storage.unify면 소비기한 하나로 통일."""
+        if self.g("storage.unify") and self.g("storage.shelf_life"):
+            return f'{self.g("storage.shelf_life")}에 드세요.<br>제조일은 포장 라벨에 찍혀 있어요.'
+        return f"녹인 뒤에는 {self.thaw()}일 안에 드시는 게 좋아요."
+
+    def keep_notice(self):
+        if self.g("storage.unify") and self.g("storage.shelf_life"):
+            return f"냉동 {self.g('freeze')} 보관<br>{self.g('storage.shelf_life')} 섭취"
+        return f"냉동 {self.g('freeze')} 보관<br>해동 후 {self.thaw()}일 이내 섭취"
+
     def thaw(self):
         return self.g("thaw_days")[self.g("kind", "pork")]
 
@@ -356,7 +367,7 @@ class Page:
         ]
         ship = "".join(f'<div class="kv"><p class="sub">{a}</p><p>{b}</p></div>' for a, b in ship_rows)
         qa = (self.g("qa_common") or []) + (self.g("qa") or [])
-        qas = "".join(f'<div class="qa"><p class="qq">Q. {x["q"]}</p><p>{x["a"].replace("{thaw}", str(self.thaw()))}</p></div>'
+        qas = "".join(f'<div class="qa"><p class="qq">Q. {x["q"]}</p><p>{x["a"].replace("{keep}", self.keep_line())}</p></div>'
                       for x in qa)
         rd = self.g("return_days")
         return (
@@ -393,7 +404,7 @@ class Page:
             ("관련법상 표시사항", f"축산물 등급: {n.get('grade') or self.need('18', '등급')}<br>이력관리번호: {n.get('trace')}"),
             ("수입 축산물", imp),
             ("상품구성", n.get("set") or f"{self.g('name')} {self.g('weight')}"),
-            ("보관방법 또는 취급방법", f"냉동 {self.g('freeze')} 보관<br>해동 후 {self.thaw()}일 이내 섭취"),
+            ("보관방법 또는 취급방법", self.keep_notice()),
             ("소비자상담 관련 전화번호", f"{self.g('phone')} (네이버 톡톡 우선)"),
         ]
         trs = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
