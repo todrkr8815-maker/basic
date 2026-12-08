@@ -104,8 +104,10 @@ strong{font-weight:800}
 .trc li p{font-size:24px;line-height:1.5}
 .tn{display:inline-block;width:56px;height:56px;line-height:56px;border-radius:50%;background:var(--red);color:#fff;font-size:28px;font-weight:900;margin-bottom:16px}
 .grid{display:grid;gap:18px}
-.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gc{border-top:3px solid var(--ink);padding:30px 6px 0}
+.gimg{width:100%;object-fit:cover;border-radius:14px;margin-bottom:22px}
+.gc .ph{margin-bottom:22px;padding:14px}.gc .ph span{font-size:18px}.gc .ph code{font-size:15px}
 .gbig{font-size:54px;line-height:1.15;font-weight:900;color:var(--red);letter-spacing:-.03em;margin-bottom:12px}
 
 /* 09 차별점 */

@@ -35,6 +35,9 @@ SLOTS = {
     "workgif1": ("09 손질 과정", "작업 영상 1 → video_gif.py로 GIF (단계 문구 포함)", None, "제품", True),
     "workgif2": ("09 손질 과정", "작업 영상 2 → GIF", None, "제품", True),
     "workgif3": ("09 손질 과정", "작업 영상 3 → GIF", None, "제품", True),
+    "point1":   ("09 차별점 칸", "차별점 1번째 칸 사진 (grid에서 points.items[].img: point1)", "1/1", "제품", True),
+    "point2":   ("09 차별점 칸", "차별점 2번째 칸 사진 (img: point2)", "1/1", "제품", True),
+    "point3":   ("09 차별점 칸", "차별점 3번째 칸 사진 (img: point3)", "1/1", "제품", True),
     "cook1":    ("10 건강", "조리 완성 사진 1", "1/1", "제품", False),
     "numgif":   ("10 수치 GIF", "product.yaml health.gif_top·gif_big을 채우면 자동 생성", None, "자동", False),
     "raw4":     ("11 추천 대상", "생고기 다른 각도", "16/9", "제품", True),
@@ -147,9 +150,12 @@ class Page:
     # ─── 반복 표현 형식 4가지 (grid / bubble / table / timeline) ─────
     def items(self, fmt, items, cols=3):
         if fmt == "grid":
+            # 칸 하나라도 img: point1 처럼 사진이 있으면 모든 칸 맨 위에 정사각 사진 자리 (없는 칸은 선택 자리)
+            pic = any(i.get("img") for i in items)
             cells = "".join(
-                f'<div class="gc">{f"<p class=gbig>{i.get("big")}</p>" if i.get("big") else ""}'
-                f'<p class="sub">{i.get("title","")}</p><p>{i.get("text","")}</p></div>' for i in items)
+                f'<div class="gc">{self.img(i.get("img") or f"point{n+1}", "gimg") if pic else ""}'
+                f'{f"<p class=gbig>{i.get("big")}</p>" if i.get("big") else ""}'
+                f'<p class="sub">{i.get("title","")}</p><p>{i.get("text","")}</p></div>' for n, i in enumerate(items))
             return f'<div class="grid c{cols}">{cells}</div>'
         if fmt == "bubble":
             out = []

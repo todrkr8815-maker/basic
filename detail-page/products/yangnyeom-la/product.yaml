@@ -111,6 +111,7 @@ points:
   items:
     - big: 국내산
       title: 마늘
+      img: point1     # 사용자 사진 — 다진 국내산 마늘 (원본 originals/photos/garlic.jpg)
       text: 청주 농수산물에서 받은 마늘이<br>담백하게, 잡내는 잡아요
     - big: 으깬 참깨
       title: 국내산 참깨
