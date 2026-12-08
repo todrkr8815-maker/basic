@@ -14,6 +14,7 @@ detail-page/
 ├─ style.css           디자인 (860px, 흰 바탕, #111 / #D81B20, Pretendard)
 ├─ gifs.py             깜빡이는 강조 GIF (당일출고·수치)
 ├─ export.py           섹션별 JPG/GIF 내보내기 (요청할 때만)
+├─ export_html.py      HTML 내보내기 — 글자형 + 이미지형 (요청할 때만, export.py 다음)
 ├─ video_gif.py        작업 영상(mov) → 단계 문구 넣은 GIF (860px, 4MB 안팎)
 ├─ common/
 │  ├─ common.yaml      모든 제품 공통 문구·운영 정보 (배송·HACCP·판매자…)
@@ -129,6 +130,12 @@ detail-page/
 - `timeline`: 세로 타임라인
 
 build를 실행하면 다른 제품들이 쓴 형식을 보여 주고, 두 섹션이 같은 형식이면 알려 줍니다.
+
+## HTML 내보내기 (export_html.py)
+
+`python3 detail-page/export_html.py <제품>` → `export/<제품>_html.zip`
+- `상세페이지/index.html`: 글자가 살아 있는 HTML (미리보기 막대 뺌, img·fonts 포함)
+- `이미지형/index.html`: 섹션 이미지 36장 안팎을 순서대로 쌓은 HTML. HTML 입력란에 쓸 땐 이미지를 올린 뒤 src를 그 주소로 바꿈
 
 ## 내보내기 규칙 (export.py)
 
