@@ -70,9 +70,17 @@ strong{font-weight:800}
 .rv.shot{padding:0;border-color:var(--line)}
 .rv.shot img{object-fit:contain}
 
+/* 후기 강조 한 줄 · 실제 후기 인용 */
+.rv-hl{font-size:30px;line-height:1.45;font-weight:800;margin:14px 0 18px}
+.rv p{text-align:center}
+.vq{margin:40px auto 0;max-width:680px;padding:30px 26px;border-top:2px solid var(--red);border-bottom:2px solid var(--red)}
+.vq p{font-size:26px;line-height:1.6;font-weight:700}
+.vq cite{display:block;font-style:normal;font-size:20px;color:var(--soft);margin-top:12px}
+.dark .vq{border-color:#ff5a5e;margin-top:22px;padding:20px 10px}.dark .vq p{font-size:24px;color:#fff}.dark .vq cite{color:#aaa}
+
 /* 05 청주 · 06 일러스트 · 07 숫자 3칸 */
 .wide{width:760px;margin-left:auto;margin-right:auto}
-.s-local .wide{margin-top:44px}
+
 .why{margin-top:70px;padding-top:60px;border-top:3px solid var(--ink)}
 .why p{margin-top:24px}
 .s-family img{width:860px;object-fit:contain}

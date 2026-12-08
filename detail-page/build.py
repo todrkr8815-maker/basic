@@ -79,6 +79,13 @@ class Page:
         self.missing.append((sec, label))
         return f'<span class="need">입력 필요 · {label}</span>'
 
+    def quote(self, path):
+        """실제 후기 한 줄 인용 (product.yaml의 {text, who})."""
+        q = self.g(path)
+        if not isinstance(q, dict) or not q.get("text"):
+            return ""
+        return f'<blockquote class="vq"><p>“{q["text"]}”</p><cite>{q.get("who","")} 님 실제 구매 후기</cite></blockquote>'
+
     def v(self, path, sec, label):
         val = self.g(path)
         return str(val) if str(val).strip() else self.need(sec, label)
@@ -187,7 +194,7 @@ class Page:
                 f'<p class="rank">{rank}</p><div class="band">{band}</div></section>')
 
     def s02_summary(self):
-        worry = (f'<span class="q">“{self.g("worry.text")}”</span><br>{self.g("worry.answer")}'
+        worry = (f'<span class="q">“{self.g("worry.text")}”</span><br>{self.g("worry.answer")}{self.quote("worry.review")}'
                  if self.g("worry.text") and self.g("worry.answer") else self.need("요약", "망설임과 답"))
         num = (f'<em>{self.g("hook.number")}</em> {self.g("hook.label")}'
                if self.g("hook.number") else self.need("요약", "차별점 숫자"))
@@ -212,7 +219,8 @@ class Page:
         if len(cards) < 2:
             for r in (self.g("reviews") or [])[: 2 - len(cards)]:
                 stars = "★" * int(r.get("stars", 5))
-                cards.append(f'<div class="rv"><p class="stars">{stars}</p><p>{r.get("text","")}</p>'
+                hl = f'<p class="rv-hl">“{r["highlight"]}”</p>' if r.get("highlight") else ""
+                cards.append(f'<div class="rv"><p class="stars">{stars}</p>{hl}<p>{r.get("text","")}</p>'
                              f'<p class="who">{r.get("who","")} · {r.get("date","")}</p></div>')
         while len(cards) < 2:
             cards.append(f'<div class="rv">{self.need("04", f"실제 후기 {len(cards)+1} (캡처 review{len(cards)+1}.jpg 또는 원문)")}</div>')
@@ -226,7 +234,7 @@ class Page:
         l = self.g("local")
         local_img = self.img("local", "wide") if self.find("local") else self.ph("local")
         return (f'<section class="sec s-local" data-label="청주로컬" data-sec="5"><p class="sub">{l["sub"]}</p>'
-                f'<h2>{l["title"]}</h2>{local_img}<p class="mt">{l["text"]}</p>'
+                f'<h2>{l["title"]}</h2><div class="mt-l">{local_img}</div><p class="mt">{l["text"]}</p>'
                 f'<div class="why"><h3>{l["why_title"]}</h3><p>{l["why_text"]}</p></div></section>')
 
     def s06_family(self):
@@ -257,7 +265,7 @@ class Page:
                 f'<p class="hero-num">{self.v("hook.number", "09", "차별점 숫자")}</p>'
                 f'<p class="num-label">{self.g("hook.label") or self.need("09", "차별점 이름")}</p>'
                 f'<h2 class="mt">{self.v("hook.title", "09", "차별점 제목")}</h2>'
-                f'<p class="mt">{self.v("hook.text", "09", "차별점 설명")}</p>'
+                f'<p class="mt">{self.v("hook.text", "09", "차별점 설명")}</p>{self.quote("hook.review")}'
                 f'<div class="mt-l">{pts_html}</div>'
                 f'<div class="proof mt-l">{self.img("proof", "sq")}{bubs}</div>'
                 f'<p class="cap">{self.v("hook.proof", "09", "증거 사진 설명")}</p></section>')
@@ -305,7 +313,7 @@ class Page:
         return (f'<section class="sec s-compare" data-label="비교" data-sec="13">'
                 f'<h2>{self.v("compare.title", "13", "비교 제목")}</h2>'
                 f'<table class="cmp mt-l"><thead><tr><th>흔한 경험</th><th class="ou">{self.g("brand")}</th></tr></thead>'
-                f'<tbody>{trs}</tbody></table><div class="mt-l">{self.img("raw3", "wide")}</div>'
+                f'<tbody>{trs}</tbody></table>{self.quote("worry.review")}<div class="mt-l">{self.img("raw3", "wide")}</div>'
                 f'<p class="cap">받으시면 이 모습 그대로 와요</p></section>')
 
     def s14_cook(self):
