@@ -375,7 +375,8 @@ class Page:
             gif = r.get("gif")
             if gif and self.find(gif):
                 out.append(open_ + head + "</section>")
-                out.append(self.child_img(gif, f"{r['name'].replace(' ', '')}GIF"))
+                kind = "GIF" if self.find(gif).suffix.lower() == ".gif" else "사진"
+                out.append(self.child_img(gif, f"{r['name'].replace(' ', '')}{kind}"))
                 open_ = f'<section class="sec s-cook s-cook-after" data-label="{r["name"].replace(" ", "")}" data-sec="14">'
                 out.append(open_ + body)
                 open_ = ""

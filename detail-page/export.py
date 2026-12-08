@@ -96,8 +96,15 @@ def main():
             name = f'{it["n"]:02d}_{it["label"] or "섹션"}'
             if it["kind"] == "copy":
                 src = dist.parent / it["src"]
-                dst = out / f"{name}{src.suffix.lower()}"
-                shutil.copyfile(src, dst)  # 원본 그대로
+                if src.suffix.lower() == ".gif":
+                    dst = out / f"{name}.gif"
+                    shutil.copyfile(src, dst)  # GIF는 원본 그대로 (재저장하면 애니메이션 소실)
+                else:  # 정지 사진은 다른 섹션처럼 가로 1720 JPG로 맞춤
+                    im = Image.open(src).convert("RGB")
+                    if im.width != 1720:
+                        im = im.resize((1720, round(im.height * 1720 / im.width)), Image.LANCZOS)
+                    dst = out / f"{name}.jpg"
+                    im.save(dst, quality=92)
             else:
                 im = Image.open(it["png"]).convert("RGBA")
                 bg = Image.new("RGB", im.size, "white")
