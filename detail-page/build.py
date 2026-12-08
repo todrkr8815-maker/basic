@@ -440,7 +440,8 @@ class Page:
                 f"제조일은 포장 라벨에 찍혀 있어요.")
 
     def shelf_notice(self):
-        return (f"냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>"
+        term = self.g("storage.term") or "소비기한"
+        return (f"{term}: 냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>"
                 f"냉장실에서 해동한 뒤 {self.thaw()}일 이내")
 
     def keep_notice(self):
@@ -484,15 +485,32 @@ class Page:
             return maker
         return f"생산자: {maker}<br>수입자: {n.get('importer') or self.need('18', '수입자')}"
 
+    def notice_processed(self, n):
+        """양념육 등 가공식품 고시 (notice.type: processed) — 값은 제품 라벨 그대로"""
+        return [
+            ("제품명", n.get("label_name") or self.v("name", "18", "상품명")),
+            ("식품의 유형", n.get("food_type") or self.need("18", "식품의 유형")),
+            ("생산자 및 소재지", n.get("maker") or self.need("18", "생산자 및 소재지")),
+            ("제조연월일, 소비기한 또는 품질유지기한", f"제조연월일: 포장 라벨에 표기<br>{self.shelf_notice()}"),
+            ("포장단위별 내용물의 용량(중량), 수량", n.get("amount") or self.v("weight", "18", "중량")),
+            ("원재료명 및 함량", n.get("ingredients") or self.need("18", "원재료명 및 함량")),
+            ("영양성분", n.get("nutrition") or self.need("18", "영양성분 (표시 대상 아니면 '해당 없음')")),
+            ("유전자변형식품에 해당하는 경우의 표시", n.get("gmo") or self.need("18", "유전자변형식품 표시 여부")),
+            ("소비자안전을 위한 주의사항", n.get("caution") or self.need("18", "주의사항")),
+            ("수입식품에 해당하는 경우", n.get("imported_food") or "해당 없음 (국내 제조)"),
+            ("보관방법", self.keep_notice()),
+            ("소비자상담 관련 전화번호", f"{self.g('phone')} (네이버 톡톡 우선)"),
+        ]
+
     def s18_notice(self):
         n, origin = self.g("notice"), self.g("origin")
         imp = "해당 없음" if "국내" in str(origin) else ("축산물위생관리법에 따른 수입신고 필" if origin else self.need("18", "원산지"))
-        rows = [
+        rows = self.notice_processed(n) if n.get("type") == "processed" else [
             ("품목 또는 명칭", self.v("name", "18", "상품명")),
             ("포장단위별 내용물의 용량(중량), 수량", self.v("weight", "18", "중량")),
             ("생산자" if n.get("importer") is False else "생산자, 수입자", self.maker_row(n, origin)),
             ("원산지", origin or self.need("18", "원산지")),
-            ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>소비기한: {self.shelf_notice()}"),
+            ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>{self.shelf_notice()}"),
             ("관련법상 표시사항", f"축산물 등급: {n.get('grade') or self.need('18', '등급')}<br>이력관리번호: {n.get('trace')}"),
             ("수입 축산물", imp),
             ("상품구성", n.get("set") or f"{self.g('name')} {self.g('weight')}"),
