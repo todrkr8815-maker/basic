@@ -53,14 +53,19 @@ def main():
     ap.add_argument("--scale", type=float, default=1.0, help="영상 크기 (0.5 = 절반, 가로 860 흰 바탕 가운데)")
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        # 회전 정보는 ffmpeg가 자동 반영 → 세로 영상. 가로 860에 맞춘 뒤 4:5로 자름
+        # 회전 정보는 ffmpeg가 자동 반영. 가로 860에 맞춘 뒤 4:5보다 길면 4:5로 자름 (가로 영상·GIF는 그대로)
         vf = (f"setpts=PTS/{a.speed},fps={a.fps},scale={W}:-2:flags=lanczos,"
-              f"crop={W}:{VH}:0:'(ih-{VH})*{a.y}'")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(a.max), "-i", a.src,
-                        "-vf", vf, "-an", f"{tmp}/f%04d.png"], check=True)
+              f"crop={W}:'min(ih,{VH})':0:'(ih-min(ih,{VH}))*{a.y}'")
+        # 정지 사진(jpg·png·webp 1장)도 받음 → 1프레임 GIF (움직이는 원본이 오면 같은 명령으로 교체)
+        still = Path(a.src).suffix.lower() in (".jpg", ".jpeg", ".png", ".webp") and \
+            getattr(Image.open(a.src), "n_frames", 1) == 1
+        inp = ["-i", a.src, "-frames:v", "1"] if still else ["-t", str(a.max), "-i", a.src]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inp,
+                        "-vf", vf.split(",", 2)[2] if still else vf, "-an", f"{tmp}/f%04d.png"], check=True)
         frames = sorted(Path(tmp).glob("f*.png"))
         b = band(a.step, a.text) if a.text else None
-        vw, vh = round(W * a.scale), round(VH * a.scale)
+        fh = Image.open(frames[0]).height
+        vw, vh = round(W * a.scale), round(fh * a.scale)
         H = vh + (b.height if b else 0)
         rgb = []
         for p in frames:
