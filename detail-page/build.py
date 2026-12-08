@@ -359,11 +359,15 @@ class Page:
                 f'<div class="rcs mt-l">{cards}</div>{tip}</section>')
 
     def s15_haccp(self):
-        h, hc = self.g("haccp"), self.g("haccp_copy")
+        # 인증서는 이미지만 — 번호·연도·CCP 같은 상세 정보는 적지 않고, 소비자가 받는 고기로 풀어 씀
+        hc = self.g("haccp_copy")
+        ben = "".join(f'<div class="hb"><p class="hb-big">{i["big"]}</p><p>{i["text"]}</p></div>'
+                      for i in hc.get("items", []))
+        closing = f'<p class="hb-close">{hc["closing"]}</p>' if hc.get("closing") else ""
         return (self.child_img("haccpgif", "HACCP작업장") +
-                f'<section class="sec s-haccp" data-label="HACCP인증" data-sec="15"><p class="sub">HACCP</p>'
-                f'<h2>{hc["title"]}</h2><p class="mt">{hc["text"]}</p><div class="mt-l">{self.img("cert", "cert")}</div>'
-                f'<p class="cap">{h["name"]} {h["cert_no"]}<br>{h["period"]} · {h["ccp"]}</p></section>')
+                f'<section class="sec s-haccp" data-label="HACCP인증" data-sec="15"><p class="sub">HACCP 인증 작업장</p>'
+                f'<h2>{hc["title"]}</h2><div class="mt-l">{self.img("cert", "cert")}</div>'
+                f'<p class="mt-l">{hc["text"]}</p><div class="hbs mt">{ben}</div>{closing}</section>')
 
     def s16_pack(self):
         pc = self.g("pack_copy")
@@ -438,14 +442,13 @@ class Page:
         ]
         trs = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
         sl = self.g("seller")
-        h = self.g("haccp")
         return (f'<section class="sec s-notice" data-label="상품정보제공고시" data-sec="18"><h3>상품정보제공고시</h3>'
                 f'<table class="ntc mt">{trs}</table></section>'
                 f'<section class="sec s-seller" data-label="판매자정보" data-sec="18"><h3>판매자 정보</h3>'
                 f'<table class="ntc mt"><tr><th>상호</th><td>{sl["name"]}</td></tr>'
                 f'<tr><th>주소</th><td>{sl["addr"]}</td></tr>'
                 f'<tr><th>상담</th><td>{self.g("phone")} · 네이버 톡톡 우선</td></tr>'
-                f'<tr><th>HACCP</th><td>{h["name"]} {h["cert_no"]}<br>{h["period"]}</td></tr></table></section>')
+                f'<tr><th>HACCP</th><td>HACCP 인증 작업장에서 포장</td></tr></table></section>')
 
     # ─── 조립 ───────────────────────────────────────────────────
     def build(self):

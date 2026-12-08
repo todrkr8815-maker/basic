@@ -153,6 +153,11 @@ strong{font-weight:800}
 
 /* 15 HACCP · 16 포장 */
 .cert{width:600px;margin:0 auto;object-fit:contain;border:1px solid var(--line)}
+/* 15 HACCP — 인증서 아래 "그래서 받는 고기" 3줄 */
+.hb{padding:34px 10px;border-bottom:1px solid var(--line)}
+.hb:first-child{border-top:3px solid var(--ink)}
+.hb-big{font-size:34px;font-weight:800;color:var(--red);margin-bottom:10px;letter-spacing:-.02em}
+.hb-close{margin-top:60px;font-size:30px;line-height:1.5;font-weight:600}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .chips span{display:inline-block;font-size:25px;font-weight:700;border:2px solid var(--ink);border-radius:40px;padding:10px 26px;margin:6px}
 
