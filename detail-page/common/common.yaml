@@ -89,9 +89,9 @@ factory:
     - slot: factory1
       title: 손질하는 곳
       text: 청주 HACCP 작업장에서<br>한 덩이씩 다듬어요
-    - slot: factory2
+    - slot: factory2   # 택배차에 실린 아이스박스 사진 (송장 흐림 처리)
       title: 보내는 곳
-      text: 같은 건물에서<br>바로 포장해 보내요
+      text: 아이스박스에 꼼꼼히 담아<br>안전하게 보내드려요
   label_title: 받으시면<br>라벨부터 확인해 보세요
   # 라벨 사진은 mark_label.py로 ① 제조일 ② 이력번호에 빨간 네모를 침
   label_text: >-
