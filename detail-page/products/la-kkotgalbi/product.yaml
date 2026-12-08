@@ -91,7 +91,7 @@ compare:
       ours: 평일 11:30 전 주문은<br>오늘 출발해요
 
 cook:
-  title: 이렇게<br>드세요
+  title: 이렇게 드세요
   recipes:
     - name: 간장 양념 구이
       time: 반나절 재우기

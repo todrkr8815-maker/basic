@@ -103,7 +103,7 @@ compare:
 
 # ■ 14 이렇게 드세요 — 조리법 3가지
 cook:
-  title: 이렇게<br>드세요
+  title: 이렇게 드세요
   recipes: []
 #  간단형 (카드 3장):
 #  - name: 소금 구이
