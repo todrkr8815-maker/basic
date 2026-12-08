@@ -168,9 +168,10 @@ strong{font-weight:800}
 .rt{font-size:24px;color:var(--soft)}
 .ring{margin-top:34px;padding:28px 20px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .ring p{font-size:24px;line-height:1.6}.ring b{color:var(--red);margin-right:8px}
-.rsteps{list-style:none;margin-top:40px}
-.rsteps li{margin-bottom:30px}.rsteps li p{font-size:25px;line-height:1.5}
-.rsteps .tn{width:46px;height:46px;line-height:46px;font-size:24px;margin-bottom:10px}
+.rsteps{list-style:none;margin:40px auto 0;width:fit-content;max-width:100%;padding:0}
+.rsteps li{display:flex;align-items:center;gap:16px;margin-bottom:18px;text-align:left}
+.rsteps li p{font-size:25px;line-height:1.45}
+.rsteps .tn{flex:none;width:42px;height:42px;line-height:42px;font-size:22px;margin:0}
 .tip{margin-top:40px;padding:36px 30px;border-top:3px solid var(--red);border-bottom:3px solid var(--red)}
 
 /* 15 HACCP · 16 포장 */

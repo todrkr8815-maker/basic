@@ -9,6 +9,7 @@
 섹션 순서·디자인·사진 자리는 이 파일이 고정합니다.
 빈 칸은 빨간 점선 "입력 필요", 없는 사진은 회색 "사진 자리"로 보입니다.
 """
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -406,7 +407,8 @@ class Page:
         for n, r in enumerate(rs, 1):
             head = (f'<div class="rhead"><p class="st-tag">추천 {n}</p><p class="rn">{r["name"]}</p>'
                     f'<p class="rt">{r.get("time", "")}</p></div>')
-            steps = "".join(f'<li><span class="tn">{i}</span><p>{s}</p></li>' for i, s in enumerate(r.get("steps", []), 1))
+            steps = "".join(f'<li><span class="tn">{i}</span><p>{re.sub(r"<br\s*/?>", " ", s)}</p></li>'
+                            for i, s in enumerate(r.get("steps", []), 1))  # 번호 옆 한 줄로 (부피 줄임)
             body = (f'<div class="ring"><p><b>재료</b> {r.get("ingredients", "")}</p>'
                     f'<p><b>양념</b> {r.get("sauce", "")}</p></div><ol class="rsteps">{steps}</ol>')
             gif = r.get("gif")
