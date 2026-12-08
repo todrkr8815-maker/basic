@@ -13,7 +13,7 @@ kind: pork
 main_copy: 썰 필요 없이,<br>바로 볶는 제육 고기
 
 trust:
-  keyword: 제육볶음용 돼지고기
+  keyword: false    # 사용자 요청으로 검색 순위 뺌 (2026-12-08)
   keyword_rank: ""
   rating: "4.75"
   review_count: ""
@@ -145,7 +145,7 @@ storage:
   shelf_life: 개봉 후 일주일 이내   # 사용자 표기 그대로 (2026-12-08)
 notice:
   maker: 스미스필드 (Smithfield Foods, 미국)
-  importer: ""
+  importer: false   # 사용자 요청으로 뺌 (2026-12-08)
   grade: 해당 없음 (수입육)
   trace: 포장 라벨에 표기
   set: ""

@@ -174,9 +174,12 @@ class Page:
 
     def s02_name(self):
         t = self.g("trust")
-        rank = (f"네이버 ‘{t.get('keyword')}’ 검색 <em>{t.get('keyword_rank')}위</em>"
-                if t.get("keyword") and str(t.get("keyword_rank", "")).strip()
-                else self.need("02", "네이버 검색 키워드·순위"))
+        if t.get("keyword") is False:  # keyword: false → 검색 순위 줄 빼기
+            rank = ""
+        elif t.get("keyword") and str(t.get("keyword_rank", "")).strip():
+            rank = f"네이버 ‘{t.get('keyword')}’ 검색 <em>{t.get('keyword_rank')}위</em>"
+        else:
+            rank = self.need("02", "네이버 검색 키워드·순위")
         rating = str(t.get("rating", "")).strip()
         disc = str(t.get("discount", "")).strip()
         cells = [
@@ -191,7 +194,7 @@ class Page:
                 f'<h1 class="t1">{self.v("name", "02", "상품명")}</h1>'
                 f'<p class="name-sub">{self.v("name_sub", "02", "상품명 아래 한 줄")}</p>'
                 f'<p class="meta">{self.g("weight") or self.need("02", "중량")} · {self.g("origin") or self.need("02", "원산지")} · {self.g("part") or self.need("02", "부위")}</p>'
-                f'<p class="rank">{rank}</p><div class="band">{band}</div></section>')
+                f'{f"<p class=rank>{rank}</p>" if rank else ""}<div class="band">{band}</div></section>')
 
     def s02_summary(self):
         worry = (f'<span class="q">“{self.g("worry.text")}”</span><br>{self.g("worry.answer")}{self.quote("worry.review")}'
@@ -374,7 +377,7 @@ class Page:
 
     def maker_row(self, n, origin):
         maker = n.get("maker") or self.need("18", "생산자")
-        if "국내" in str(origin):
+        if "국내" in str(origin) or n.get("importer") is False:  # importer: false → 수입자 빼기
             return maker
         return f"생산자: {maker}<br>수입자: {n.get('importer') or self.need('18', '수입자')}"
 
@@ -384,7 +387,7 @@ class Page:
         rows = [
             ("품목 또는 명칭", self.v("name", "18", "상품명")),
             ("포장단위별 내용물의 용량(중량), 수량", self.v("weight", "18", "중량")),
-            ("생산자, 수입자", self.maker_row(n, origin)),
+            ("생산자" if n.get("importer") is False else "생산자, 수입자", self.maker_row(n, origin)),
             ("원산지", origin or self.need("18", "원산지")),
             ("제조연월일, 소비기한", f"제조연월일: 포장 라벨에 표기<br>소비기한: {self.v('storage.shelf_life', '18', '소비기한')}"),
             ("관련법상 표시사항", f"축산물 등급: {n.get('grade') or self.need('18', '등급')}<br>이력관리번호: {n.get('trace')}"),
