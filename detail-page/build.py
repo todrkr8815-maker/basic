@@ -35,6 +35,8 @@ SLOTS = {
     "workgif1": ("09 손질 과정", "작업 영상 1 → video_gif.py로 GIF (단계 문구 포함)", None, "제품", True),
     "workgif2": ("09 손질 과정", "작업 영상 2 → GIF", None, "제품", True),
     "workgif3": ("09 손질 과정", "작업 영상 3 → GIF", None, "제품", True),
+    "workgif4": ("09 손질 과정", "작업 영상 4 → GIF", None, "제품", True),
+    "workgif5": ("09 손질 과정", "작업 영상 5 → GIF", None, "제품", True),
     "point1":   ("09 차별점 칸", "차별점 1번째 칸 사진 (grid에서 points.items[].img: point1)", "1/1", "제품", True),
     "point2":   ("09 차별점 칸", "차별점 2번째 칸 사진 (img: point2)", "1/1", "제품", True),
     "point3":   ("09 차별점 칸", "차별점 3번째 칸 사진 (img: point3)", "1/1", "제품", True),
@@ -278,9 +280,14 @@ class Page:
                 f'<h2>{t["title"]}</h2><div class="grid c3 mt">{cells}</div></section>')
 
     def s08_origin(self):
-        return (f'<section class="sec s-origin" data-label="원료이야기" data-sec="8"><p class="sub">원료 이야기</p>'
-                f'<h2>{self.v("origin_story.title", "08", "원료 스토리 제목")}</h2>{self.img("origin", "wide mt")}'
-                f'<p class="mt">{self.v("origin_story.text", "08", "원료 스토리 설명")}</p>{self.grade_guide()}</section>')
+        head = (f'<section class="sec s-origin" data-label="원료이야기" data-sec="8"><p class="sub">원료 이야기</p>'
+                f'<h2>{self.v("origin_story.title", "08", "원료 스토리 제목")}</h2>')
+        body = f'<p class="mt">{self.v("origin_story.text", "08", "원료 스토리 설명")}</p>{self.grade_guide()}</section>'
+        f = self.find("origin")
+        if f and f.suffix.lower() == ".gif":  # GIF는 .page 직계로 빼야 내보낼 때 움직임이 살아 있음
+            return (head + "</section>" + self.child_img("origin", "원료GIF")
+                    + '<section class="sec s-origin-after" data-label="원료이야기2" data-sec="8">' + body)
+        return head + self.img("origin", "wide mt") + body
 
     def grade_guide(self):
         """08 원료 이야기 아래 (선택) — 등급 설명. product.yaml grade: title·lead·items(name·text·ours)·closing"""
@@ -314,7 +321,7 @@ class Page:
 
     def s09_work(self):
         """차별점 바로 뒤: 손질 과정 GIF (작업 순서대로). 영상이 없는 제품은 통째로 빠짐."""
-        gifs_ = [n for n in ("workgif1", "workgif2", "workgif3") if self.find(n)]
+        gifs_ = [n for n in ("workgif1", "workgif2", "workgif3", "workgif4", "workgif5") if self.find(n)]
         if not gifs_:
             return ""
         w = self.g("work") or {}

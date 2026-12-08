@@ -229,3 +229,6 @@ strong{font-weight:800}
 .glad li.ours{border:3px solid var(--red);color:var(--ink)}
 .glad li.ours .gname{color:var(--red)}
 .gtag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:20px;font-weight:700;padding:4px 16px;border-radius:99px;white-space:nowrap}
+/* 08 원료 사진이 GIF일 때 (섹션을 나눔) */
+.s-origin:has(+ .full){padding-bottom:50px}
+.s-origin-after{padding-top:50px}
