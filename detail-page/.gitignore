@@ -3,3 +3,4 @@ products/*/export/
 products/*/gen/
 common/gen/
 products/*/video/
+common/video/

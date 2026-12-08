@@ -43,6 +43,7 @@ SLOTS = {
     "label":    ("12 라벨 증거", "이 제품 라벨 클로즈업 — 작업일자 보이게", "4/3", "제품", False),
     "raw3":     ("13 타사 비교", "받았을 때 모습 그대로 (포장 뜯어 접시 위)", "4/3", "제품", False),
     "cookgif":  ("14 조리 GIF", "굽거나 끓이는 장면 GIF (원본 그대로 사용, 4MB 넘으면 줄임)", None, "제품", False),
+    "cookgif2": ("14 조리 GIF 2", "두 번째 요리 GIF·사진 (상세형 조리법에서 gif: cookgif2)", None, "제품", True),
     "haccpgif": ("15 HACCP GIF", "작업장 GIF", None, "공용", False),
     "cert":     ("15 인증서", "HACCP 인증서 (성함·생년월일 가림)", None, "공용", False),
     "pack1":    ("16 포장", "포장 사진 1 (정사각으로 잘림)", "1/1", "공용 가능", False),
