@@ -15,9 +15,9 @@ main_copy: 썰 필요 없이,<br>바로 볶는 제육 고기
 trust:
   keyword: 제육볶음용 돼지고기
   keyword_rank: ""
-  rating: ""
+  rating: "4.75"
   review_count: ""
-  discount: ""
+  discount: "53"
 
 hook:
   number: 3mm
@@ -142,7 +142,7 @@ qa:
 cta_title: 오늘 저녁은<br>제육볶음 어때요?
 
 storage:
-  shelf_life: ""
+  shelf_life: 개봉 후 일주일 이내   # 사용자 표기 그대로 (2026-12-08)
 notice:
   maker: 스미스필드 (Smithfield Foods, 미국)
   importer: ""
