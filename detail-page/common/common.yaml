@@ -44,7 +44,7 @@ local:
     <strong>손님은 다시 찾아온다는 것.</strong>
 
 # ■ 06 아빠·아들 일러스트 (그림 아래 한 줄, 비우면 그림만)
-family_caption: ""
+family_caption: 우리 가족이 먹을 고기인가.<br>30년째, 아버지의 기준은<br><strong>그것 하나입니다.</strong>   # 사용자 일러스트 배너 문구
 
 # ■ 07 믿어도 되는 제품일까요 — 숫자 3칸
 trust3:
