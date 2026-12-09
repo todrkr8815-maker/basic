@@ -238,13 +238,13 @@ class Page:
     def s04_reviews(self):
         t = self.g("trust")
         rating, cnt = str(t.get("rating", "")).strip(), str(t.get("review_count", "")).strip()
-        cards = []
+        cards, mx = [], max(2, int(self.g("reviews_max") or 2))  # 보여 줄 후기 수 (기본 2, 제품별 reviews_max)
         for n in (1, 2):
             f = self.find(f"review{n}")
             if f:
                 cards.append(f'<div class="rv shot">{self.img(f"review{n}")}</div>')
-        if len(cards) < 2:
-            for r in (self.g("reviews") or [])[: 2 - len(cards)]:
+        if len(cards) < mx:
+            for r in (self.g("reviews") or [])[: mx - len(cards)]:
                 stars = "★" * int(r.get("stars", 5))
                 hl = f'<p class="rv-hl">“{r["highlight"]}”</p>' if r.get("highlight") else ""
                 cards.append(f'<div class="rv"><p class="stars">{stars}</p>{hl}<p>{r.get("text","")}</p>'
