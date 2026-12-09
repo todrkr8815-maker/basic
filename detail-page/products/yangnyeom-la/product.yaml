@@ -58,7 +58,7 @@ hook:
     - 연육제·식용본드<br>넣지 않아요
 
 # 08 원료 GIF (img/origin.gif) — 사용자 영상 IMG_7879 (손질 끝난 갈비 트레이), 문구 띠 없음 → GIF라서 섹션을 나눠 넣음
-#   python3 video_gif.py products/yangnyeom-la/video/origin_IMG_7879.mov products/yangnyeom-la/img/origin.gif --y 0.5 --max 6 --speed 1.5 --red 0.1 --colors 80 --lossy 140
+#   python3 video_gif.py products/yangnyeom-la/video/origin_IMG_7879.mov products/yangnyeom-la/img/origin.gif --y 0.5 --max 4.6 --speed 1 --red 0.1 --colors 80 --lossy 140   (사용자 요청 2026-12-09: 1.5배 → 1배로 느리게)
 # 09 손질 과정 GIF 5단계 — 원본 영상은 video/ (git 제외), 4MB 넘지 않게 --colors 80 --lossy 140
 #   1 세절 (la갈비_작업영상5):  video_gif.py .../video/work1_saejeol.mp4 .../img/workgif1.gif --step 1 --text "갈비를 기계로<br>뼈째 얇게 잘라요" --max 8.5 --speed 1.5 --red 0.1
 #   2 떡지방 (IMG_0187):        video_gif.py .../video/jibang_IMG_0187.mov .../img/workgif2.gif --step 2 --text "뭉친 떡지방은 칼로<br>하나하나 떼어 내요" --max 7.5 --speed 1.5 --red 0.1
