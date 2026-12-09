@@ -234,3 +234,4 @@ strong{font-weight:800}
 /* 08 원료 사진이 GIF일 때 (섹션을 나눔) */
 .s-origin:has(+ .full){padding-bottom:50px}
 .s-origin-after{padding-top:50px}
+.tw small{display:block;font-size:24px;line-height:1.45;color:var(--soft);margin-top:10px}

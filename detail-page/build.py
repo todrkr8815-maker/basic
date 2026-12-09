@@ -464,16 +464,20 @@ class Page:
 
     def keep_line(self):
         """Q&A 보관 답의 기한 문장"""
-        return (f"냉동실에서는 {self.frozen()},<br>냉장실로 옮겨 녹인 뒤에는 {self.thaw()}일 안에 드세요.<br>"
+        after = self.g("storage.thawed_text") or f"{self.thaw()}일 안에 드세요"
+        return (f"냉동실에서는 {self.frozen()},<br>냉장실로 옮겨 녹인 뒤에는 {after}.<br>"
                 f"제조일은 포장 라벨에 찍혀 있어요.")
 
     def shelf_notice(self):
         term = self.g("storage.term") or "소비기한"
         return (f"{term}: 냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>"
-                f"냉장실에서 해동한 뒤 {self.thaw()}일 이내")
+                + (f"냉장실에서 해동한 뒤 {self.g('storage.thawed_text')}" if self.g("storage.thawed_text")
+                   else f"냉장실에서 해동한 뒤 {self.thaw()}일 이내"))
 
     def keep_notice(self):
-        return f"냉동 {self.g('freeze')} 보관<br>냉장 해동 후 {self.thaw()}일 이내 섭취<br>해동 후 재냉동 금지"
+        after = (f"냉장 해동 후 {self.g('storage.thawed_text')}" if self.g("storage.thawed_text")
+                 else f"냉장 해동 후 {self.thaw()}일 이내 섭취")
+        return f"냉동 {self.g('freeze')} 보관<br>{after}<br>해동 후 재냉동 금지"
 
     def thaw(self):
         return self.g("storage.thawed_days") or self.g("thaw_days")[self.g("kind", "pork")]
@@ -522,7 +526,8 @@ class Page:
             ("제조연월일, 소비기한 또는 품질유지기한", f"제조연월일: 포장 라벨에 표기<br>{self.shelf_notice()}"),
             ("포장단위별 내용물의 용량(중량), 수량", n.get("amount") or self.v("weight", "18", "중량")),
             ("원재료명 및 함량", n.get("ingredients") or self.need("18", "원재료명 및 함량")),
-            ("영양성분", n.get("nutrition") or self.need("18", "영양성분 (표시 대상 아니면 '해당 없음')")),
+            *([] if n.get("nutrition") is False else
+              [("영양성분", n.get("nutrition") or self.need("18", "영양성분 (표시 대상 아니면 '해당 없음', 줄을 빼려면 false)"))]),
             ("유전자변형식품에 해당하는 경우의 표시", n.get("gmo") or self.need("18", "유전자변형식품 표시 여부")),
             ("소비자안전을 위한 주의사항", n.get("caution") or self.need("18", "주의사항")),
             ("수입식품에 해당하는 경우", n.get("imported_food") or "해당 없음 (국내 제조)"),

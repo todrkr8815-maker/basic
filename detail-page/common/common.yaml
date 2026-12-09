@@ -137,7 +137,7 @@ haccp_copy:
 # ■ 16 포장 아래 해동·보관 안내 (모든 제품 공통)
 #   사용자(2026-12-08): 먹으려면 미리 냉장고 자연해동이 가장 좋고, 두고 먹으려면 냉동실. 라벨: 해동 후 재냉동 금지
 thaw_guide:
-  title: 받으시면<br>이렇게 두세요
+  title: 받으시면 이렇게 두세요
   items:
     # {thawed} = 냉장 해동 후 n일, {frozen} = 제품 yaml storage.frozen
     - big: 곧 드실 거면
