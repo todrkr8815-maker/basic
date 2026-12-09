@@ -307,8 +307,16 @@ class Page:
         pts = self.g("points.items") or []
         pts_html = (self.items(self.g("points.format", "grid"), pts) if pts
                     else self.need("09", "차별점 3칸 (points.items)"))
-        bubs = "".join(f'<p class="bb b{n}">{b}</p>' for n, b in enumerate((self.g("hook.bubbles") or [])[:3]))
-        if not self.g("hook.bubbles"):
+        if pts and self.g("points.format", "grid") == "grid":
+            pts_html = self.items("grid", pts, cols=min(len(pts), 3))
+        # hook.none: 사진 없이 "없다"를 크게 강조하는 칸 (예: 無 연육제·식용본드) — 차별점 칸 위에 따로
+        nn = self.g("hook.none")
+        none_html = (f'<div class="nobox mt-l"><p class="nobig">{nn.get("big", "無")}</p>'
+                     f'<p class="notitle">{nn.get("title", "")}</p><p>{nn.get("text", "")}</p></div>') if nn else ""
+        # hook.bubbles: false → 사진 위 말풍선 없음 (차별점 칸과 같은 말이 겹칠 때)
+        hb = self.g("hook.bubbles")
+        bubs = "".join(f'<p class="bb b{n}">{b}</p>' for n, b in enumerate((hb or [])[:3]))
+        if hb is None:
             bubs = f'<p class="bb b0">{self.need("09", "말풍선 문구 2~3개")}</p>'
         return (f'<section class="sec s-hook" data-label="차별점" data-sec="9">'
                 f'<p class="sub">{self.g("name")}만의 차이</p>'
@@ -316,7 +324,7 @@ class Page:
                 f'<p class="num-label">{self.g("hook.label") or self.need("09", "차별점 이름")}</p>'
                 f'<h2 class="mt">{self.v("hook.title", "09", "차별점 제목")}</h2>'
                 f'<p class="mt">{self.v("hook.text", "09", "차별점 설명")}</p>{self.quote("hook.review")}'
-                f'<div class="mt-l">{pts_html}</div>'
+                f'{none_html}<div class="mt-l">{pts_html}</div>'
                 f'<div class="proof mt-l">{self.img("proof", "sq")}{bubs}</div>'
                 f'<p class="cap">{self.v("hook.proof", "09", "증거 사진 설명")}</p></section>')
 
@@ -375,7 +383,9 @@ class Page:
 
     def s13_compare(self):
         rows = []
-        if self.g("worry.text"):
+        if self.g("compare.skip_worry"):
+            pass  # 핵심요약의 걱정과 같은 말이라 비교표에선 뺌
+        elif self.g("worry.text"):
             rows.append({"common": self.g("worry.text"), "ours": self.g("worry.answer")})
         else:
             self.need("13", "망설임 (worry)")
@@ -402,10 +412,10 @@ class Page:
     def s14_recipes(self, c, rs, tip):
         """조리법 상세형 — 요리마다 재료·양념·순서. gif: 슬롯이 있는 요리는 이름 다음에 GIF를
         .page 직계로 끼움 (GIF는 내보낼 때 원본 그대로 복사해야 해서 섹션을 둘로 나눔)."""
-        out, open_ = [], (f'<section class="sec s-cook" data-label="이렇게드세요" data-sec="14">'
-                          f'<p class="sub">추천 요리 {len(rs)}가지</p><h2>{c.get("title")}</h2>')
+        out, open_ = [], (f'<section class="sec s-cook" data-label="이렇게드세요" data-sec="14">' +
+                          (f'<p class="sub">추천 요리 {len(rs)}가지</p>' if len(rs) > 1 else "") + f'<h2>{c.get("title")}</h2>')
         for n, r in enumerate(rs, 1):
-            head = (f'<div class="rhead"><p class="st-tag">추천 {n}</p><p class="rn">{r["name"]}</p>'
+            head = (f'<div class="rhead">{f'<p class="st-tag">추천 {n}</p>' if len(rs) > 1 else ""}<p class="rn">{r["name"]}</p>'
                     f'<p class="rt">{r.get("time", "")}</p></div>')
             steps = "".join(f'<li><span class="tn">{i}</span><p>{re.sub(r"<br\s*/?>", " ", s)}</p></li>'
                             for i, s in enumerate(r.get("steps", []), 1))  # 번호 옆 한 줄로 (부피 줄임)

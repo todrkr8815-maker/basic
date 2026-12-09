@@ -26,9 +26,9 @@ proven:
       label: 명절마다 판매
     - big: 15,000개
       label: 지금까지 팔린 수
-  title: 명절마다 다시 찾던<br>그 양념 LA갈비예요
+  title: 명절 특판장에서 20년, 15,000개가 팔렸어요
   text: >-
-    1997년 청주 '대영숯불갈비'에서 쓰던 양념 그대로,<br>
+    30년 쓰던 양념 그대로,<br>
     20년 동안 하이닉스 명절 특판장에서<br>
     <strong>15,000개</strong>가 팔렸어요.<br><br>
     코로나 이후 특판장 판매 길이 막히면서<br>
@@ -52,10 +52,11 @@ hook:
     듬뿍 넣은 특제 간장 양념이에요.<br>
     <strong>너무 달지 않고, 맛있게 달아요.</strong>
   proof: 구우면 간장 양념이<br>윤기 나게 반짝여요
-  bubbles:
-    - 국내산 마늘<br>듬뿍
-    - 참깨는 으깨서<br>고소하게
-    - 연육제·식용본드<br>넣지 않아요
+  bubbles: false     # 아래 마늘·참깨 칸과 같은 말이라 뺌 (2026-12-09)
+  none:              # 사진 없이 "없다" 강조 — 마늘·참깨 칸 위
+    big: 無
+    title: 연육제·식용본드
+    text: 고기를 무르게 하거나<br>붙이는 첨가물 없어요
 
 # 08 원료 GIF (img/origin.gif) — 사용자 영상 IMG_7879 (손질 끝난 갈비 트레이), 문구 띠 없음 → GIF라서 섹션을 나눠 넣음
 #   python3 video_gif.py products/yangnyeom-la/video/origin_IMG_7879.mov products/yangnyeom-la/img/origin.gif --y 0.5 --max 4.6 --speed 1 --red 0.1 --colors 80 --lossy 140   (사용자 요청 2026-12-09: 1.5배 → 1배로 느리게)
@@ -135,13 +136,11 @@ points:
     - big: 국내산
       title: 마늘
       img: point1     # 사용자 사진 — 다진 국내산 마늘 (원본 originals/photos/garlic.jpg)
-      text: 청주 농수산물에서 받은 마늘이<br>담백하게, 잡내는 잡아요
-    - big: 으깬 참깨
-      title: 국내산 참깨
-      text: 빻아서 넣어<br>고소한 맛이 배어요
-    - big: 無
-      title: 연육제·식용본드
-      text: 고기를 무르게 하거나<br>붙이는 첨가물 없어요
+      text: 청주 농수산물에서 공수한<br>마늘을 받아서 사용합니다
+    - big: 국내산
+      title: 으깬 참깨
+      img: point2     # 사용자 사진 — 참깨 (원본 originals/photos/sesame.*)
+      text: 고소한 맛이<br>양념에 배어요
 
 # 10 — 이 제품은 건강 대신 "넉넉한 양" (단백질·효능 문구 없음)
 health:
@@ -172,11 +171,12 @@ targets:
         <strong>근사한 한 상이 차려져요.</strong>
     - who: 명절에 온 가족이 모이는 집
       text: >-
-        5kg 한 박스면 6인 가족이 두 번,<br>
+        식구가 많이 모이는 날에도<br>
         모자랄 걱정 없이<br>
         <strong>넉넉하게 구워 내요.</strong>
 
 compare:
+  skip_worry: true   # 첫 줄(무슨 고기를 썼는지…)은 핵심요약과 같은 말이라 뺌 (2026-12-09)
   title: 양념 LA갈비 사 보면<br>이런 적 있으셨죠?
   rows:
     - common: 양념이 너무 달아서<br>금방 물려요
@@ -184,7 +184,7 @@ compare:
     - common: 기름이 많아<br>구우면 반은 버려요
       ours: 지방을 하나하나<br>떼고 재웠어요
     - common: 양이 애매해서<br>한 번 먹고 끝나요
-      ours: 5kg, 6인 가족이<br>두 번 먹는 양이에요
+      ours: 5kg 넉넉한 양이라<br>여러 번 나눠 드세요
 
 cook:
   title: 이렇게 드세요
@@ -192,22 +192,13 @@ cook:
     - name: 프라이팬 구이
       gif: cookgif      # 사진도 됨 (cookgif.jpg)
       time: 10분 · 먹을 만큼
-      ingredients: 양념 LA갈비 · (있으면) 양파 · 대파
+      ingredients: 양념 LA갈비
       sauce: 따로 필요 없어요 — 양념이 되어 있어요
       steps:
         - 전날 냉장실로 옮겨<br>천천히 녹여요
         - 팬을 중불로<br>달궈요
         - 앞뒤로 3~4분씩,<br>양념이 타지 않게 뒤집어요
         - 가위로 뼈 사이를 잘라<br>담으면 끝!
-    - name: 에어프라이어 구이
-      time: 15분 · 먹을 만큼
-      ingredients: 양념 LA갈비 · 종이 호일
-      sauce: 따로 필요 없어요 — 양념이 되어 있어요
-      steps:
-        - 녹인 갈비를<br>겹치지 않게 펼쳐요
-        - 180℃에서<br>10분 구워요
-        - 뒤집어서<br>5분 더 구워요
-        - 가위로 잘라<br>담으면 끝!
   tip: 양념이 타기 쉬워요.<br>센 불보다 중불로 구워 주세요
 
 qa:
@@ -255,11 +246,11 @@ notice:
     정제수, 마늘, 사과, 설탕, 식용유, 미향, 참깨, 후추가루, 참기름
   nutrition: false  # 사용자 2026-12-09: 빼 달라 (라벨에도 영양성분 표시 없음)
   gmo: 해당 없음     # 사용자 확인
-  caution: >-
-    쇠고기, 대두, 밀 함유<br>
-    돼지고기, 대두, 밀을 사용한 제품과 같은 제조시설에서 제조<br>
-    갈비뼈가 포함된 제품이에요. 드실 때 주의하세요<br>
-    해동 후 재냉동은 삼가 주세요
+  caution: >-     # 라벨 문구 그대로 (사용자 2026-12-09)
+    개봉 후 빠른 시일 내에 섭취하시기 바랍니다.<br>
+    이미 냉동을 거친 제품으로 해동 후 재냉동은 삼가해주세요.<br>
+    본 제품은 돼지고기, 대두, 밀을 사용한 제품과 같은 제조시설에서 제조하고 있습니다.<br>
+    갈비 뼈가 포함된 제품으로 섭취 시 주의하세요.
   importer: false
   set: 양념 LA갈비 5kg
 

@@ -235,3 +235,9 @@ strong{font-weight:800}
 .s-origin:has(+ .full){padding-bottom:50px}
 .s-origin-after{padding-top:50px}
 .tw small{display:block;font-size:24px;line-height:1.45;color:var(--soft);margin-top:10px}
+
+/* 차별점: 사진 없이 "없다"를 강조하는 칸 (hook.none) */
+.nobox{border:4px solid var(--red);border-radius:24px;padding:48px 40px 52px}
+.nobox .nobig{font-size:120px;line-height:1;font-weight:900;color:var(--red)}
+.nobox .notitle{font-size:51px;font-weight:900;line-height:1.25;margin:18px 0 14px}
+.nobox p:last-child{font-size:25px;line-height:1.5}
