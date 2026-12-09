@@ -349,7 +349,7 @@ class Page:
         body = self.items(t.get("format", "bubble"), its, cols=2) if its else self.need("11", "추천 대상 2종")
         raw4 = self.img("raw4", "wide") if self.find("raw4") else self.ph("raw4")
         return (f'<section class="sec s-target" data-label="추천대상" data-sec="11">'
-                f'<h2>{t.get("title")}</h2><div class="mt-l">{raw4}</div><div class="mt-l">{body}</div></section>')
+                f'<h2>{t.get("title") or "이런 분께 추천드립니다"}</h2><div class="mt-l">{raw4}</div><div class="mt-l">{body}</div></section>')
 
     def s12_factory(self):
         f = self.g("factory")

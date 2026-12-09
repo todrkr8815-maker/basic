@@ -89,10 +89,10 @@ health:
 # ■ 6. 11 추천 대상 2종 — format은 points와 다르게
 targets:
   format: bubble
-  title: 이런 분께<br>권해요
+  title: 이런 분께 추천드립니다   # 제목은 한 줄로 길게 쓰는 게 기본 (사용자 2026-12-09)
   items: []
-#  - who: 아이 반찬 고민하는 집
-#    text: 한 번 구워 두면<br>사흘 반찬이 돼요
+#  - who: 아이 반찬 고민하는 집          ← 누가, 어떤 상황인지 구체적으로
+#    text: 한 번 구워 두면<br>사흘 반찬이 돼요<br><strong>핵심 한 줄</strong>   ← 2~3줄로 넉넉하게
 
 # ■ 13 타사 비교 (흔한 경험 vs 김고기) — 첫 줄은 worry가 자동으로 들어감
 compare:

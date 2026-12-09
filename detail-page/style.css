@@ -122,11 +122,12 @@ strong{font-weight:800}
 .bb.b1::after{left:auto;right:44px}
 
 /* 형식 4가지: 말풍선 / 비교표 / 세로 타임라인 (그리드는 위) */
-.chats{display:flex;flex-direction:column;gap:30px}
-.chat{max-width:600px}.chat.l{align-self:flex-start}.chat.r{align-self:flex-end}
-.chat .who{font-size:25px;font-weight:700;margin-bottom:10px}
+.chats{display:flex;flex-direction:column;gap:46px}
+.chat{max-width:760px}.chat.l{align-self:flex-start}.chat.r{align-self:flex-end}
+.chat .who{font-size:30px;font-weight:800;margin-bottom:14px}
 .bbig{font-weight:900}
-.bub{position:relative;border:3px solid var(--ink);border-radius:34px;padding:28px 34px;background:#fff}
+.bub{position:relative;border:3px solid var(--ink);border-radius:44px;padding:40px 50px;background:#fff}
+.bub p{font-size:34px;line-height:1.5}
 .chat.l .bub{border-top-left-radius:4px}.chat.r .bub{border-top-right-radius:4px;background:#111;color:#fff}
 .vt{width:100%;border-collapse:collapse;border-top:3px solid var(--ink)}
 .vt th,.vt td{padding:28px 12px;border-bottom:1px solid var(--line);font-size:24px;line-height:1.55;text-align:center;vertical-align:middle}
