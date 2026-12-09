@@ -23,17 +23,22 @@ W, VH = 860, 1075          # 4:5 영상 부분
 RED, INK = (216, 27, 32), (17, 17, 17)
 
 
-def meat_red(im, amt):
-    """보라·자줏빛으로 칙칙한 생고기만 빨강 쪽으로 돌리고 채도를 올림.
-    채도가 낮은 흰 지방·도마·스테인리스, 파란 장갑은 그대로 둠 (--red와 달리 흰 바탕이 분홍으로 물들지 않음)."""
+def meat_red(im, sat, lo=14):
+    """칙칙한 생고기(보라·회색빛)만 골라 정육 사진 같은 선홍색으로 맞춤.
+    sat: 고기 채도를 몇 배로 (3.4 = 보통, 4.5 = 얼어서 허연 고기). lo: 이 채도 아래(흰 지방·도마·스테인리스)는 거의 안 건드림.
+    색상은 빨강 쪽으로 75% 당기고, 조금 어둡게 해서 깊은 붉은색으로. 파란 장갑·통은 그대로."""
     import numpy as np
+    from PIL import ImageFilter
     hsv = np.asarray(im.convert("HSV")).astype(np.float32)
     h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    inr = (h >= 190) | (h <= 12)                       # 보라~빨강 (PIL 색상 0~255)
-    w = np.clip((s - 18) / 45, 0, 1) * inr * amt       # 거의 흰색은 0
-    h = np.mod(np.where(h >= 190, h + (256 - h) * 0.55 * w, h), 256)
-    s = np.clip(s * (1 + 0.9 * w), 0, 255)
-    v = np.clip(v * (1 + 0.06 * w), 0, 255)
+    hd = np.where(h >= 128, h - 256, h)                          # 0 = 빨강, 음수 = 보라·자주
+    band = np.clip(1 - (np.abs(hd) - 22) / 18, 0, 1)
+    band = np.maximum(band, ((hd < -22) & (hd > -75)) * 1.0)
+    w = np.clip((s - lo) / (22 if lo < 12 else 30), 0, 1) * band
+    w = np.asarray(Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32) / 255
+    h = np.mod(hd + (3 - hd) * 0.75 * w, 256)
+    s = np.clip(s * (1 + (sat - 1) * w), 0, 255)
+    v = np.clip(v * (1 - 0.18 * w), 0, 255)
     return Image.fromarray(np.stack([h, s, v], -1).astype(np.uint8), "HSV").convert("RGB")
 
 
@@ -64,7 +69,8 @@ def main():
     ap.add_argument("--colors", type=int, default=96)
     ap.add_argument("--lossy", type=int, default=110)
     ap.add_argument("--red", type=float, default=0.0, help="고기 붉은 기 올리기 (0.1 = 10%%)")
-    ap.add_argument("--meat", type=float, default=0.0, help="칙칙한 고기만 붉게 (1.2 권장, 흰 지방·바탕은 그대로)")
+    ap.add_argument("--meat", type=float, default=0.0, help="칙칙한 고기만 정육 사진 색으로 (채도 배수: 3.4 보통, 4.5 언 고기)")
+    ap.add_argument("--meat-lo", type=float, default=14, help="--meat가 건드리지 않을 채도 (얼어서 허연 고기는 8)")
     ap.add_argument("--scale", type=float, default=1.0, help="영상 크기 (0.5 = 절반, 가로 860 흰 바탕 가운데)")
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
@@ -91,7 +97,7 @@ def main():
                 r, g, b_ = fr.split()
                 fr = Image.merge("RGB", (r.point(lambda v: min(255, round(v * (1 + a.red * 0.5)))), g, b_))
             if a.meat:
-                fr = meat_red(fr, a.meat)
+                fr = meat_red(fr, a.meat, a.meat_lo)
             if a.scale != 1:
                 fr = fr.resize((vw, vh), Image.LANCZOS)
             im.paste(fr, ((W - vw) // 2, 0))

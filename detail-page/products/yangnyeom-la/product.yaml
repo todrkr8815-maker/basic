@@ -60,8 +60,8 @@ hook:
 # 08 원료 GIF (img/origin.gif) — 사용자 영상 IMG_7879 (손질 끝난 갈비 트레이), 문구 띠 없음 → GIF라서 섹션을 나눠 넣음
 #   python3 video_gif.py products/yangnyeom-la/video/origin_IMG_7879.mov products/yangnyeom-la/img/origin.gif --y 0.5 --max 4.6 --speed 1 --red 0.1 --colors 80 --lossy 140   (사용자 요청 2026-12-09: 1.5배 → 1배로 느리게)
 # 09 손질 과정 GIF 5단계 — 원본 영상은 video/ (git 제외), 4MB 넘지 않게 --colors 80 --lossy 140
-#   1 세절 (la갈비_작업영상5):  video_gif.py .../video/work1_saejeol.mp4 .../img/workgif1.gif --step 1 --text "갈비를 기계로<br>뼈째 얇게 잘라요" --max 8.5 --speed 1.5 --meat 2   (2026-12-09 칙칙해서 고기만 붉게)
-#   2 떡지방 (IMG_0187):        video_gif.py .../video/jibang_IMG_0187.mov .../img/workgif2.gif --step 2 --text "뭉친 떡지방은 칼로<br>하나하나 떼어 내요" --max 7.5 --speed 1.5 --meat 1.3
+#   1 세절 (la갈비_작업영상5):  video_gif.py .../video/work1_saejeol.mp4 .../img/workgif1.gif --step 1 --text "갈비를 기계로<br>뼈째 얇게 잘라요" --max 8.5 --speed 1.5 --meat 4.5 --meat-lo 8   (2026-12-09 정육 사진 색으로 — 언 고기라 세게)
+#   2 떡지방 (IMG_0187):        video_gif.py .../video/jibang_IMG_0187.mov .../img/workgif2.gif --step 2 --text "뭉친 떡지방은 칼로<br>하나하나 떼어 내요" --max 7.5 --speed 1.5 --meat 3.4
 #   3 마늘 (IMG_7735):          video_gif.py .../video/garlic_IMG_7735.mov .../img/workgif3.gif --step 3 --text "국내산 깐마늘을<br>다져서 듬뿍 넣어요" --y 0.5 --max 4.2 --speed 1 --colors 80 --lossy 140
 #   4 양념 만들기 (IMG_7882):   video_gif.py .../video/sauce_IMG_7882.mov .../img/workgif4.gif --step 4 --text "간장에 마늘·참깨를 섞어<br>특제 양념을 만들어요" --y 0.5 --max 5 --speed 1.5 --colors 80 --lossy 140
 #   5 양념 붓기 (IMG_7883):     video_gif.py .../video/pour_IMG_7883.mov .../img/workgif5.gif --step 5 --text "30년 수제 양념에 버무려<br>24시간 냉장 숙성해요" --y 0.5 --max 6 --speed 1.5 --red 0.1 --colors 80 --lossy 140
