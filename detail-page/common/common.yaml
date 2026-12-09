@@ -16,7 +16,7 @@ ship:
 pack_items: [진공포장, 아이스팩, 아이스박스]
 freeze: -18℃ 이하
 thaw_days: {beef: 3, pork: 5}
-return_days: 2
+return_days: 5
 phone: 043-235-0199
 # HACCP 사실 기록용 — 페이지에는 쓰지 않음 (사용자 2026-12-08: 인증서 이미지만, 번호·연도·CCP 등 상세 정보 기입 금지.
 #   대신 소비자가 이 인증으로 어떤 고기를 받는지 표현 → haccp_copy)
