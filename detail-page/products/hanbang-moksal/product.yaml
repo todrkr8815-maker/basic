@@ -174,19 +174,21 @@ cta_title: 오늘 저녁은 1+ 목살 구이 어떠세요?
 # 냉장 상품 — 보관 문구 전부 냉장 기준
 storage:
   mode: chilled
-  chilled: 제조일로부터 7일      # 사용자 2026-12-14
-  chilled_note: 여름철에는 더 빨리 상할 수 있어요.<br>개봉 후에는 가급적 빨리 드세요.
+  # 2026-12-14 사용자: 다른 냉장 목살과 똑같이 — 진공포장 목살(반한돈 등)은 "제조일로부터 냉장 30일",
+  #   개봉 후는 일수 없이 "반드시 냉장 보관, 가급적 빨리 섭취"(도드람 등). 우리 라벨도 11-18 → 12-19
+  chilled: 제조일로부터 약 30일
+  chilled_note: 개봉 후에는 반드시 냉장 보관하고 가급적 빨리 드세요.<br>여름철에는 더 빨리 상할 수 있어요.
 
 # 냉장육 — 냉동 안내 없음 (사용자: 냉장 상태로 두고 먹는 게 가장 좋음)
 thaw_guide:
   title: 받으시면 이렇게 두세요
   items:
     - big: 받자마자
-      text: 바로 <strong>냉장실</strong>에 넣어 주세요.<br><strong>{chilled}</strong> 안에 드세요.
+      text: 바로 <strong>냉장실</strong>에 넣어 주세요.<br>진공포장 그대로<br><strong>{chilled}</strong> 안에 드세요.
     - big: 받은 날 나눠 두세요
       text: 2kg 한 팩이에요.<br><strong>한 번 드실 만큼</strong> 나눠<br>랩·지퍼백에 공기를 빼고 싸 두세요.
     - big: 개봉 후에는
-      text: <strong>가급적 빨리</strong> 드세요.<br>냉장 상태로 두고 드시는 게<br>가장 좋아요.
+      text: 반드시 <strong>냉장 보관</strong>하고<br><strong>가급적 빨리</strong> 드세요.
   note: 여름철에는 더 빨리 상할 수 있어요.
 
 qa_common:
