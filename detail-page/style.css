@@ -186,6 +186,8 @@ strong{font-weight:800}
 /* 16 해동·보관 안내 */
 .thaw{padding-top:60px;border-top:3px solid var(--ink)}
 .tws{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tws:has(> .tw:nth-child(3):last-child){grid-template-columns:1fr 1fr 1fr;gap:14px}
+.tws:has(> .tw:nth-child(3):last-child) .tw{padding:32px 10px}
 .tw{border:2px solid var(--ink);padding:36px 16px}
 .tw p{font-size:24px;line-height:1.55}
 .tw .hb-big{font-size:30px}
