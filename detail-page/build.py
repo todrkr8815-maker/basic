@@ -251,7 +251,9 @@ class Page:
                              f'<p class="who">{r.get("who","")} · {r.get("date","")}</p></div>')
         while len(cards) < 2:
             cards.append(f'<div class="rv">{self.need("04", f"실제 후기 {len(cards)+1} (캡처 review{len(cards)+1}.jpg 또는 원문)")}</div>')
-        head = (f'<h2>최근 6개월 평점<br><em>{rating}</em></h2><p class="stars big">★★★★★</p>'
+        mnum = re.match(r"\d+(\.\d+)?", rating)
+        nstar = min(5, max(1, int(float(mnum.group(0)) + 0.5))) if mnum else 5  # 4.0점대 → ★4개, 4.75 → ★5개
+        head = (f'<h2>최근 6개월 평점<br><em>{rating}</em></h2><p class="stars big">{"★" * nstar}</p>'
                 if rating else f'<h2>최근 6개월 평점</h2>{self.need("04", "평점")}')
         foot = f"<p class=meta>리뷰 {cnt}개 기준</p>" if cnt else ""
         return (f'<section class="sec s-rev" data-label="실구매후기" data-sec="4">'
@@ -483,8 +485,9 @@ class Page:
     def keep_line(self):
         """Q&A 보관 답의 기한 문장"""
         if self.chilled_mode():
-            return (f"냉장실에서는 {self.chilled()} 안에 드세요.<br>"
-                    f"바로 안 드실 거면 냉동실에 넣어 주세요.<br>제조일은 포장 라벨에 찍혀 있어요.")
+            note = self.g("storage.chilled_note")
+            return (f"냉장실에서 {self.chilled()} 안에 드세요.<br>"
+                    + (f"{note}<br>" if note else "") + "제조일은 포장 라벨에 찍혀 있어요.")
         after = self.g("storage.thawed_text") or f"{self.thaw()}일 안에 드세요"
         return (f"냉동실에서는 {self.frozen()},<br>냉장실로 옮겨 녹인 뒤에는 {after}.<br>"
                 f"제조일은 포장 라벨에 찍혀 있어요.")
@@ -492,14 +495,16 @@ class Page:
     def shelf_notice(self):
         term = self.g("storage.term") or "소비기한"
         if self.chilled_mode():
-            return f"{term}: 냉장 보관 시 {self.chilled()} 이내 (정확한 날짜는 포장 라벨에 표기)"
+            note = self.g("storage.chilled_note")
+            return (f"{term}: 냉장 보관 시 {self.chilled()} 이내 (정확한 날짜는 포장 라벨에 표기)"
+                    + (f"<br>{note}" if note else ""))
         return (f"{term}: 냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>"
                 + (f"냉장실에서 해동한 뒤 {self.g('storage.thawed_text')}" if self.g("storage.thawed_text")
                    else f"냉장실에서 해동한 뒤 {self.thaw()}일 이내"))
 
     def keep_notice(self):
         if self.chilled_mode():
-            return "냉장 보관<br>바로 드시지 않으면 냉동 보관<br>해동 후 재냉동 금지"
+            return "냉장 보관<br>개봉 후 가급적 빨리 섭취"
         after = (f"냉장 해동 후 {self.g('storage.thawed_text')}" if self.g("storage.thawed_text")
                  else f"냉장 해동 후 {self.thaw()}일 이내 섭취")
         return f"냉동 {self.g('freeze')} 보관<br>{after}<br>해동 후 재냉동 금지"
