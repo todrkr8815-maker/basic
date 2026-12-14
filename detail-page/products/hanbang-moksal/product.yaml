@@ -156,7 +156,6 @@ cook:   # 조리 시간은 Claude 초안 — 실제와 다르면 고쳐 주세�
   title: 이렇게 드세요
   recipes:
     - name: 프라이팬 구이
-      img: cook_pan   # 사용자 2026-12-14 (채팅 이미지 46 — 움직이는 원본 파일이 오면 GIF로 교체)
       time: 약 8분 · 1cm 구이용
       text: 포장 뜯어 바로 팬에 올려요.<br>앞뒤로 3~4분씩 구우면<br><strong>간편하게 한 끼 끝!</strong>
     - name: 숯불 구이
