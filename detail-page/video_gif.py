@@ -42,6 +42,26 @@ def meat_red(im, sat, lo=14):
     return Image.fromarray(np.stack([h, s, v], -1).astype(np.uint8), "HSV").convert("RGB")
 
 
+def tasty(im, sat=1.7, warm=1.0):
+    import numpy as np
+    from PIL import ImageFilter
+    """구운 고기·생고기를 맛있어 보이게 (조리 영상용). 고기만(빨강·주황·분홍·보라) 채도↑, 보라·분홍은 빨강 쪽으로, 익은 부분은 노릇하게. 회색 팬·흰 버섯은 거의 그대로."""
+    hsv=np.asarray(im.convert('HSV')).astype(np.float32); h,s,v=hsv[...,0],hsv[...,1],hsv[...,2]
+    hd=np.where(h>=128,h-256,h)                      # 0=빨강, 21≈주황, 음수=보라
+    band=((hd>-60)&(hd<34))*1.0
+    w=np.clip((s-12)/30,0,1)*band*np.clip((v-50)/60,0,1)
+    w=np.asarray(Image.fromarray((w*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)/255
+    tgt=np.where(hd<6,4.0,hd)                        # 보라·분홍 → 빨강, 주황·노랑은 그대로
+    h=np.mod(hd+(tgt-hd)*0.6*w,256)
+    s=np.clip(s*(1+(sat-1)*w)+10*w*warm,0,255)
+    v=np.clip(v*(1+0.04*w),0,255)
+    out=Image.fromarray(np.stack([h,s,v],-1).astype(np.uint8),'HSV').convert('RGB')
+    r,g,b=[np.asarray(c).astype(np.float32) for c in out.split()]
+    r=np.clip(r*1.03,0,255); b=np.clip(b*0.96,0,255)  # 살짝 따뜻하게
+    out=Image.merge('RGB',[Image.fromarray(x.astype(np.uint8)) for x in (r,g,b)])
+    return ImageEnhance.Contrast(out).enhance(1.08)
+
+
 def band(step, text):
     lines = [s.strip() for s in re.split(r"<br\s*/?>", text) if s.strip()]
     f, fs = ImageFont.truetype(str(FONT), 32), ImageFont.truetype(str(FONT_B), 26)
@@ -70,6 +90,7 @@ def main():
     ap.add_argument("--lossy", type=int, default=110)
     ap.add_argument("--red", type=float, default=0.0, help="고기 붉은 기 올리기 (0.1 = 10%%)")
     ap.add_argument("--meat", type=float, default=0.0, help="칙칙한 고기만 정육 사진 색으로 (채도 배수: 3.4 보통, 4.5 언 고기)")
+    ap.add_argument("--tasty", type=float, default=0.0, help="조리 영상을 맛있어 보이게: 구운 곳은 노릇, 생고기는 붉게 (채도 배수 1.7 보통)")
     ap.add_argument("--meat-lo", type=float, default=14, help="--meat가 건드리지 않을 채도 (얼어서 허연 고기는 8)")
     ap.add_argument("--scale", type=float, default=1.0, help="영상 크기 (0.5 = 절반, 가로 860 흰 바탕 가운데)")
     a = ap.parse_args()
@@ -98,6 +119,8 @@ def main():
                 fr = Image.merge("RGB", (r.point(lambda v: min(255, round(v * (1 + a.red * 0.5)))), g, b_))
             if a.meat:
                 fr = meat_red(fr, a.meat, a.meat_lo)
+            if a.tasty:
+                fr = tasty(fr, a.tasty)
             if a.scale != 1:
                 fr = fr.resize((vw, vh), Image.LANCZOS)
             im.paste(fr, ((W - vw) // 2, 0))

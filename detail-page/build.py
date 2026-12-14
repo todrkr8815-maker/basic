@@ -170,7 +170,8 @@ class Page:
         if fmt == "table":
             rows = "".join(
                 f'<tr><th>{f"<em>{i.get("big")}</em><br>" if i.get("big") else ""}{i.get("title","")}</th>'
-                f'<td>{i.get("text","")}</td></tr>' for i in items)
+                f'<td>{i.get("text","")}'
+                f'{self.img(i["img"], "vtimg", "1/1") if i.get("img") else ""}</td></tr>' for i in items)  # img: 칸 설명 사진 (선택)
             return f'<table class="vt">{rows}</table>'
         if fmt == "timeline":
             rows = "".join(
@@ -424,7 +425,7 @@ class Page:
         return (f'<section class="sec s-compare" data-label="비교" data-sec="13">'
                 f'<h2>{self.v("compare.title", "13", "비교 제목")}</h2>'
                 f'<table class="cmp mt-l"><thead><tr><th>흔한 경험</th><th class="ou">{self.g("brand")}</th></tr></thead>'
-                f'<tbody>{trs}</tbody></table>{self.quote("worry.review")}<div class="mt-l">{self.img("raw3", "wide")}</div>'
+                f'<tbody>{trs}</tbody></table>{self.quote("worry.review")}<div class="mt-l">{self.img("raw3", "wide", self.g("compare.received_ratio"))}</div>'
                 f'<p class="cap">{self.g("compare.received_cap") or "받으시면 이 모습 그대로 와요"}</p></section>')
 
     def s14_cook(self):
