@@ -208,7 +208,8 @@ class Page:
         disc = str(t.get("discount", "")).strip()
         cells = [
             (f"★ {rating}" if rating else self.need("02", "평점"), "최근 6개월<br>실제 평점"),
-            (f"{disc}%" if disc else self.need("02", "할인율"), "공장직영<br>할인"),
+            ((t["badge2"]["big"], t["badge2"]["label"]) if t.get("badge2") else  # 할인율 대신 다른 칸 (선택)
+             (f"{disc}%" if disc else self.need("02", "할인율"), "공장직영<br>할인")),
             (self.v("hook.number", "02", "차별점 숫자"), self.g("hook.label") or self.need("02", "차별점 이름")),
             (self.g("ship.cutoff_short"), "평일 이 시간 전<br>당일출고"),
         ]
@@ -366,12 +367,39 @@ class Page:
         cols = "".join(f'<div class="fc">{self.img(c["slot"], "tall")}<p class="sub">{c["title"]}</p><p>{c["text"]}</p></div>'
                        for c in f["cols"])
         disc = str(self.g("trust.discount")).strip()
-        dbox = (f'<div class="disc"><p class="dv">공장직영 <em>{disc}%</em> 할인</p><p>{f["discount_text"]}</p></div>'
-                if disc else f'<div class="disc">{self.need("12", "공장직영 할인율")}</div>')
+        dr = self.g("direct")  # 할인율 대신 "중간 유통 없음" 블록 + 식당 가격 비교 (선택)
+        if dr:
+            dbox = (f'<div class="disc"><p class="dv">{dr["title"]}</p><p>{dr["text"]}</p></div>' + self.save_box())
+        else:
+            dbox = (f'<div class="disc"><p class="dv">공장직영 <em>{disc}%</em> 할인</p><p>{f["discount_text"]}</p></div>'
+                    if disc else f'<div class="disc">{self.need("12", "공장직영 할인율")}</div>')
         return (f'<section class="sec s-factory" data-label="공장직영" data-sec="12"><p class="sub">공장 직영</p>'
                 f'<h2>{f["title"]}</h2><p class="mt">{f["text"]}</p><div class="fcols mt-l">{cols}</div>'
                 f'<div class="lbl mt-l"><h3>{f["label_title"]}</h3>{self.img("label", "wide mt")}'
                 f'<p class="mt">{f["label_text"]}</p>{self.trace_guide()}</div>{dbox}</section>')
+
+    def save_box(self):
+        """식당에서 먹을 때와 비교 — save: price(판매가), portion_g, rows[{region, per}], note"""
+        sv = self.g("save")
+        if not sv:
+            return ""
+        m = re.match(r"([\d.]+)\s*(kg|g)", str(self.g("weight")))
+        grams = (float(m.group(1)) * (1000 if m.group(2) == "kg" else 1)) if m else 0
+        n = int(grams // sv.get("portion_g", 200)) if grams else 0
+        price = int(str(sv.get("price") or "0").replace(",", "") or 0)
+        won = lambda x: f"{x:,}원"
+        rows = ""
+        for r in sv.get("rows", []):
+            eat = r["per"] * n
+            saved = f'<em>{won(eat - price)}</em>' if price else self.need("12", "판매가 (save.price)")
+            rows += (f'<tr><th>{r["region"]}</th><td>{won(r["per"])} × {n}인분<br><strong>{won(eat)}</strong></td>'
+                     f'<td>{saved}</td></tr>')
+        ours = won(price) if price else self.need("12", "판매가 (save.price)")
+        return (f'<div class="save mt-l"><h3>{sv.get("title", "식당에서 먹으면 얼마일까요?")}</h3>'
+                f'<p class="mt">{self.g("weight")}이면 식당 1인분({sv.get("portion_g", 200)}g) <strong>{n}인분</strong>이에요.<br>'
+                f'김고기 {self.g("weight")} <strong>{ours}</strong></p>'
+                f'<table class="sv mt"><thead><tr><th>식당 평균</th><th>{n}인분 값</th><th>아끼는 돈</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table><p class="note">{sv.get("note", "")}</p></div>')
 
     def trace_guide(self):
         """12 라벨 아래 — 이력번호 조회 3단계 (국내/수입 자동 선택)"""
