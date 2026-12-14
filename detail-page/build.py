@@ -398,7 +398,7 @@ class Page:
         return (f'<div class="save mt-l"><h3>{sv.get("title", "식당에서 먹으면 얼마일까요?")}</h3>'
                 f'<p class="mt">{self.g("weight")}이면 식당 1인분({sv.get("portion_g", 200)}g) <strong>{n}인분</strong>이에요.<br>'
                 f'김고기 {self.g("weight")} <strong>{ours}</strong></p>'
-                f'<table class="sv mt"><thead><tr><th>식당 평균</th><th>{n}인분 값</th><th>아끼는 돈</th></tr></thead>'
+                f'<table class="sv mt"><thead><tr><th>{sv.get("head", "식당 평균")}</th><th>{n}인분 값</th><th>아끼는 돈</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table><p class="note">{sv.get("note", "")}</p></div>')
 
     def trace_guide(self):
