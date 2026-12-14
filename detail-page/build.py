@@ -431,12 +431,14 @@ class Page:
     def s14_cook(self):
         c = self.g("cook")
         rs = c.get("recipes") or []
-        cards = "".join(f'<div class="rc"><p class="rn">{r["name"]}</p><p class="sub">{r.get("time","")}</p>'
+        cards = "".join(f'<div class="rc">{self.img(r["img"], "rcimg", "16/9") if r.get("img") else ""}'  # img: 조리법 칸 사진·GIF (선택)
+                        f'<p class="rn">{r["name"]}</p><p class="sub">{r.get("time","")}</p>'
                         f'<p>{r.get("text", "")}</p></div>' for r in rs) or self.need("14", "조리법 3가지")
         tip = f'<div class="tip"><p class="sub">한 가지 팁</p><p>{c["tip"]}</p></div>' if c.get("tip") else ""
         if rs and any("steps" in r for r in rs):
             return self.s14_recipes(c, rs, tip)
-        return (self.child_img("cookgif", "조리GIF") +
+        top = "" if c.get("top_gif") is False else self.child_img("cookgif", "조리GIF")  # top_gif: false = 맨 위 조리 GIF 없음
+        return (top +
                 f'<section class="sec s-cook" data-label="이렇게드세요" data-sec="14"><h2>{c.get("title")}</h2>'
                 f'<div class="rcs mt-l">{cards}</div>{tip}</section>')
 
