@@ -308,6 +308,19 @@ class Page:
                 f'<p class="mt">{gd.get("lead", "")}</p><ol class="glad mt">{rows}</ol>{closing}</div>')
 
     def s09_hook(self):
+        return self._s09_hook() + self.s09_direct()
+
+    def direct_box(self):
+        dr = self.g("direct")
+        return f'<div class="disc"><p class="dv">{dr["title"]}</p><p>{dr["text"]}</p></div>' + self.save_box()
+
+    def s09_direct(self):
+        """direct.after: hook → 중간 유통·식당 가격 비교를 차별점 바로 뒤 섹션으로"""
+        if not (self.g("direct") and self.g("direct.after") == "hook"):
+            return ""
+        return f'<section class="sec s-direct" data-label="중간유통" data-sec="9">{self.direct_box()}</section>'
+
+    def _s09_hook(self):
         pts = self.g("points.items") or []
         pts_html = (self.items(self.g("points.format", "grid"), pts) if pts
                     else self.need("09", "차별점 3칸 (points.items)"))
@@ -370,7 +383,7 @@ class Page:
         disc = str(self.g("trust.discount")).strip()
         dr = self.g("direct")  # 할인율 대신 "중간 유통 없음" 블록 + 식당 가격 비교 (선택)
         if dr:
-            dbox = (f'<div class="disc"><p class="dv">{dr["title"]}</p><p>{dr["text"]}</p></div>' + self.save_box())
+            dbox = "" if dr.get("after") == "hook" else self.direct_box()
         else:
             dbox = (f'<div class="disc"><p class="dv">공장직영 <em>{disc}%</em> 할인</p><p>{f["discount_text"]}</p></div>'
                     if disc else f'<div class="disc">{self.need("12", "공장직영 할인율")}</div>')
@@ -388,14 +401,17 @@ class Page:
         grams = (float(m.group(1)) * (1000 if m.group(2) == "kg" else 1)) if m else 0
         n = int(grams // sv.get("portion_g", 200)) if grams else 0
         price = int(str(sv.get("price") or "0").replace(",", "") or 0)
+        fee = int(sv.get("ship_fee") or 0)  # 배송비 포함해서 비교 (선택)
+        total = price + fee
         won = lambda x: f"{x:,}원"
         rows = ""
         for r in sv.get("rows", []):
             eat = r["per"] * n
-            saved = f'<em>{won(eat - price)}</em>' if price else self.need("12", "판매가 (save.price)")
+            saved = f'<em>{won(eat - total)}</em>' if price else self.need("12", "판매가 (save.price)")
             rows += (f'<tr><th>{r["region"]}</th><td>{won(r["per"])} × {n}인분<br><strong>{won(eat)}</strong></td>'
                      f'<td>{saved}</td></tr>')
-        ours = won(price) if price else self.need("12", "판매가 (save.price)")
+        ours = (won(price) + (f'</strong> + 배송비 {won(fee)} = <strong>{won(total)}' if fee else "")) if price \
+            else self.need("12", "판매가 (save.price)")
         return (f'<div class="save mt-l"><h3>{sv.get("title", "식당에서 먹으면 얼마일까요?")}</h3>'
                 f'<p class="mt">{self.g("weight")}이면 식당 1인분({sv.get("portion_g", 200)}g) <strong>{n}인분</strong>이에요.<br>'
                 f'김고기 {self.g("weight")} <strong>{ours}</strong></p>'
