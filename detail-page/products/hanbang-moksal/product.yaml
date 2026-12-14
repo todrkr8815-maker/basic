@@ -133,6 +133,7 @@ targets:   # 초안 — 확인 필요
         <strong>냄비에 넣고 삶기만 하면 돼요.</strong>
 
 compare:   # 초안 — 확인 필요
+  received_cap: 1cm 구이용, 진공포장해서 이 모습 그대로 와요   # 사용자 2026-12-14
   skip_worry: true   # 핵심요약의 걱정과 같은 말이라 뺌
   title: 목살 사 보면 이런 적 있으셨죠?
   rows:
@@ -147,7 +148,7 @@ compare:   # 초안 — 확인 필요
 #   python3 video_gif.py products/hanbang-moksal/video/cook_IMG_2391.mov products/hanbang-moksal/img/cookgif.gif --max 5 --speed 1.1 --colors 96 --lossy 120
 # 12 라벨·13 받았을 때 (사용자 2026-12-14, 진공포장 사진 한 장):
 #   python3 mark_label.py products/hanbang-moksal/originals/photos/vacuum_label.jpg products/hanbang-moksal/img/label.jpg --crop 330,60,600,450 --date 462,228,250,30 --trace 448,325,305,34
-#   raw3 = 같은 사진 아래쪽(0,560 ~ 1512,1694) 4:3
+#   raw3 = 같은 사진 아래쪽(0,560 ~ 1512,1694) 4:3, 고기만 채도 1.6배·빨강 쪽으로 (신선하고 붉게, 사용자 2026-12-14)
 cook:   # 조리 시간은 Claude 초안 — 실제와 다르면 고쳐 주세요
   title: 이렇게 드세요
   recipes:

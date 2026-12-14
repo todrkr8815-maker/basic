@@ -425,7 +425,7 @@ class Page:
                 f'<h2>{self.v("compare.title", "13", "비교 제목")}</h2>'
                 f'<table class="cmp mt-l"><thead><tr><th>흔한 경험</th><th class="ou">{self.g("brand")}</th></tr></thead>'
                 f'<tbody>{trs}</tbody></table>{self.quote("worry.review")}<div class="mt-l">{self.img("raw3", "wide")}</div>'
-                f'<p class="cap">받으시면 이 모습 그대로 와요</p></section>')
+                f'<p class="cap">{self.g("compare.received_cap") or "받으시면 이 모습 그대로 와요"}</p></section>')
 
     def s14_cook(self):
         c = self.g("cook")
