@@ -37,6 +37,28 @@
     document.title = p.title + ' | 오즈네이쳐 칼럼';
     window.scrollTo(0, 0);
   }
+  // 네이버 블로그 최신 글 3개 (js/blog-feed.js 는 매일 자동으로 새로 만들어짐)
+  var blogBox = document.getElementById('blogLatest');
+  if (blogBox) {
+    var feed = (window.BLOG_POSTS || []).slice(0, 3);
+    if (!feed.length) {
+      var li = el('li', 'bl-empty');
+      li.appendChild(document.createTextNode('최신 글은 '));
+      var a = el('a', null, '네이버 블로그'); a.href = 'https://blog.naver.com/oznatureno1'; a.target = '_blank'; a.rel = 'noopener';
+      li.appendChild(a); li.appendChild(document.createTextNode('에서 보실 수 있습니다.'));
+      blogBox.appendChild(li);
+    }
+    feed.forEach(function (p) {
+      var li = el('li'), a = el('a');
+      a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+      var t = el('time', null, fmt(p.date)); t.dateTime = p.date;
+      a.appendChild(t); a.appendChild(el('strong', null, p.title));
+      if (p.summary) a.appendChild(el('p', null, p.summary));
+      a.appendChild(el('i', null, '블로그에서 읽기 →'));
+      li.appendChild(a); blogBox.appendChild(li);
+    });
+  }
+
   window.addEventListener('hashchange', show);
   show();
 })();

@@ -225,6 +225,29 @@ a { color: inherit; text-decoration: none; }
 .ceo .sign { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; font-size: 15px; color: var(--muted); }
 .ceo .sign strong { font-size: 24px; font-weight: 900; color: var(--ink); }
 
+/* ---------- 연혁 ---------- */
+.history { padding-top: 0; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.timeline li { position: relative; padding: 30px 22px 6px 0; }
+.timeline li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px #fff; }
+.timeline time { display: block; font-size: clamp(26px, 2.6vw, 36px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.timeline li:last-child time { color: var(--red); }
+.timeline strong { display: block; margin-top: 12px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.timeline span { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+/* ---------- 블로그 최신 글 ---------- */
+.blog-latest { margin-bottom: clamp(70px, 9vw, 120px); }
+.blog-latest .bl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+.blog-latest h2 { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; letter-spacing: -0.03em; }
+.blog-latest .bl-more { font-size: 15px; font-weight: 800; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }
+.bl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bl-grid a { display: flex; flex-direction: column; height: 100%; padding: 26px 24px 24px; border-radius: 8px; background: var(--gray); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.bl-grid a:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -22px rgba(0,0,0,.35); }
+.bl-grid time { font-size: 13px; font-weight: 700; color: var(--muted); }
+.bl-grid strong { display: block; margin-top: 8px; font-size: 19px; line-height: 1.4; font-weight: 900; letter-spacing: -0.03em; }
+.bl-grid p { margin: 10px 0 0; flex: 1; font-size: 14px; line-height: 1.65; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bl-grid i { margin-top: 16px; font-style: normal; font-size: 14px; font-weight: 800; color: var(--red); }
+.bl-empty { padding: 26px 24px; border-radius: 8px; background: var(--gray); font-size: 15px; color: var(--ink-2); }
+.bl-empty a { font-weight: 800; color: var(--ink); text-decoration: underline; }
 /* ---------- 오시는 길 / 마지막 전화 ---------- */
 .visit-box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); background: var(--gray); border-radius: 6px; overflow: hidden; }
 .visit-box .photo { min-height: 420px; }
@@ -351,6 +374,10 @@ a { color: inherit; text-decoration: none; }
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1080px) {
+  .timeline { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); margin-left: 6px; }
+  .timeline li { padding: 0 0 26px 26px; }
+  .timeline li::before { top: 6px; left: -7px; }
+  .bl-grid { grid-template-columns: 1fr; }
   .client-grid li img { max-width: 100%; }
   body { padding-top: 106px; font-size: 16px; }
   [id] { scroll-margin-top: 118px; }
