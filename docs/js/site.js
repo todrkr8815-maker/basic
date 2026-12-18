@@ -1,6 +1,9 @@
 // 오즈네이쳐 홈페이지 공통 동작
 (function () {
+  // '동작 줄이기'(윈도우 애니메이션 끄기, 아이폰 동작 줄이기)를 켠 기기에서도
+  // 영상·숫자·페이드는 그대로 보여 주고, 위아래로 움직이는 정도만 없앰
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var move = reduce ? 0 : 1;
 
   // 사진이 아직 없으면 '사진 자리' 안내를 보여 줌
   document.querySelectorAll('.photo img').forEach(function (img) {
@@ -9,8 +12,18 @@
     img.addEventListener('error', empty);
   });
 
-  // 움직임 줄이기 설정이면 첫 화면 영상 멈춤
-  if (reduce) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  // 첫 화면 영상: 소리 없이 자동 재생. 저전력 모드 등으로 자동 재생이 막히면
+  // 화면을 처음 만지거나 스크롤할 때 바로 재생
+  document.querySelectorAll('video[autoplay]').forEach(function (v) {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    function tryPlay() { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+    tryPlay();
+    v.addEventListener('canplay', tryPlay, { once: true });
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function once() { if (v.paused) tryPlay(); window.removeEventListener(ev, once); }, { passive: true });
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) tryPlay(); });
+  });
 
   // 휴대폰: 지금 페이지 메뉴가 보이도록 가로 위치 맞춤
   var nav = document.getElementById('nav');
@@ -21,7 +34,7 @@
 
   // 스크롤 등장
   var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
@@ -47,7 +60,7 @@
       if (!done) setTimeout(function () { requestAnimationFrame(tick); }, 45);
     })(start);
   }
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
@@ -57,7 +70,7 @@
   }
 
   // 주제가 바뀌는 곳의 페이드: 첫 화면이 사라지고, 큰 사진 띠가 나타났다 사라짐
-  if (!reduce) {
+  {
     var heroInner = document.getElementById('heroInner');
     var bleed = document.getElementById('bleed');
     var ticking = false;
@@ -82,12 +95,12 @@
         var leave = ease(clamp((r.bottom - headH) / (vh * 0.32)));
         var o = Math.min(enter, leave);
         el.style.opacity = o.toFixed(3);
-        el.style.transform = 'translateY(' + ((1 - enter) * 48 - (1 - leave) * 24).toFixed(1) + 'px)';
+        el.style.transform = 'translateY(' + (((1 - enter) * 48 - (1 - leave) * 24) * move).toFixed(1) + 'px)';
       });
       if (heroInner) {
         var p = clamp((window.scrollY - vh * 0.2) / (vh * 0.7));
         heroInner.style.opacity = 1 - p;
-        heroInner.style.transform = 'translateY(' + (-50 * p) + 'px)';
+        heroInner.style.transform = 'translateY(' + (-50 * p * move) + 'px)';
       }
       if (bleed) {
         var r = bleed.getBoundingClientRect();

@@ -340,7 +340,7 @@ a { color: inherit; text-decoration: none; }
 .reveal.d1 { transition-delay: .12s; } .reveal.d2 { transition-delay: .24s; } .reveal.d3 { transition-delay: .36s; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal { transform: none; }
 }
 
 /* ---------- 반응형 ---------- */
