@@ -37,16 +37,10 @@ body { font-family: "Pretendard", sans-serif; color: var(--ink); word-break: kee
 .by small { display: block; font-size: 25px; font-weight: 600; color: var(--mute); }
 .by b { display: block; margin-top: 6px; font-size: 34px; font-weight: 800; }
 
-/* 사진: 배경과 이어지게 가장자리를 흐리게 */
+/* 사진: 가장자리 흐림(페이드) 없이 또렷한 사각형 (사용자 지시 2026-12-21: 페이드 디자인 별로) */
 .photo { position: absolute; z-index: 1; background-size: cover; background-position: center; }
-.photo.fade {
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-}
-.photo.fade-top {
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
-          mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
-}
+.photo.fade, .photo.fade-top { -webkit-mask-image: none; mask-image: none; }
+.card.photo-bottom .mark { color: #fff; }  /* 아래쪽을 사진이 꽉 채운 카드 */
 .photo.bleed { left: 0; right: 0; bottom: 0; }
 
 /* 실전 팁: 상자 없이 얇은 선 + 한 줄 */
