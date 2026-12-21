@@ -175,35 +175,46 @@ def window(now: datetime, anchor_hour: int, scheduled: bool) -> tuple[datetime, 
     return max(start, end - timedelta(days=7)), end  # API 조회기간 최대 7일 (가이드 v1.3)
 
 
+ABORT_MSG = "연속 실패로 조회를 중단했습니다."
+
+
 def collect(cfg: dict, key: str, start: datetime, end: datetime, mock: str | None) -> tuple[list[dict], list[str]]:
     bgn, fin = start.strftime("%Y%m%d%H%M"), end.strftime("%Y%m%d%H%M")
-    errors: list[str] = []
     found: dict[str, dict] = {}
-    streak = 0
+    tasks = [(kind, op, word) for words in cfg["keywords"].values() for word in words for kind, op in OPS.items()]
 
-    for words in cfg["keywords"].values():
-        for word in words:
-            for kind, op in OPS.items():
-                params = {"inqryDiv": "1", "inqryBgnDt": bgn, "inqryEndDt": fin, "bidNtceNm": word}
-                try:
-                    rows = fetch_all(op, params, key, mock)
-                except ApiError as e:
-                    errors.append(f"{kind}/{word}: {e}")
-                    streak += 1
-                    if streak >= 3 or "SERVICE_KEY" in str(e) or "HTTP 4" in str(e):
-                        errors.append("연속 실패로 조회를 중단했습니다.")
-                        return list(found.values()), errors
-                    continue
-                streak = 0
-                for it in rows:
-                    no = it.get("bidNtceNo")
-                    if not no:
-                        continue
-                    it["_kind"] = kind
-                    prev = found.get(no)
-                    if prev and (prev.get("bidNtceOrd") or "") >= (it.get("bidNtceOrd") or ""):
-                        continue  # 같은 공고는 차수 높은(정정) 것만 남김
-                    found[no] = it
+    def add(rows: list[dict], kind: str) -> None:
+        for it in rows:
+            no = it.get("bidNtceNo")
+            if not no:
+                continue
+            it["_kind"] = kind
+            prev = found.get(no)
+            if prev and (prev.get("bidNtceOrd") or "") >= (it.get("bidNtceOrd") or ""):
+                continue  # 같은 공고는 차수 높은(정정) 것만 남김
+            found[no] = it
+
+    failed: list[tuple[str, str, str]] = []
+    errors: list[str] = []
+    streak = 0
+    for rnd in range(2):  # 한 바퀴 돈 뒤, 실패한 검색만 잠시 쉬었다가 한 번 더
+        todo, failed, errors = (tasks if rnd == 0 else failed), [], []
+        if rnd == 1 and todo and not mock:
+            time.sleep(60)
+        for kind, op, word in todo:
+            params = {"inqryDiv": "1", "inqryBgnDt": bgn, "inqryEndDt": fin, "bidNtceNm": word}
+            try:
+                add(fetch_all(op, params, key, mock), kind)
+            except ApiError as e:
+                failed.append((kind, op, word))
+                errors.append(f"{kind}/{word}: {e}")
+                streak += 1
+                if streak >= 3 or "SERVICE_KEY" in str(e) or "HTTP 4" in str(e):
+                    return list(found.values()), errors + [ABORT_MSG]  # 서버 장애·키 문제
+                continue
+            streak = 0
+        if not failed:
+            break
     return list(found.values()), errors
 
 
@@ -530,7 +541,13 @@ def main() -> int:
     now = parse_dt(args.now) if args.now else datetime.now(KST).replace(second=0, microsecond=0)
     start, end = window(now, cfg.get("anchor_hour", 7), args.scheduled)
 
-    items, errors = collect(cfg, key, start, end, args.mock)
+    waits = cfg.get("outage_retry_minutes", [15, 30])
+    for n in range(len(waits) + 1):  # 나라장터 서버가 통째로 안 될 때는 기다렸다가 처음부터 다시
+        items, errors = collect(cfg, key, start, end, args.mock)
+        if ABORT_MSG not in errors or n == len(waits) or any("SERVICE_KEY" in e for e in errors):
+            break
+        print(f"나라장터 응답 없음 — {waits[n]}분 뒤 다시 시도합니다.", file=sys.stderr)
+        time.sleep(waits[n] * 60)
     out = classify(items, cfg, now, start, end)
     resolve_unknown(out, cfg, key, args.mock, errors)
     split_general(out)
