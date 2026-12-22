@@ -114,4 +114,20 @@
       if (!ticking) { ticking = true; requestAnimationFrame(fades); }
     }, { passive: true });
   }
+
+  // HACCP 인증서 보기 (팝업)
+  var dlg = document.getElementById('certDialog'), openBtn = document.getElementById('certOpen');
+  if (dlg && openBtn && dlg.showModal) {
+    openBtn.addEventListener('click', function () { dlg.showModal(); });
+    document.getElementById('certClose').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  } else if (openBtn) {
+    openBtn.addEventListener('click', function () { window.open('img/haccp-cert.png', '_blank'); });
+  }
+
+  // 견적 요청: 보낸 뒤 이 사이트의 한국어 접수 안내 페이지로 돌아오게 함
+  var qNext = document.getElementById('q-next');
+  if (qNext && /^https?:/.test(location.protocol)) {
+    qNext.value = location.href.split('#')[0].split('?')[0].replace(/quote(\.html)?$/, 'thanks.html');
+  }
 })();
