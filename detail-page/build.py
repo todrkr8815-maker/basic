@@ -652,7 +652,7 @@ class Page:
             self.notes.append(f"차별점(points)과 추천대상(targets)이 같은 형식({pf})입니다 — 다르게 골라 주세요")
         others = []
         for y in (HERE / "products").glob("*/product.yaml"):
-            if y.parent.name in (self.slug, "_template"):
+            if y.parent.name in (self.slug, "_template") or y.parent.name.startswith("zz-"):  # zz- = 디자인 시안용 임시 복사본
                 continue
             o = yaml.safe_load(y.read_text()) or {}
             others.append(f"{y.parent.name}: 차별점 {o.get('points', {}).get('format')}, 추천 {o.get('targets', {}).get('format')}")
