@@ -130,4 +130,44 @@
   if (qNext && /^https?:/.test(location.protocol)) {
     qNext.value = location.href.split('#')[0].split('?')[0].replace(/quote(\.html)?$/, 'thanks.html');
   }
+
+  // 견적 요청 보내기: 메일 서비스가 실제로 받아 준 경우에만 접수 안내 페이지로 이동.
+  // 받지 못하면 그 자리에서 알리고 전화·카카오톡을 안내 (문의가 조용히 사라지지 않게)
+  var qForm = document.getElementById('quoteForm');
+  if (qForm && window.fetch && window.FormData) {
+    var qBtn = qForm.querySelector('.quote-submit');
+    var qStatus = document.getElementById('quoteStatus');
+    var qBtnText = qBtn ? qBtn.textContent : '';
+    function qSay(msg, bad) {
+      if (!qStatus) return;
+      qStatus.textContent = msg;
+      qStatus.classList.toggle('is-error', !!bad);
+    }
+    qForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!qForm.reportValidity()) return;
+      var endpoint = qForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+      var done = false;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 120000);
+      qBtn.disabled = true; qBtn.textContent = '보내는 중입니다…';
+      qSay('잠시만 기다려 주세요. 길게는 1분 정도 걸릴 수 있습니다.');
+      fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(qForm), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && (data.success === true || data.success === 'true')) {
+            done = true;
+            location.href = (qNext && qNext.value) || 'thanks.html';
+          } else { throw new Error(data && data.message || 'not accepted'); }
+        })
+        .catch(function () {
+          if (done) return;
+          qSay('죄송합니다. 지금은 견적 요청을 보내지 못했습니다. 전화(043-235-2345) 또는 카카오톡으로 연락 주시면 바로 안내해 드리겠습니다.', true);
+        })
+        .then(function () {
+          clearTimeout(timer);
+          if (!done) { qBtn.disabled = false; qBtn.textContent = qBtnText; }
+        });
+    });
+  }
 })();
