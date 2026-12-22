@@ -152,7 +152,7 @@
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 120000);
       qBtn.disabled = true; qBtn.textContent = '보내는 중입니다…';
       qSay('잠시만 기다려 주세요. 길게는 1분 정도 걸릴 수 있습니다.');
-      fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(qForm), signal: ctrl ? ctrl.signal : undefined })
+      fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(qForm), referrerPolicy: 'no-referrer-when-downgrade', signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (data && (data.success === true || data.success === 'true')) {
