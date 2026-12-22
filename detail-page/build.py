@@ -666,6 +666,9 @@ class Page:
             self.s15_haccp(), self.s16_pack(), self.s17_end(), self.s18_notice(),
         ])
         css = (HERE / "style.css").read_text()
+        theme = self.g("theme")  # 디자인 테마 (선택): themes/<이름>.css 를 기본 스타일 위에 덮어씀
+        if theme:
+            css += "\n" + (HERE / "themes" / f"{theme}.css").read_text()
         title = f'{self.g("brand")} {self.g("name") or self.slug} 상세페이지'
         seen, miss = set(), []
         for m in self.missing:
@@ -686,7 +689,7 @@ class Page:
 <title>{title}</title>
 <meta name="claude:search" content="네이버 스마트스토어용 육류 상세페이지 미리보기. 가로 860px 흰 바탕에 빨강 강조, 18개 섹션이 고정된 틀로 이어지고 사진·GIF 자리와 입력이 필요한 칸이 표시된다. 섹션별 이미지로 내보내기 전에 확인하는 화면.">
 <style>{css}</style></head>
-<body>{bar}<main class="page">{body}</main>
+<body class="{f"theme-{theme}" if theme else ""}">{bar}<main class="page">{body}</main>
 <script>{{const fit=()=>{{const w=innerWidth;document.documentElement.style.zoom=w<860?w/860:1}};fit();addEventListener('resize',fit)}}</script>
 </body></html>"""
         (self.dist / "index.html").write_text(html)

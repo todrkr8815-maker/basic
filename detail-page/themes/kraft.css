@@ -1,0 +1,38 @@
+/* 테마: kraft — 크래프트지 바탕 + 벽돌색 + 도장 같은 굵은 제목 (동네 정육점 느낌)
+   기본 style.css 위에 덮어씀. 글자 크기·섹션 순서는 그대로 */
+@font-face{font-family:"Black Han Sans";font-weight:400;src:url(fonts/BlackHanSans-Regular.subset.woff2) format("woff2")}
+:root{--ink:#2b1b10;--red:#b0301f;--line:#dccbb0;--soft:#7d6651;--bg:#f2e8d7;--card:#fffaf0;--mustard:#e3a33b}
+html,body,.page{background:var(--bg)}
+h2,.t1,.hero-copy,.hero-num,.gbig,.dv,.pn-big,.nobig,.rn,.st-close,.bv,.cta-t{font-family:"Black Han Sans",sans-serif;font-weight:400;letter-spacing:-.01em}
+h2{font-size:66px;line-height:1.25}
+h3,.notitle,.rv-hl{letter-spacing:-.02em}
+.sub{display:inline-block;color:var(--red);border:3px solid var(--red);border-radius:8px;padding:4px 18px;transform:rotate(-2deg);font-size:23px;font-weight:800;margin-bottom:26px}
+.sec+.sec{border-top:2px dashed #cdb894}
+
+.fade{background:linear-gradient(rgba(242,232,215,0),var(--bg) 82%)}
+.band{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--card)}
+.bc+.bc{border-left:2px dashed var(--line)}
+
+/* 검정 블록 → 진한 고동색 칠판 */
+.dark{background:#3a2516;color:#fbf3e4;border-radius:6px}
+.dark .sub{color:var(--mustard);border-color:var(--mustard)}
+.sl,.dark em,.pn-big{color:var(--mustard)}
+.sr+.sr,.pn+.pn{border-color:#5a3e2a}
+.dark .vq{border-color:var(--mustard)}
+
+/* 카드: 정육점 포장지처럼 하얀 종이 + 점선 */
+.rv,.rc,.tw,.trc,.tl li,.bub{background:var(--card);border:2px dashed #b99a74;border-radius:10px}
+.chat.r .bub{background:#3a2516;color:#fbf3e4;border-style:solid;border-color:#3a2516}
+.gc{border-top:3px solid var(--ink)}
+.gimg{border-radius:6px}
+.disc,.save,.nobox{background:var(--card);border:3px solid var(--red);border-radius:10px}
+.cmp th.ou{background:var(--red)}
+.vt,.ntc{background:var(--card)}
+.kvs,.qa:first-child,.hb:first-child,.thaw,.lbl,.grade,.st-close{border-top:3px solid var(--ink)}
+.kv,.qa,.hb,.vt th,.vt td,.ntc th,.ntc td,.cmp td,.sv th,.sv td{border-bottom:1px dashed #cdb894}
+.chips span{background:var(--card)}
+.glad li{background:var(--card);border-color:var(--line)}
+.glad li.ours{border-color:var(--red)}
+.bb{background:var(--card)}
+.proof img,img.wide{border-radius:8px;box-shadow:0 10px 0 -2px #d8c4a2}
+.tn{background:var(--red)}

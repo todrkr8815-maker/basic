@@ -1,0 +1,51 @@
+/* 테마: magazine — 흰 바탕, 왼쪽 정렬, 큰 섹션 번호, 사진은 가장자리까지 (잡지 느낌)
+   기본 style.css 위에 덮어씀. 글자 크기·섹션 순서는 그대로 */
+:root{--ink:#121212;--red:#d81b20;--line:#e6e2dc;--soft:#6b6760;--bg:#fff;--card:#f5f3ef}
+.page{counter-reset:sec}
+.sec{text-align:left;padding:100px 60px}
+.sec>h2{counter-increment:sec;position:relative;padding-top:70px;font-size:64px;line-height:1.2}
+.sec>h2::before{content:counter(sec,decimal-leading-zero);position:absolute;top:0;left:0;font-size:26px;font-weight:900;color:var(--red);letter-spacing:.05em;border-top:4px solid var(--ink);padding-top:14px;width:120px}
+.sub{font-size:20px;letter-spacing:.18em;color:var(--soft);font-weight:700}
+.sec>.sub+h2{padding-top:70px}
+p{text-align:left}
+.cap{text-align:left;font-size:20px}
+
+/* 사진은 섹션 여백을 넘어 가장자리까지 */
+.sec img.wide,.sec .proof,.sec>img.sq,.sec>div.mt-l:not(.pair)>img,.sec>img{width:860px;max-width:none;margin-left:-60px;margin-right:-60px}
+.proof img{width:860px}
+
+/* 메인 — 글은 왼쪽 아래 */
+.hero-copy{text-align:left;padding:0 60px;font-size:58px;line-height:1.2}
+.fade{height:50%}
+
+/* 상품명 블록 — 왼쪽 정렬 + 띠는 회색 칸 */
+.s-name{text-align:left}
+.band{border:0;gap:10px;background:none}
+.bc{background:var(--card);padding:28px 14px;text-align:left}.bc+.bc{border:0}
+
+/* 카드: 테두리 없이 옅은 회색 판 */
+.rv,.rc,.tw,.trc,.tl li{border:0;background:var(--card);border-radius:0;text-align:left}
+.rv p{text-align:left}
+.gc{border-top:4px solid var(--ink);text-align:left}
+.grid p{text-align:left}
+.disc,.save,.nobox{border:0;border-left:8px solid var(--red);background:var(--card);border-radius:0;text-align:left}
+.dark{text-align:left}
+.dark .sr p{text-align:left}
+.bub{border:0;background:var(--card);border-radius:0}
+.chat.r .bub{background:var(--ink)}
+.chips{text-align:left}
+.kvs,.qa:first-child,.hb:first-child,.thaw,.lbl,.grade{border-top:4px solid var(--ink)}
+.st-step{text-align:left;padding:0}
+.st-step+.st-step::before{margin:34px 0}
+.st-close{text-align:left}
+.glad{margin-left:0}
+.trc ol{text-align:left}
+.vq{margin-left:0;border:0;border-left:6px solid var(--red);padding:10px 0 10px 26px}
+.vq p{text-align:left}
+.cmp th,.cmp td{text-align:left}
+.hb{text-align:left}
+.tws .tw{text-align:left}
+.rsteps{margin-left:0}
+.ntc{border-top:4px solid var(--ink)}
+.s-cta .cta-t,.s-cta p{text-align:left;padding:0 0 0 0}
+.s-cta .hero{margin:0 -60px}

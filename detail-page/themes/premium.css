@@ -1,0 +1,61 @@
+/* 테마: premium — 블랙 바탕 + 골드 + 명조 제목 (스테이크하우스 느낌)
+   기본 style.css 위에 덮어씀. 글자 크기·섹션 순서는 그대로, 색·글꼴·선만 바뀜 */
+@font-face{font-family:"Nanum Myeongjo";font-weight:800;src:url(fonts/NanumMyeongjo-ExtraBold.subset.woff2) format("woff2")}
+:root{color-scheme:dark;--ink:#f3ece1;--red:#d4ae66;--line:#3a332b;--soft:#a99f91;--bg:#14110e;--card:#1d1915;--gold2:#8a6d3b}
+html,body,.page{background:var(--bg)}
+body{color:var(--ink)}
+.serif,h2,h3,.t1,.hero-copy,.hero-num,.gbig,.dv,.pn-big,.nobig,.notitle,.rn,.st-close,.bv,.rv-hl,.qq,.hb-big,.cta-t,.glad .gname{
+  font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.02em}
+h2{font-size:64px}
+em{color:var(--red)}
+strong{color:#fff}
+.sub{color:var(--red);letter-spacing:.22em;font-size:21px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px}
+.sub::before,.sub::after{content:"";width:46px;height:1px;background:var(--red)}
+.sec{border-top:1px solid #241f1a}
+
+/* 메인 */
+.fade{background:linear-gradient(rgba(20,17,14,0),var(--bg) 82%)}
+.hero-copy{color:#fff;font-size:56px}
+
+/* 띠·선: 굵은 검정선 → 얇은 금선 */
+.band{border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
+.bc+.bc{border-left:1px solid var(--line)}
+.bl{color:var(--soft)}
+.dark{background:#0c0a08;border:1px solid var(--gold2);color:var(--ink)}
+.dark .sub,.sl,.dark em,.pn-big{color:var(--red)}
+.sr+.sr,.pn+.pn{border-color:var(--line)}
+.st .q{color:var(--soft)}
+.dark .vq{border-color:var(--red)}.dark .vq p{color:var(--ink)}
+
+/* 카드 */
+.rv,.rc,.tw,.trc,.tl li{background:var(--card);border:1px solid var(--line)}
+.rv.shot{border-color:var(--line)}
+.gc,.kvs,.qa:first-child,.hb:first-child,.thaw,.lbl,.grade,.st-close,.vt,.ntc{border-top:1px solid var(--red)}
+.kv,.qa,.hb,.vt th,.vt td,.ntc th,.ntc td,.cmp td,.sv th,.sv td{border-bottom-color:var(--line)}
+.cmp th{border-bottom:1px solid var(--red)}
+.cmp th.ou{background:var(--red);color:#14110e}
+.cmp td.cm{color:#6f675c;text-decoration-color:#6f675c}
+.ring{border-color:var(--line)}
+.tip{border-color:var(--red)}
+.vq{border-color:var(--red)}
+.disc,.save,.nobox{border:1px solid var(--red);background:var(--card);border-radius:0}
+.tn{background:var(--red);color:#14110e}
+.st-tag{color:var(--red);border-color:var(--red)}
+.st-step+.st-step::before{background:var(--red);width:1px}
+.tl::before{border-left:1px solid var(--red)}
+.tl .dot{background:var(--red)}
+.chips span{border:1px solid var(--red);color:var(--ink)}
+.bub{background:var(--card);border:1px solid var(--line)}
+.chat.r .bub{background:var(--red);color:#14110e}.chat.r .bub strong{color:#14110e}
+.bb{background:var(--card);border:1px solid var(--red);color:var(--ink)}
+.bb::after{border-top-color:var(--red)}
+.glad li{border:1px solid var(--line);color:var(--soft)}
+.glad .gname{color:#6f675c}
+.glad li.ours{border:1px solid var(--red);background:var(--card);color:var(--ink)}
+.gtag{background:var(--red);color:#14110e}
+.cert{border-color:var(--line)}
+.gimg,.vtimg,.rcimg{border-radius:0}
+img.wide,.proof img,.sq{outline:1px solid var(--gold2);outline-offset:10px}
+.stars{color:var(--red)}
+.need{border-color:#ff6b6b;color:#ff6b6b}
+.s-cta .cta-t{color:#fff}
