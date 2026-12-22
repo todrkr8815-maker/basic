@@ -5,7 +5,7 @@
 # worry·targets·compare·cook·qa 문구는 Claude 초안 — 사장님 확인 전
 # 대기: 판매가·할인율, 실제 후기, 냉동 소비기한, 사진(생고기·구운 것·포장·라벨), 조리 영상
 
-theme: ""           # 디자인: premium(블랙) / kraft(크래프트 정육점) / magazine(매거진) — 사용자 선택 전
+theme: magazine      # 디자인: 매거진 (사용자 선택 2026-12-22)
 
 name: 생 LA꽃갈비
 name_sub: 미국산 초이스 등급,<br>1cm 두께로 썰고 비계는 손질해서 보내요
