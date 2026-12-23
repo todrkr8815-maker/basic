@@ -15,6 +15,7 @@ part: 소갈비(꽃갈비) · 초이스 등급 · 냉동
 kind: beef
 
 main_copy: 비계는 저희가 손질하고,<br>1cm 구이용으로 보내요
+main_ratio: 1/1     # 메인 사진 비율 (기본 4/5) — 정사각 원본 그대로
 
 trust:
   keyword: false

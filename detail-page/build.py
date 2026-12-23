@@ -183,7 +183,7 @@ class Page:
     # ─── 섹션 ───────────────────────────────────────────────────
     def s01_main(self):
         return (f'<section class="s-main" data-label="메인" data-sec="1"><div class="hero">'
-                f'{self.img("main", "hero-img")}<div class="fade"></div>'
+                f'{self.img("main", "hero-img", self.g("main_ratio") or None)}<div class="fade"></div>'
                 f'<p class="hero-copy">{self.v("main_copy", "01", "메인 사진 위 한 줄")}</p></div></section>')
 
     def s01_proven(self):
