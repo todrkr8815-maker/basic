@@ -41,8 +41,8 @@ trust:
     label: 중간 유통 없이<br>바로 보내요
 
 hook:
-  number: 1cm
-  label: 구이용 두께
+  number: 비계 손질   # 사용자 2026-12-23: 큰 글씨를 1cm 대신 비계 손질로 (1cm는 설명으로)
+  label: 끝내고 보내요
   title: 구우면 버려질 굵은 비계,<br>저희가 미리 떼어 내요   # 소구점 2
   text: >-
     떼어 낸 뒤 <strong>바로 굽기 좋은 1cm 두께</strong>로 썰어 보내요.
@@ -148,15 +148,17 @@ points:
       title: 비계 정리
       text: 굵은 비계는<br>미리 떼어 냈어요
 
-health:
-  label: 비계손질
-  title: 비계를 떼어 낸 만큼 살코기를 더 드세요
-  text: >-
-    10년차 육류 전문가들이<br>
-    굵은 비계를 하나하나 떼어 내요.
-  gif_top: ""
-  gif_big: ""
-  note: ""
+health: false   # 사용자 2026-12-23: 07 손질 과정과 겹쳐서 뺌 (수치 GIF 칸도 함께)
+
+trust3:   # 사용자 2026-12-23: 맨 위 입증 블록과 30년이 겹쳐서 평점으로
+  title: 믿고 사도<br>되는 고기일까요?
+  items:
+    - big: 4.64점
+      text: 최근 6개월<br>실제 평점이에요
+    - big: HACCP
+      text: 인증받은 작업장에서<br>손질해요
+    - big: 10년차
+      text: 육류 전문가들이<br>직접 선별해요
 
 targets:   # 초안
   format: bubble
@@ -170,6 +172,10 @@ targets:   # 초안
       text: >-
         2kg 넉넉한 양이라<br>
         <strong>손님상 메인 요리로 충분해요.</strong>
+    - who: 명절 선물로 부모님 댁에 보내 드리려는 분   # 실제 후기 "부모님집에 보내려고"
+      text: >-
+        진공포장해서 아이스박스에 담아<br>
+        <strong>부모님 댁으로 바로 보내 드려요.</strong>
 
 compare:   # 초안
   received_cap: 1cm로 썬 초이스 LA꽃갈비, 실제 모습이에요

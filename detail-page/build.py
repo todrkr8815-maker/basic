@@ -669,7 +669,8 @@ class Page:
             *((self.s04_reviews(), self.s02_summary(), self.s03_sameday()) if self.g("reviews_early")  # 후기를 상품명 바로 뒤로
               else (self.s02_summary(), self.s03_sameday(), self.s04_reviews())),
             self.s05_local(), self.s06_family(), self.s07_trust(), self.s08_origin(), self.s09_hook(), self.s09_work(),
-            self.s10_health(), self.s11_targets(), self.s12_factory(), self.s13_compare(), self.s14_cook(),
+            self.s10_health() if self.g("health") is not False else "",  # health: false = 이 섹션 없음
+            self.s11_targets(), self.s12_factory(), self.s13_compare(), self.s14_cook(),
             self.s15_haccp(), self.s16_pack(), self.s17_end(), self.s18_notice(),
         ])
         css = (HERE / "style.css").read_text()
