@@ -14,7 +14,7 @@ detail-page/
 ├─ style.css           디자인 (860px, 흰 바탕, #111 / #D81B20, Pretendard)
 ├─ gifs.py             깜빡이는 강조 GIF (당일출고·수치)
 ├─ export.py           섹션별 JPG/GIF 내보내기 (요청할 때만)
-├─ export_html.py      HTML 내보내기 — 글자형 + 이미지형 (요청할 때만, export.py 다음)
+├─ export_html.py      HTML 내보내기 — 글자형 + 이미지형 (최종 파일에 넣지 않음, 따로 요청할 때만 — 사용자 2026-12-23)
 ├─ video_gif.py        작업 영상(mov) → 단계 문구 넣은 GIF (860px, 4MB 안팎)
 ├─ common/
 │  ├─ common.yaml      모든 제품 공통 문구·운영 정보 (배송·HACCP·판매자…)
@@ -132,6 +132,8 @@ detail-page/
 build를 실행하면 다른 제품들이 쓴 형식을 보여 주고, 두 섹션이 같은 형식이면 알려 줍니다.
 
 ## HTML 내보내기 (export_html.py)
+
+**최종 파일에는 넣지 않아요** (사용자 2026-12-23: "html 파일은 앞으로 필요없어"). "최종 파일"은 export.py의 이미지 ZIP만 보냅니다.
 
 `python3 detail-page/export_html.py <제품>` → `export/<제품>_html.zip`
 - `상세페이지/index.html`: 글자가 살아 있는 HTML (미리보기 막대 뺌, img·fonts 포함)
