@@ -569,7 +569,8 @@ class Page:
         ship_rows = [
             ("출발", f"{s['cutoff']} 전 주문은<br><strong>오늘 바로 출발</strong>해요"),
             ("쉬는 날", f"{s['no_day']}에는 출고하지 않아요.<br>다음 평일에 출발해요"),
-            ("택배", f"{s['courier']} · 배송비 {s['fee']}<br><strong>{s['free_over']} 이상 무료</strong>"),
+            ("택배", f"{s['courier']} · 배송비 {s['fee']}"
+                     + (f"<br><strong>{s['free_over']} 이상 무료</strong>" if s.get("free_over") else "")),  # free_over: "" = 무료배송 문구 없음
             ("배송 불가", f"{s['no_area']}은<br>배송이 어려워요"),
         ]
         ship = "".join(f'<div class="kv"><p class="sub">{a}</p><p>{b}</p></div>' for a, b in ship_rows)
@@ -691,6 +692,14 @@ class Page:
                f'<details><summary>채워야 할 것 보기</summary><ul>{rep}</ul>'
                f'{f"<p>선택 사진</p><ul>{opt}</ul>" if opt else ""}'
                f'{f"<p>알림</p><ul>{notes}</ul>" if notes else ""}</details></aside>')
+        if self.g("flow_text"):  # flow_text: true = 본문(<p>) 속 줄바꿈을 없애고 문장을 이어서 씀 (빈 줄 <br><br>은 문단 나눔으로 남김)
+            def _flow(m):
+                if "hero-copy" in m.group(1):  # 메인 사진 위 큰 문구는 일부러 나눈 줄이라 그대로
+                    return m.group(0)
+                t = re.sub(r"(<br>\s*){2,}", "\x00", m.group(2))
+                t = re.sub(r"\s*<br>\s*", " ", t).replace("\x00", "<br><br>")
+                return f"{m.group(1)}{t}</p>"
+            body = re.sub(r"(<p(?: [^>]*)?>)(.*?)</p>", _flow, body, flags=re.S)
         html = f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
