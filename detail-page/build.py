@@ -212,7 +212,7 @@ class Page:
             ((t["badge2"]["big"], t["badge2"]["label"]) if t.get("badge2") else  # 할인율 대신 다른 칸 (선택)
              (f"{disc}%" if disc else self.need("02", "할인율"), "공장직영<br>할인")),
             (self.v("hook.number", "02", "차별점 숫자"), self.g("hook.label") or self.need("02", "차별점 이름")),
-            (self.g("ship.cutoff_short"), "평일 이 시간 전<br>당일출고"),
+            (self.g("ship.cutoff_short"), "평일 주문 시<br>당일출고"),
         ]
         band = "".join(f'<div class="bc"><p class="bv">{a}</p><p class="bl">{b}</p></div>' for a, b in cells)
         return (f'<section class="sec s-name" data-label="상품명" data-sec="2">'
