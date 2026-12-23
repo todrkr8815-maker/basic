@@ -512,7 +512,7 @@ class Page:
         t = self.g("thaw_guide")
         if not t:
             return ""
-        fill = lambda x: (x.replace("{thawed}", str(self.thaw())).replace("{frozen}", str(self.g("storage.frozen") or ""))
+        fill = lambda x: (x.replace("{thawed}", str(self.thaw())).replace("{frozen}", "포장 라벨에 적힌 소비기한" if self.g("storage.frozen_on_label") else str(self.g("storage.frozen") or ""))
                           .replace("{chilled}", str(self.chilled()) if "{chilled}" in x else ""))
         cells = "".join(f'<div class="tw"><p class="hb-big">{i["big"]}</p><p>{fill(i["text"])}</p></div>' for i in t["items"])
         return (f'<div class="thaw mt-l"><h3>{t["title"]}</h3><div class="tws mt">{cells}</div>'
@@ -520,6 +520,8 @@ class Page:
 
     # 소비기한은 두 가지: 냉동실에 둘 때(storage.frozen) / 냉장실로 옮겨 녹인 뒤(n일)
     def frozen(self):
+        if self.g("storage.frozen_on_label"):  # 다른 판매처처럼 기간 대신 "라벨 표기"로 안내
+            return "포장 라벨에 적힌 소비기한"
         return self.g("storage.frozen") or self.need("18", "냉동 보관 시 소비기한 (storage.frozen)")
 
     # 냉장 상품 (storage.mode: chilled) — 냉장 소비기한 storage.chilled
@@ -536,7 +538,8 @@ class Page:
             return (f"냉장실에서 {self.chilled()} 안에 드세요.<br>"
                     + (f"{note}<br>" if note else "") + "제조일은 포장 라벨에 찍혀 있어요.")
         after = self.g("storage.thawed_text") or f"{self.thaw()}일 안에 드세요"
-        return (f"냉동실에서는 {self.frozen()},<br>냉장실로 옮겨 녹인 뒤에는 {after}.<br>"
+        until = f"{self.frozen()}까지" if self.g("storage.frozen_on_label") else self.frozen()
+        return (f"냉동실에서는 {until},<br>냉장실로 옮겨 녹인 뒤에는 {after}.<br>"
                 f"제조일은 포장 라벨에 찍혀 있어요.")
 
     def shelf_notice(self):
@@ -545,7 +548,9 @@ class Page:
             note = self.g("storage.chilled_note")
             return (f"{term}: 냉장 보관 시 {self.chilled()} 이내 (정확한 날짜는 포장 라벨에 표기)"
                     + (f"<br>{note}" if note else ""))
-        return (f"{term}: 냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>"
+        head = (f"{term}: 포장 라벨에 별도 표기 (냉동 {self.g('freeze')} 보관)<br>" if self.g("storage.frozen_on_label")
+                else f"{term}: 냉동({self.g('freeze')}) 보관 시 {self.frozen()} 이내 (정확한 날짜는 포장 라벨에 표기)<br>")
+        return (head
                 + (f"냉장실에서 해동한 뒤 {self.g('storage.thawed_text')}" if self.g("storage.thawed_text")
                    else f"냉장실에서 해동한 뒤 {self.thaw()}일 이내"))
 

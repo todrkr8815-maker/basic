@@ -166,7 +166,7 @@ qa:
 cta_title: 이번 주말 저녁은 LA꽃갈비 어떠세요?
 
 storage:
-  frozen: ""        # 확인 필요 — 냉동 소비기한 (라벨 기준)
+  frozen_on_label: true   # 사용자 2026-12-23: 다른 냉동 LA갈비 판매처처럼 기간 대신 "라벨 표기"로
 
 pack_items: [진공포장, 아이스팩, 아이스박스]
 
