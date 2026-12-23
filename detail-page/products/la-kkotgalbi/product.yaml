@@ -18,7 +18,7 @@ main_copy: 비계는 저희가 손질하고,<br>1cm 구이용으로 보내요
 main_ratio: 1/1     # 메인 사진 비율 (기본 4/5) — 정사각 원본 그대로
 
 proven:   # 소구점 1 — 갈비집에서 시작한 집 (사용자 선택 2026-12-23)
-  sub: 1997년 청주 양념갈비 식당에서 시작했어요
+  sub: 갈비집에서 시작한 고기 회사예요   # 아래 본문과 같은 문장이 겹쳐서 바꿈
   nums:
     - big: 30년
       label: 갈비를 다뤄 온 집
@@ -45,7 +45,7 @@ hook:
   label: 끝내고 보내요
   title: 구우면 버려질 굵은 비계,<br>저희가 미리 떼어 내요   # 소구점 2
   text: >-
-    떼어 낸 뒤 <strong>바로 굽기 좋은 1cm 두께</strong>로 썰어 보내요.
+    1cm로 고르게 썰어서 <strong>팬에 바로 굽기 좋아요.</strong>
   proof: 초이스 LA꽃갈비, 실제 모습이에요
   bubbles: false
 
@@ -62,7 +62,7 @@ worry:   # 초안
 
 summary:
   what: 미국산 초이스 등급 LA꽃갈비 2kg,<br>1cm 구이용으로 썰어 보내요
-  imagine: 비계 손질은 끝났으니<br>꺼내서 굽기만 하면 돼요
+  imagine: 비계 손질은 끝났으니<br>녹여서 바로 구우시면 돼요
 
 reviews_early: true   # 사용자 2026-12-23: 평점·후기를 초반에 (입증된 제품)
 reviews_max: 4
@@ -106,12 +106,11 @@ direct:   # 소구점 5 — 중간 유통 없음 (판매가 받으면 save 비�
     <strong>마트·정육점보다 좋은 고기를 더 싸게</strong> 드실 수 있어요.
 
 origin_story:
-  title: 초이스 등급 꽃갈비를 1cm로 썰고 비계를 다듬어요
+  title: 원료는 미국산 초이스 등급 꽃갈비예요   # 손질 이야기는 06·07에 있어서 원료만
   text: >-
-    미국산 초이스 등급 LA꽃갈비를<br>
-    청주 작업장에서 1cm 두께로 썰어요.<br>
-    <strong>10년차 육류 전문가들이 굵은 비계를 떼어 내고</strong><br>
-    진공포장해서 냉동으로 보내요.
+    LA갈비는 원료 등급에 따라<br>
+    구웠을 때 맛이 크게 달라져요.<br>
+    <strong>저희가 초이스 등급을 고른 이유</strong>를 알려 드릴게요.
 
 grade:
   title: 초이스 등급이라 뭐가 다를까요?
@@ -144,9 +143,9 @@ points:
     - big: 1cm
       title: 구이용 두께
       text: 팬에 바로 굽기<br>좋은 두께예요
-    - big: 손질
-      title: 비계 정리
-      text: 굵은 비계는<br>미리 떼어 냈어요
+    - big: 2kg
+      title: 한 팩
+      text: 진공포장해서<br>냉동으로 보내요
 
 health: false   # 사용자 2026-12-23: 07 손질 과정과 겹쳐서 뺌 (수치 GIF 칸도 함께)
 
@@ -167,7 +166,7 @@ targets:   # 초안
     - who: 주말에 가족과 갈비 구워 드시는 분
       text: >-
         1cm로 썰고 비계까지 손질해서 보내요.<br>
-        <strong>꺼내서 굽기만 하면 돼요.</strong>
+        <strong>녹여서 바로 구우시면 돼요.</strong>
     - who: 명절·집들이 상차림 준비하시는 분
       text: >-
         2kg 넉넉한 양이라<br>
@@ -209,6 +208,15 @@ cta_title: 이번 주말 저녁은 LA꽃갈비 어떠세요?
 
 storage:
   frozen_on_label: true   # 사용자 2026-12-23: 다른 냉동 LA갈비 판매처처럼 기간 대신 "라벨 표기"로
+
+factory:   # LA갈비는 덩어리가 아니라 "한 장씩" (양념 LA갈비와 같게)
+  cols:
+    - slot: factory1
+      title: 손질하는 곳
+      text: 청주 HACCP 작업장에서<br>한 장씩 다듬어요
+    - slot: factory2
+      title: 보내는 곳
+      text: 아이스박스에 꼼꼼히 담아<br>안전하게 보내드려요
 
 pack_items: [진공포장, 아이스팩, 아이스박스]
 
