@@ -47,8 +47,12 @@ p{text-align:left}
 .tws .tw{text-align:left}
 .rsteps{margin-left:0}
 .ntc{border-top:4px solid var(--ink)}
-.s-cta .cta-t,.s-cta p{text-align:left;padding:0 0 0 0}
+.s-cta p{text-align:left;padding:0}
+.s-cta .cta-t{text-align:left}
 .s-cta .hero{margin:0 -60px}
 /* 메인 사진 — 페이드는 아래쪽만 살짝 (사진이 선명하게) */
 .s-main .fade{height:30%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.88) 62%,#fff)}
 .s-main .hero-copy{bottom:44px}
+/* 마지막 CTA — 섹션 번호가 제목에 겹치지 않게, 사진 페이드는 살짝만 */
+.s-cta .cta-t{margin-top:30px}
+.s-cta .fade{height:24%;background:linear-gradient(rgba(255,255,255,0),#fff)}
