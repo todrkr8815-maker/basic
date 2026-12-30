@@ -339,6 +339,9 @@ def classify(items: list[dict], cfg: dict, now: datetime, start: datetime, end: 
             price, _ = price_of(it)
             if 0 < price < cfg.get("school_min_price", 0):
                 continue  # 소규모 학교 공고 제외
+        if any(w in title for w in cfg.get("not_handled", [])) and \
+                not any(w in title for w in cfg.get("other_meat", [])):
+            continue  # 취급하지 않는 품목만 있는 공고 (예: 한우 불고기, 한우 사료)
         it["_general"] = not is_meat(it, cfg)
         if it["_general"] and (not cfg.get("include_general_food", True)
                                or any(w in title for w in cfg.get("general_exclude", []))):
